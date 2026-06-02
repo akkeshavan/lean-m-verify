@@ -1,0 +1,250 @@
+%% ============================================================
+%%  main.tex  —  FAC (Formal Aspects of Computing) submission
+%%  lean-m-verify: A Layered Framework for Verifying Unsafe Rust/C in Lean 4
+%%
+%%  Build:  pdflatex main && bibtex main && pdflatex main && pdflatex main
+%% ============================================================
+
+\documentclass[acmsmall,screen]{acmart}
+\acmJournal{FAC}
+
+%% ---- packages -----------------------------------------------
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{url}
+\usepackage{enumitem}
+\usepackage{multirow}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc}
+
+%% ---- citation style -----------------------------------------
+\citestyle{acmauthoryear}
+\setcitestyle{nosort}
+\setcopyright{cc}
+\copyrightyear{2026}
+
+%% ---- ACM journal metadata -----------------------------------
+\acmYear{2026}
+\acmDOI{10.1145/XXXXXXX.XXXXXXX}
+
+\received{January 2026}
+
+%% ---- Lean 4 listing style -----------------------------------
+\definecolor{lean-keyword}{rgb}{0.10, 0.10, 0.55}
+\definecolor{lean-comment}{rgb}{0.30, 0.50, 0.30}
+\definecolor{lean-string}{rgb}{0.55, 0.10, 0.10}
+\definecolor{lean-type}{rgb}{0.05, 0.35, 0.55}
+\definecolor{lean-tactic}{rgb}{0.50, 0.10, 0.50}
+\definecolor{codebg}{rgb}{0.97, 0.97, 0.97}
+
+\lstdefinelanguage{Lean4}{
+  morekeywords={def,theorem,lemma,example,let,have,show,by,where,import,
+    namespace,end,open,section,variable,instance,class,structure,inductive,
+    match,with,fun,if,then,else,return,do,for,while,in,at,and,or,not,
+    intro,exact,apply,simp,rfl,omega,linarith,norm_num,ring,tauto,
+    decide,native_decide,refine,rw,rewrite,cases,induction,contradiction,
+    assumption,trivial,constructor,ext,calc,conv,suffices,obtain,
+    private,protected,noncomputable,abbrev,attribute,set,unfold,
+    push_neg,by_cases,simp_all,omega},
+  sensitive=true,
+  morecomment=[l]{--},
+  morecomment=[s]{/-}{-/},
+  morestring=[b]",
+  keywordstyle=\color{lean-keyword}\bfseries,
+  commentstyle=\color{lean-comment}\itshape,
+  stringstyle=\color{lean-string},
+  basicstyle=\ttfamily\small,
+  backgroundcolor=\color{codebg},
+  frame=single,
+  framerule=0.4pt,
+  rulecolor=\color{gray!50},
+  xleftmargin=6pt,
+  xrightmargin=6pt,
+  breaklines=true,
+  showstringspaces=false,
+  tabsize=2,
+  captionpos=b,
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  numbersep=5pt,
+  literate=
+    {<=}{{\ensuremath{\leq}}}1
+    {>=}{{\ensuremath{\geq}}}1
+    {/=}{{\ensuremath{\neq}}}1
+    {->}{{\ensuremath{\rightarrow}}}2
+    {<-}{{\ensuremath{\leftarrow}}}2
+    {:=}{{\ensuremath{:=}}}2
+    {|=}{{\ensuremath{\models}}}2
+    {≤}{{\ensuremath{\leq}}}1
+    {≥}{{\ensuremath{\geq}}}1
+    {≠}{{\ensuremath{\neq}}}1
+    {←}{{\ensuremath{\leftarrow}}}1
+    {→}{{\ensuremath{\rightarrow}}}1
+    {∧}{{\ensuremath{\wedge}}}1
+    {∨}{{\ensuremath{\vee}}}1
+    {∀}{{\ensuremath{\forall}}}1
+    {∃}{{\ensuremath{\exists}}}1
+    {α}{{\ensuremath{\alpha}}}1
+    {β}{{\ensuremath{\beta}}}1
+    {σ}{{\ensuremath{\sigma}}}1
+    {⟨}{{\ensuremath{\langle}}}1
+    {⟩}{{\ensuremath{\rangle}}}1
+    {·}{{\ensuremath{\cdot}}}1
+    {↦}{{\ensuremath{\mapsto}}}1
+    {⊢}{{\ensuremath{\vdash}}}1
+    {∈}{{\ensuremath{\in}}}1
+    {ℕ}{{\ensuremath{\mathbb{N}}}}1
+    {¬}{{\ensuremath{\neg}}}1
+    {×}{{\ensuremath{\times}}}1
+    {∗}{{\ensuremath{\ast}}}1
+    {∪ₕ}{{\ensuremath{\cup_h}}}2
+    {⊑}{{\ensuremath{\sqsubseteq}}}1
+    {⊓}{{\ensuremath{\sqcap}}}1
+    {⊔}{{\ensuremath{\sqcup}}}1,
+}
+
+\lstset{language=Lean4}
+
+%% ---- theorem environments -----------------------------------
+\newtheorem{definition}{Definition}[section]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}{Remark}[section]
+
+%% ============================================================
+%%  Paper metadata
+%% ============================================================
+
+\title{LeanMVerify: A Layered Verification Framework for Unsafe Programs in Lean~4}
+
+\author{Anand Kumar Keshavan}
+\orcid{0009-0007-8541-5203}
+\affiliation{%
+  \institution{Independent Researcher}
+  \city{Pune}
+  \country{India}
+}
+\email{anand.keshavan@gmail.com}
+\renewcommand{\shortauthors}{Keshavan}
+
+%% ---- CCS concepts -------------------------------------------
+\begin{CCSXML}
+<ccs2012>
+ <concept>
+  <concept_id>10003752.10003790.10003795</concept_id>
+  <concept_desc>Theory of computation~Proof theory</concept_desc>
+  <concept_significance>500</concept_significance>
+ </concept>
+ <concept>
+  <concept_id>10003752.10003790.10002995</concept_id>
+  <concept_desc>Theory of computation~Program semantics</concept_desc>
+  <concept_significance>500</concept_significance>
+ </concept>
+ <concept>
+  <concept_id>10003752.10003790.10003801</concept_id>
+  <concept_desc>Theory of computation~Logic and verification</concept_desc>
+  <concept_significance>500</concept_significance>
+ </concept>
+ <concept>
+  <concept_id>10011007.10011006.10011008.10011024.10011027</concept_id>
+  <concept_desc>Software and its engineering~Formal methods</concept_desc>
+  <concept_significance>500</concept_significance>
+ </concept>
+ <concept>
+  <concept_id>10011007.10011006.10011008.10011024</concept_id>
+  <concept_desc>Software and its engineering~Software verification</concept_desc>
+  <concept_significance>500</concept_significance>
+ </concept>
+ <concept>
+  <concept_id>10003752.10003790.10011740</concept_id>
+  <concept_desc>Theory of computation~Type theory</concept_desc>
+  <concept_significance>300</concept_significance>
+ </concept>
+</ccs2012>
+\end{CCSXML}
+
+\ccsdesc[500]{Theory of computation~Proof theory}
+\ccsdesc[500]{Theory of computation~Program semantics}
+\ccsdesc[500]{Theory of computation~Logic and verification}
+\ccsdesc[500]{Software and its engineering~Formal methods}
+\ccsdesc[500]{Software and its engineering~Software verification}
+\ccsdesc[300]{Theory of computation~Type theory}
+
+\keywords{formal verification, Lean 4, unsafe Rust, separation logic,
+          abstract interpretation, Hoare logic, weakest precondition,
+          memory model, CompCert, interval analysis, MIR, mechanized proof}
+
+%% ---- abstract -----------------------------------------------
+\begin{abstract}
+Formal verification of unsafe systems programs is hampered by the
+\emph{semantic gap} between source-language constructs and the machine-level
+model of memory: raw pointers, uninitialised bytes, provenance, and
+undefined behaviour (UB) must all be faithfully represented before any
+correctness reasoning can begin.
+This paper presents \emph{LeanMVerify}, a mechanized, layered verification
+framework for the core unsafe pointer-manipulating fragment of C and Rust,
+built entirely in Lean~4 (23 files, 5,900 lines, 147 named theorems).
+The framework comprises five layers:
+(1)~a CompCert-style memory model with provenance-tagged bytes and
+a three-outcome \texttt{MemResult} monad;
+(2)~a shallow-embedding separation logic with standard connectives
+($\mathbf{emp}$, $\mapsto$, $\ast$, $-\!\ast$, $\lceil\phi\rceil$)
+and entailment laws;
+(3)~an IMP-with-pointers IR with a fuelled interpreter and an outcome monad;
+(4)~a product abstract interpreter with integer intervals, Booleans, and
+pointer presence, and a machine-checked soundness theorem;
+and
+(5)~a partial-correctness Hoare logic with a weakest-precondition transformer
+and an abstract-interpreter-backed UB certificate.
+The SepLogic and IR Hoare layers currently operate in parallel;
+composing them is identified as future work.
+The UB certificate is \emph{expression-level}: division-by-zero and
+type mismatches; memory UB (out-of-bounds, use-after-free) is not yet tracked.
+We demonstrate the framework on eleven case studies spanning all layers —
+heap allocation, countdown loop verification, linked-list construction,
+non-aliasing, and a separation logic frame-rule proof.
+A sixth component describes an in-progress MIR connector with proved operand,
+r-value, and statement-list translations; the CFG simulation is admitted.
+
+All eleven example theorems are kernel-checked with zero \texttt{sorry}.
+The framework contains 5 documented admitted lemmas confined to supporting
+results; the core Hoare rules, separation logic, and IR semantics are
+admit-free.
+The artefact builds under \texttt{lake build LeanMVerify}
+(${\approx}$3~min clean, MacBook Air M2).
+\end{abstract}
+
+%% ============================================================
+\begin{document}
+\maketitle
+
+\begin{acks}
+All scientific contributions — research design, theorem statements, proof
+strategies, architectural decisions, and conclusions — are the author's own.
+An AI coding assistant (Claude Code, Anthropic) was used to generate and
+test Lean~4 proof scripts and improve the text of this paper, under the
+author's direction throughout.
+No theorem is claimed without independent Lean kernel verification;
+\texttt{lake build LeanMVerify} is the sole reproducibility certificate.
+\end{acks}
+
+\input{sections/01-intro}
+\input{sections/02-background}
+\input{sections/03-memory}
+\input{sections/04-seplogic}
+\input{sections/05-ir}
+\input{sections/06-analyser}
+\input{sections/07-hoare}
+\input{sections/08-mir}
+\input{sections/09-examples}
+\input{sections/10-evaluation}
+\input{sections/11-related}
+\input{sections/12-conclusion}
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+\end{document}

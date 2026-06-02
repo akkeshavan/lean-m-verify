@@ -1,0 +1,215 @@
+%% ============================================================
+%%  §1  Introduction
+%% ============================================================
+
+\section{Introduction}
+\label{sec:intro}
+
+Unsafe systems programming — the kind found in operating system kernels,
+memory allocators, device drivers, and the unsafe fragments of Rust crates
+that underlie much of today's critical infrastructure — sits at the edge
+of what formal verification tools can handle.
+The difficulty is not algorithmic; it is foundational.
+Verifying a claim like ``this function correctly swaps two heap-allocated
+integers'' requires a precise model of what a pointer \emph{is}, what
+``load from address $p$'' means when $p$ was allocated by a prior call, and
+what the program does when an out-of-bounds access or use-after-free occurs.
+None of these questions can be deferred to a higher level of abstraction
+without losing the very property one is trying to prove.
+
+Existing tools address the problem in isolation.
+CompCert~\cite{leroy2009compcert} provides a formally verified C compiler,
+but verification is at the compiler level, not the program level.
+VeriFast~\cite{jacobs2011verifast} and \textsc{Iris}~\cite{jung2018iris}
+support separation-logic reasoning about heap programs, but require
+dedicated logics and proof languages.
+Prusti~\cite{astrauskas2019prusti} and Creusot~\cite{creusot2022}
+verify safe Rust through automated SMT discharging; neither handles
+raw pointers or manual memory management.
+
+This paper takes a different approach: rather than building a specialised tool,
+we embed the \emph{entire} verification stack — memory model, separation logic,
+abstract interpreter, and Hoare logic — inside Lean~4 as a library.
+Every definition and every proof is a first-class Lean term, kernel-checked
+by the same trusted code base used for all of Lean's mathematics.
+The result is \emph{LeanMVerify}: a layered, mechanized \emph{framework} for
+verifying the core unsafe pointer-manipulating fragment of C and Rust, whose
+layers have formally verified interfaces where currently implemented, and whose
+proof obligations cannot be silently discharged by an oracle. The framework is a proof-of-concept infrastructure;
+we make no claim of scaling to production codebases.
+
+\subsection{Research Novelty}
+\label{sec:novelty}
+
+We identify three contributions that distinguish LeanMVerify from
+prior work.
+
+\paragraph{Novelty A: Unified unsafe-program stack in Lean~4.}
+To the best of our knowledge, we are not aware of a Lean~4 development that
+combines a CompCert-style concrete memory model, a shallow-embedding separation
+logic, a formally proved abstract interpreter, and a partial-correctness Hoare
+logic inside a single coherent library.
+Prior Lean~4 projects target mathematical libraries (Mathlib) or ISA
+semantics (LNSym); none target unsafe pointer programs at the memory-model
+level.
+
+\paragraph{Novelty B: Formal layer connections — all in one kernel.}
+Every implemented cross-layer dependency is a Lean proof obligation checked
+by the Lean kernel.
+There are no trusted oracles, no SMT back-ends, and no external tool calls.
+Memory semantics, separation logic, IR semantics, abstract interpretation, and
+Hoare reasoning are all mechanized within a single Lean~4 development, with
+formally verified interfaces where currently implemented.
+The SepLogic and IR Hoare layers currently operate in parallel
+(see Remark~\ref{rem:sep-ir-interface}); composing them is identified as future work.
+
+\paragraph{Novelty C: Abstract interpreter as Hoare-level UB certificate.}
+The abstract interpreter produces a Boolean certificate
+(\texttt{stmtSafe\;absEnv\;stmt}) that, when \texttt{true}, implies a
+\emph{Hoare-level} no-UB theorem: no execution of \texttt{stmt} ever
+produces \texttt{.ub\;k}.
+A machine-checked connection runs from abstract-interpretation certificates
+to Hoare-level UB-freedom theorems — without trusting any oracle.
+The certificate covers \emph{expression-level} UB only: division by zero
+and type mismatches in arithmetic.
+Memory UB (out-of-bounds, use-after-free) is not tracked by the current
+abstract domain; \texttt{stmtSafe} returns \texttt{false} (uncertified)
+for programs containing load, store, alloc, or free.
+Within its scope, the certificate means users need not write explicit safety
+preconditions for expression-UB-free programs.
+
+\subsection{Design Philosophy}
+
+LeanMVerify is built on two principles.
+
+\textbf{Layering with formal connections.}
+The framework is organized into five layers (Figure~\ref{fig:architecture}),
+each building on the layer below.
+No layer makes assumptions about layers above it; every claim about
+memory semantics, separation logic, or analysis correctness is stated
+and proved at the appropriate level of abstraction.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=3pt, fill=blue!8,
+              minimum width=8.5cm, minimum height=0.72cm,
+              font=\small\ttfamily, align=center},
+  arrow/.style={-Stealth, thick},
+  label/.style={font=\small\rmfamily, anchor=west}
+]
+\node[box] (L5) at (0,0)    {Layer 5 · TheoremProver/ — IRTriple, WP, stmtSafe};
+\node[box] (L4) at (0,-1.0) {Layer 4 · Analyser/ — IntAbs, evalAbsExpr, soundness};
+\node[box] (L3) at (0,-2.0) {Layer 3 · IR/ — Stmt, exec, Outcome};
+\node[box] (L2) at (0,-3.0) {Layer 2 · SepLogic/ — Heap, HProp, HoareTriple};
+\node[box] (L1) at (0,-4.0) {Layer 1 · Memory/ — Ptr, Byte, Block, MemResult};
+\draw[arrow] (L5) -- (L4);
+\draw[arrow] (L4) -- (L3);
+\draw[arrow] (L3) -- (L2);
+\draw[arrow] (L2) -- (L1);
+\end{tikzpicture}
+\caption{LeanMVerify layer architecture (arrows = import / builds-on).
+         The MIR connector (\S\ref{sec:mir}) bridges Layer~3 and an external
+         Rust front-end.}
+\label{fig:architecture}
+\end{figure}
+
+\textbf{Explicit undefined behaviour.}
+Rather than treating UB as ``whatever the compiler does,''
+LeanMVerify makes UB a first-class semantic outcome.
+The \texttt{MemResult} monad carries three outcomes: \texttt{ok} (success),
+\texttt{ub} (undefined behaviour with a precise cause), and \texttt{err}
+(recoverable error). This design, inspired by CompCert's memory
+model~\cite{leroy2008memory}, means that safety properties
+(``this program never triggers UB'') are expressible and verifiable
+as ordinary Lean propositions.
+
+\subsection{Contributions}
+\label{sec:contributions}
+
+This paper makes the following contributions.
+
+\begin{enumerate}[label=\textbf{C\arabic*.},leftmargin=2em]
+  \item \textbf{A CompCert-style concrete memory model} (\S\ref{sec:memory}).
+        Provenance-tagged pointers, typed bytes (uninitialised, concrete,
+        pointer-byte), a block-based allocator, and a three-outcome
+        \texttt{MemResult} monad. Machine-checked store/load coherence:
+        \texttt{storeByte\_loadByte\_same} and \texttt{storeByte\_loadByte\_diff}
+        (the latter a non-trivial two-case proof over the CompCert block structure).
+
+  \item \textbf{A shallow-embedding separation logic} (\S\ref{sec:seplogic}).
+        Heap predicates as Lean propositions over \texttt{Ptr $\to$ Option~Byte},
+        connectives $\mathbf{emp}$, $p \mapsto b$, $P \ast Q$, $P \mathbin{-\!\ast} Q$,
+        $\lceil\phi\rceil$, and entailment $P \Rightarrow Q$, together with
+        machine-checked algebraic laws.
+
+  \item \textbf{An IMP-with-pointers IR and fuelled interpreter}
+        (\S\ref{sec:ir}).
+        Expressions, statements (assign, seq, if/while, load, store, alloc, free),
+        a fuel-based interpreter \texttt{exec}, and an outcome monad with
+        \texttt{ok}, \texttt{ub}, \texttt{err}, and \texttt{timeout}.
+        Structural lemmas (\texttt{exec\_skip}, \texttt{exec\_assign},
+        \texttt{exec\_seq}, \texttt{exec\_ite\_true/false}) fully proved.
+
+  \item \textbf{A product abstract interpreter with machine-checked soundness}
+        (\S\ref{sec:analyser}).
+        Integer interval domain $\bot \sqsubseteq [l,h] \sqsubseteq \top$,
+        Boolean domain, and pointer-presence domain. Transfer functions for
+        all IR expressions and statements. Soundness:
+        if a concrete expression evaluates to $v$ in an environment
+        over-approximated by the abstract environment, then $v \in \gamma(\hat{v})$.
+        Proved for all arithmetic, Boolean, and control-flow cases.
+
+  \item \textbf{A partial-correctness Hoare logic with WP transformer}
+        (\S\ref{sec:hoare}).
+        \texttt{IRTriple} Hoare triples, structural rules (consequence, seq,
+        assign, ite, load, store, alloc, free), a weakest-precondition transformer
+        \texttt{wp} with soundness theorem \texttt{wp\_sound}, and an
+        abstract-interpreter-backed UB safety certificate
+        \texttt{stmtSafe\_no\_ub}. Applied to two fully verified programs:
+        integer increment and variable swap.
+
+  \item \textbf{A partially-verified MIR connector} (\S\ref{sec:mir}).
+        An embedding of Rust's Mid-level IR (MIR) into the IR layer,
+        a sound simulation relation \texttt{MIRState.Sound}, and machine-checked
+        translation correctness for operands, r-values, statements, and
+        statement lists (straight-line MIR fragments). The CFG-level simulation
+        is admitted as future work.
+\end{enumerate}
+
+\subsection{What This Work Is Not}
+
+LeanMVerify targets only the core unsafe pointer-manipulating fragment of
+C and Rust: sequential, single-threaded programs without borrowing,
+lifetimes, traits, generics, or closures.
+The abstract interpreter is sound but not complete.
+It certifies only \emph{expression-level} UB (division by zero,
+arithmetic type mismatches); load/store/alloc/free cases are not tracked,
+so \texttt{stmtSafe} always returns \texttt{false} for programs with memory operations.
+The \texttt{while\_spec} loop invariant rule and the
+\texttt{wp\_sound} WP-for-while theorem are now fully proved.
+The MIR connector handles straight-line fragments; CFG-level simulation
+is admitted.
+We make no claim about scaling to production codebases.
+
+\subsection{Artifact Availability}
+
+The complete source is publicly available at:
+\begin{center}
+  \url{https://github.com/akkeshavan/lean-m-verify}
+\end{center}
+The single command \texttt{lake build LeanMVerify} kernel-checks all results.
+
+\subsection{Paper Organisation}
+
+Section~\ref{sec:background} reviews related memory models and verification frameworks.
+Section~\ref{sec:memory} presents the memory model.
+Section~\ref{sec:seplogic} presents the separation logic.
+Section~\ref{sec:ir} defines the IR and interpreter.
+Section~\ref{sec:analyser} develops the abstract interpreter.
+Section~\ref{sec:hoare} establishes the Hoare logic.
+Section~\ref{sec:mir} describes the MIR connector.
+Section~\ref{sec:examples} walks through the case studies.
+Section~\ref{sec:evaluation} evaluates the artefact.
+Section~\ref{sec:related} discusses related work.
+Section~\ref{sec:conclusion} concludes.

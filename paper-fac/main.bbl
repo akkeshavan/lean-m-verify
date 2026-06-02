@@ -1,0 +1,293 @@
+%%% -*-BibTeX-*-
+%%% Do NOT edit. File created by BibTeX with style
+%%% ACM-Reference-Format-Journals [18-Jan-2012].
+
+\begin{thebibliography}{20}
+
+%%% ====================================================================
+%%% NOTE TO THE USER: you can override these defaults by providing
+%%% customized versions of any of these macros before the \bibliography
+%%% command.  Each of them MUST provide its own final punctuation,
+%%% except for \shownote{} and \showURL{}.  The latter two
+%%% do not use final punctuation, in order to avoid confusing it with
+%%% the Web address.
+%%%
+%%% To suppress output of a particular field, define its macro to expand
+%%% to an empty string, or better, \unskip, like this:
+%%%
+%%% \newcommand{\showURL}[1]{\unskip}   % LaTeX syntax
+%%%
+%%% \def \showURL #1{\unskip}           % plain TeX syntax
+%%%
+%%% ====================================================================
+
+\ifx \showCODEN    \undefined \def \showCODEN     #1{\unskip}     \fi
+\ifx \showISBNx    \undefined \def \showISBNx     #1{\unskip}     \fi
+\ifx \showISBNxiii \undefined \def \showISBNxiii  #1{\unskip}     \fi
+\ifx \showISSN     \undefined \def \showISSN      #1{\unskip}     \fi
+\ifx \showLCCN     \undefined \def \showLCCN      #1{\unskip}     \fi
+\ifx \shownote     \undefined \def \shownote      #1{#1}          \fi
+\ifx \showarticletitle \undefined \def \showarticletitle #1{#1}   \fi
+\ifx \showURL      \undefined \def \showURL       {\relax}        \fi
+% The following commands are used for tagged output and should be
+% invisible to TeX
+\providecommand\bibfield[2]{#2}
+\providecommand\bibinfo[2]{#2}
+\providecommand\natexlab[1]{#1}
+\providecommand\showeprint[2][]{arXiv:#2}
+
+\bibitem[Appel(2014)]%
+        {appel2014vst}
+\bibfield{author}{\bibinfo{person}{Andrew~W. Appel}.}
+  \bibinfo{year}{2014}\natexlab{}.
+\newblock \bibinfo{booktitle}{\emph{Program Logics for Certified Compilers}}.
+\newblock \bibinfo{publisher}{Cambridge University Press}.
+\newblock
+\href{https://doi.org/10.1017/CBO9781107256552}{doi:\nolinkurl{10.1017/CBO9781107256552}}
+
+
+\bibitem[Astrauskas et~al\mbox{.}(2019)]%
+        {astrauskas2019prusti}
+\bibfield{author}{\bibinfo{person}{Vytautas Astrauskas}, \bibinfo{person}{Peter
+  M{\"{u}}ller}, \bibinfo{person}{Federico Poli}, {and}
+  \bibinfo{person}{Alexander~J. Summers}.} \bibinfo{year}{2019}\natexlab{}.
+\newblock \showarticletitle{Leveraging {Rust} Types for Modular Specification
+  and Verification}. In \bibinfo{booktitle}{\emph{Proceedings of the {ACM} on
+  Programming Languages ({OOPSLA})}}, Vol.~\bibinfo{volume}{3}.
+  \bibinfo{pages}{147:1--147:30}.
+\newblock
+\href{https://doi.org/10.1145/3360573}{doi:\nolinkurl{10.1145/3360573}}
+
+
+\bibitem[{AWS}(2024)]%
+        {lnsym2024}
+\bibfield{author}{\bibinfo{person}{{AWS}}.} \bibinfo{year}{2024}\natexlab{}.
+\newblock \bibinfo{title}{{LNSym}: A Lean~4 Framework for Symbolic Simulation
+  of {ARM} Programs}.
+\newblock
+\urldef\tempurl%
+\url{https://github.com/leanprover/LNSym}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Cousot and Cousot(1977)]%
+        {cousot1977ai}
+\bibfield{author}{\bibinfo{person}{Patrick Cousot} {and}
+  \bibinfo{person}{Radhia Cousot}.} \bibinfo{year}{1977}\natexlab{}.
+\newblock \showarticletitle{Abstract Interpretation: A Unified Lattice Model
+  for Static Analysis of Programs by Construction or Approximation of
+  Fixpoints}. In \bibinfo{booktitle}{\emph{Proceedings of the 4th {ACM}
+  Symposium on Principles of Programming Languages ({POPL})}}.
+  \bibinfo{pages}{238--252}.
+\newblock
+\href{https://doi.org/10.1145/512950.512973}{doi:\nolinkurl{10.1145/512950.512973}}
+
+
+\bibitem[Cuoq et~al\mbox{.}(2012)]%
+        {cuoq2012framac}
+\bibfield{author}{\bibinfo{person}{Pascal Cuoq}, \bibinfo{person}{Florent
+  Kirchner}, \bibinfo{person}{Nikolai Kosmatov}, \bibinfo{person}{Virgile
+  Prevosto}, \bibinfo{person}{Julien Signoles}, {and} \bibinfo{person}{Boris
+  Yakobowski}.} \bibinfo{year}{2012}\natexlab{}.
+\newblock \showarticletitle{{Frama-C}: A Software Analysis Perspective}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the 10th International Conference on
+  Software Engineering and Formal Methods ({SEFM})}}
+  \emph{(\bibinfo{series}{Lecture Notes in Computer Science},
+  Vol.~\bibinfo{volume}{7504})}. \bibinfo{pages}{233--247}.
+\newblock
+\href{https://doi.org/10.1007/978-3-642-33826-7_16}{doi:\nolinkurl{10.1007/978-3-642-33826-7_16}}
+
+
+\bibitem[de~Moura and Ullrich(2021)]%
+        {moura2021lean4}
+\bibfield{author}{\bibinfo{person}{Leonardo de Moura} {and}
+  \bibinfo{person}{Sebastian Ullrich}.} \bibinfo{year}{2021}\natexlab{}.
+\newblock \showarticletitle{The {Lean~4} Theorem Prover and Programming
+  Language}. In \bibinfo{booktitle}{\emph{Proceedings of the 28th International
+  Conference on Automated Deduction ({CADE})}} \emph{(\bibinfo{series}{Lecture
+  Notes in Computer Science}, Vol.~\bibinfo{volume}{12699})}.
+  \bibinfo{pages}{625--635}.
+\newblock
+\href{https://doi.org/10.1007/978-3-030-79876-5_37}{doi:\nolinkurl{10.1007/978-3-030-79876-5_37}}
+
+
+\bibitem[Denis et~al\mbox{.}(2022)]%
+        {creusot2022}
+\bibfield{author}{\bibinfo{person}{Xavier Denis},
+  \bibinfo{person}{Jacques-Henri Jourdan}, {and} \bibinfo{person}{Claude
+  March{\'{e}}}.} \bibinfo{year}{2022}\natexlab{}.
+\newblock \showarticletitle{Creusot: A Foundational Tool for the Deductive
+  Verification of {Rust} Programs}. In \bibinfo{booktitle}{\emph{Proceedings of
+  the 14th International Conference on Formal Engineering Methods ({ICFEM})}}
+  \emph{(\bibinfo{series}{Lecture Notes in Computer Science},
+  Vol.~\bibinfo{volume}{13478})}. \bibinfo{pages}{90--105}.
+\newblock
+\href{https://doi.org/10.1007/978-3-031-17244-1_6}{doi:\nolinkurl{10.1007/978-3-031-17244-1_6}}
+
+
+\bibitem[Dijkstra(1975)]%
+        {dijkstra1975wp}
+\bibfield{author}{\bibinfo{person}{Edsger~W. Dijkstra}.}
+  \bibinfo{year}{1975}\natexlab{}.
+\newblock \showarticletitle{Guarded Commands, Nondeterminacy and Formal
+  Derivation of Programs}.
+\newblock \bibinfo{journal}{\emph{Commun. ACM}} \bibinfo{volume}{18},
+  \bibinfo{number}{8}, \bibinfo{pages}{453--457}.
+\newblock
+\href{https://doi.org/10.1145/360933.360975}{doi:\nolinkurl{10.1145/360933.360975}}
+
+
+\bibitem[G{\"{a}}her et~al\mbox{.}(2024)]%
+        {gaeher2024refinedrust}
+\bibfield{author}{\bibinfo{person}{Lennard G{\"{a}}her},
+  \bibinfo{person}{Michael Sammler}, \bibinfo{person}{Ralf Jung},
+  \bibinfo{person}{Robbert Krebbers}, {and} \bibinfo{person}{Derek Dreyer}.}
+  \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{{RefinedRust}: A Type System for High-Assurance
+  Verification of {Rust} Programs}. In \bibinfo{booktitle}{\emph{Proceedings of
+  the {ACM} on Programming Languages ({PLDI})}}, Vol.~\bibinfo{volume}{8}.
+  \bibinfo{pages}{1115--1139}.
+\newblock
+\href{https://doi.org/10.1145/3656422}{doi:\nolinkurl{10.1145/3656422}}
+
+
+\bibitem[Hoare(1969)]%
+        {hoare1969axiomatic}
+\bibfield{author}{\bibinfo{person}{C.~A.~R. Hoare}.}
+  \bibinfo{year}{1969}\natexlab{}.
+\newblock \showarticletitle{An Axiomatic Basis for Computer Programming}.
+\newblock \bibinfo{journal}{\emph{Commun. ACM}} \bibinfo{volume}{12},
+  \bibinfo{number}{10} (\bibinfo{year}{1969}), \bibinfo{pages}{576--580}.
+\newblock
+\href{https://doi.org/10.1145/363235.363259}{doi:\nolinkurl{10.1145/363235.363259}}
+
+
+\bibitem[Jacobs et~al\mbox{.}(2011)]%
+        {jacobs2011verifast}
+\bibfield{author}{\bibinfo{person}{Bart Jacobs}, \bibinfo{person}{Jan Smans},
+  \bibinfo{person}{Pieter Philippaerts}, \bibinfo{person}{Fr{\'{e}}d{\'{e}}ric
+  Vogels}, \bibinfo{person}{Willem Penninckx}, {and} \bibinfo{person}{Frank
+  Piessens}.} \bibinfo{year}{2011}\natexlab{}.
+\newblock \showarticletitle{{VeriFast}: A Powerful, Sound, Predictable, Fast
+  Verifier for {C} and {Java}}. In \bibinfo{booktitle}{\emph{Proceedings of the
+  3rd {NASA} Formal Methods Symposium ({NFM})}} \emph{(\bibinfo{series}{Lecture
+  Notes in Computer Science}, Vol.~\bibinfo{volume}{6617})}.
+  \bibinfo{pages}{41--55}.
+\newblock
+\href{https://doi.org/10.1007/978-3-642-20398-5_3}{doi:\nolinkurl{10.1007/978-3-642-20398-5_3}}
+
+
+\bibitem[Jourdan et~al\mbox{.}(2015)]%
+        {jourdan2015compcert}
+\bibfield{author}{\bibinfo{person}{Vincent Jourdan}, \bibinfo{person}{Jan-Henri
+  Jourdan}, \bibinfo{person}{Xavier Leroy}, {and} \bibinfo{person}{Francesco
+  Logozzo}.} \bibinfo{year}{2015}\natexlab{}.
+\newblock \showarticletitle{A Formally-Verified {C} Static Analyzer}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the 42nd Annual {ACM} Symposium on
+  Principles of Programming Languages ({POPL})}}. \bibinfo{pages}{247--259}.
+\newblock
+\href{https://doi.org/10.1145/2676726.2676749}{doi:\nolinkurl{10.1145/2676726.2676749}}
+
+
+\bibitem[Jung et~al\mbox{.}(2018)]%
+        {jung2018iris}
+\bibfield{author}{\bibinfo{person}{Ralf Jung}, \bibinfo{person}{Robbert
+  Krebbers}, \bibinfo{person}{Jacques-Henri Jourdan}, \bibinfo{person}{Aleš
+  Bizjak}, \bibinfo{person}{Lars Birkedal}, {and} \bibinfo{person}{Derek
+  Dreyer}.} \bibinfo{year}{2018}\natexlab{}.
+\newblock \showarticletitle{{Iris} from the Ground Up: A Modular Foundation for
+  Higher-Order Concurrent Separation Logic}.
+\newblock \bibinfo{journal}{\emph{Journal of Functional Programming}}
+  \bibinfo{volume}{28}, \bibinfo{pages}{e20}.
+\newblock
+\href{https://doi.org/10.1017/S0956796818000151}{doi:\nolinkurl{10.1017/S0956796818000151}}
+
+
+\bibitem[Leroy(2009)]%
+        {leroy2009compcert}
+\bibfield{author}{\bibinfo{person}{Xavier Leroy}.}
+  \bibinfo{year}{2009}\natexlab{}.
+\newblock \showarticletitle{Formal Verification of a Realistic Compiler}. In
+  \bibinfo{booktitle}{\emph{Communications of the {ACM}}},
+  Vol.~\bibinfo{volume}{52}. \bibinfo{pages}{107--115}.
+\newblock
+\href{https://doi.org/10.1145/1538788.1538814}{doi:\nolinkurl{10.1145/1538788.1538814}}
+
+
+\bibitem[Leroy and Blazy(2008)]%
+        {leroy2008memory}
+\bibfield{author}{\bibinfo{person}{Xavier Leroy} {and}
+  \bibinfo{person}{Sandrine Blazy}.} \bibinfo{year}{2008}\natexlab{}.
+\newblock \showarticletitle{Formal Verification of a {C}-like Memory Model and
+  Its Uses for Verifying Program Transformations}.
+\newblock \bibinfo{journal}{\emph{Journal of Automated Reasoning}}
+  \bibinfo{volume}{41}, \bibinfo{number}{1} (\bibinfo{year}{2008}),
+  \bibinfo{pages}{1--31}.
+\newblock
+\href{https://doi.org/10.1007/s10817-008-9099-0}{doi:\nolinkurl{10.1007/s10817-008-9099-0}}
+
+
+\bibitem[Memarian et~al\mbox{.}(2019)]%
+        {memarian2019cerberus}
+\bibfield{author}{\bibinfo{person}{Kayvan Memarian}, \bibinfo{person}{Victor
+  B.~F. Gomes}, \bibinfo{person}{Brooks Davis}, \bibinfo{person}{Stephen Kell},
+  \bibinfo{person}{Alexander Richardson}, \bibinfo{person}{Robert N.~M.
+  Watson}, {and} \bibinfo{person}{Peter Sewell}.}
+  \bibinfo{year}{2019}\natexlab{}.
+\newblock \showarticletitle{Exploring {C} Semantics and Pointer Provenance}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the 46th Annual {ACM} Symposium on
+  Principles of Programming Languages ({POPL})}}, Vol.~\bibinfo{volume}{3}.
+  \bibinfo{pages}{67:1--67:32}.
+\newblock
+\href{https://doi.org/10.1145/3290380}{doi:\nolinkurl{10.1145/3290380}}
+
+
+\bibitem[O'Hearn(2019)]%
+        {ohearn2019separation}
+\bibfield{author}{\bibinfo{person}{Peter~W. O'Hearn}.}
+  \bibinfo{year}{2019}\natexlab{}.
+\newblock \showarticletitle{Separation Logic}.
+\newblock \bibinfo{journal}{\emph{Commun. ACM}} \bibinfo{volume}{62},
+  \bibinfo{number}{2} (\bibinfo{year}{2019}), \bibinfo{pages}{86--95}.
+\newblock
+\href{https://doi.org/10.1145/3211968}{doi:\nolinkurl{10.1145/3211968}}
+
+
+\bibitem[Reynolds(2002)]%
+        {reynolds2002separation}
+\bibfield{author}{\bibinfo{person}{John~C. Reynolds}.}
+  \bibinfo{year}{2002}\natexlab{}.
+\newblock \showarticletitle{Separation Logic: A Logic for Shared Mutable Data
+  Structures}. In \bibinfo{booktitle}{\emph{Proceedings of the 17th Annual
+  {IEEE} Symposium on Logic in Computer Science ({LICS})}}.
+  \bibinfo{pages}{55--74}.
+\newblock
+\href{https://doi.org/10.1109/LICS.2002.1029817}{doi:\nolinkurl{10.1109/LICS.2002.1029817}}
+
+
+\bibitem[{The Mathlib Community}(2020)]%
+        {mathlib2020}
+\bibfield{author}{\bibinfo{person}{{The Mathlib Community}}.}
+  \bibinfo{year}{2020}\natexlab{}.
+\newblock \showarticletitle{The {Lean~4} Mathematical Library}.
+\newblock \bibinfo{journal}{\emph{Proceedings of the 9th {ACM} {SIGPLAN}
+  International Conference on Certified Programs and Proofs ({CPP})}}
+  (\bibinfo{year}{2020}), \bibinfo{pages}{367--381}.
+\newblock
+\href{https://doi.org/10.1145/3372885.3373824}{doi:\nolinkurl{10.1145/3372885.3373824}}
+
+
+\bibitem[{The Rust Reference}(2023)]%
+        {rust2023mir}
+\bibfield{author}{\bibinfo{person}{{The Rust Reference}}.}
+  \bibinfo{year}{2023}\natexlab{}.
+\newblock \bibinfo{title}{The {MIR} ({Mid-level Intermediate Representation})}.
+\newblock
+\urldef\tempurl%
+\url{https://rustc-dev-guide.rust-lang.org/mir/}
+\showURL{%
+\tempurl}
+
+
+\end{thebibliography}

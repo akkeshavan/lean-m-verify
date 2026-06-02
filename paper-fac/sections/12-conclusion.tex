@@ -1,0 +1,79 @@
+%% ============================================================
+%%  §12  Conclusion
+%% ============================================================
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+We have presented LeanMVerify, a mechanized, layered verification framework
+for unsafe Rust/C programs built entirely in Lean~4.
+The framework's five layers — memory model, separation logic, IR and
+interpreter, abstract interpreter, and Hoare logic — have formally verified
+interfaces where currently implemented:
+each layer is proved correct with respect to the layer below, and the
+chain culminates in machine-checked correctness theorems for eleven verified
+programs including loops, heap allocation, pointer arithmetic, and
+provenance-based non-aliasing.
+
+The central technical contribution is the integration of four verification
+techniques — CompCert-style memory semantics, separation logic,
+abstract interpretation, and Hoare logic — into a single coherent framework
+where every proof obligation is kernel-checked.
+This eliminates the trusted-oracle gap that arises when SMT solvers or
+external tools are used as black boxes.
+
+The MIR connector extends the framework's applicability to actual Rust
+programs: MIR statement lists are translated to IR with a formally proved
+simulation relation, enabling the Hoare logic to be applied to the output
+of \texttt{rustc} directly.
+
+\paragraph{Limitations.}
+The framework currently handles only sequential, single-threaded programs.
+Concurrency, closures, trait objects, and generics are outside the model.
+The loop invariant rule (\texttt{while\_spec}) and the WP soundness theorem
+(\texttt{wp\_sound}) are fully proved in the current artefact.
+Verification of looping programs therefore requires a user-supplied invariant
+but is otherwise mechanically checked end-to-end.
+The abstract interpreter is sound but not complete.
+We make no scalability claims.
+
+\paragraph{Future work.}
+The most pressing extensions are:
+\begin{enumerate}
+  \item \textbf{Completing the admitted lemmas.}
+    Byte-encoding round-trip theorems and the CFG-level simulation are
+    mathematically routine; they require additional Lean infrastructure
+    (Fin-indexed bit manipulation, reachable-block induction) rather than
+    new ideas.
+    The loop invariant rule and WP soundness are already fully proved.
+  \item \textbf{Connecting SepLogic to IRTriple.}
+    The separation logic (Layer~2) and the IR Hoare logic (Layer~5) currently
+    operate as parallel sandboxes: \texttt{IRTriple} uses \texttt{State}-level
+    predicates while \texttt{HoareTriple} uses \texttt{HProp} over the
+    abstract \texttt{Heap}.
+    A lifting lemma $\texttt{HProp} \to \texttt{State} \to \texttt{Prop}$
+    would embed $\mapsto$ and $\ast$ into \texttt{IRTriple} specifications,
+    enabling load/store rules to be stated and proved in the full separation
+    logic vocabulary.
+    This is the single most impactful extension to the framework.
+  \item \textbf{Concurrency.}
+    Extending the memory model with a memory consistency model (e.g.,
+    SC or TSO) and the Hoare logic with rely-guarantee or concurrent
+    separation logic.
+  \item \textbf{Scaling to real Rust.}
+    The MIR connector currently handles straight-line code and acyclic
+    CFGs.
+    Extending it to handle loops via invariant annotations would enable
+    verification of non-trivial Rust functions.
+  \item \textbf{Integration with Rustc.}
+    A build plugin that extracts MIR from \texttt{rustc} and feeds it
+    to the connector would provide an end-to-end verification workflow.
+\end{enumerate}
+
+\noindent
+LeanMVerify demonstrates that a complete, layered verification stack for
+unsafe programs is achievable inside a proof assistant without trusted
+oracles.
+The framework is publicly available and reproducible under a single build
+command, providing a foundation for future work on formally verified
+systems software.

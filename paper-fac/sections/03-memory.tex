@@ -1,0 +1,184 @@
+%% ============================================================
+%%  §3  Memory Model
+%% ============================================================
+
+\section{The Memory Model}
+\label{sec:memory}
+
+The memory model is the foundation of LeanMVerify.
+It is defined in \texttt{LeanMVerify/Memory/} (files
+\texttt{Basic.lean}, \texttt{Operations.lean}, \texttt{Encoding.lean},
+and \texttt{Lemmas.lean}).
+
+\subsection{Core Types}
+
+\begin{definition}[Pointer]
+A \emph{pointer} is a pair $\langle\mathit{block},\mathit{offset}\rangle$
+where $\mathit{block} : \mathbb{N}$ is a block identifier (provenance tag)
+and $\mathit{offset} : \mathbb{N}$ is a byte displacement.
+Block $0$ is the null sentinel; no allocation ever uses it.
+\end{definition}
+
+\begin{lstlisting}[language=Lean4,caption={Pointer and typed byte.}]
+structure Ptr where
+  block  : BlockId   -- provenance tag (≠ 0 for live pointers)
+  offset : Offset
+
+inductive Byte where
+  | uninit   : Byte               -- unread byte: UB if loaded
+  | concrete : Fin 256 → Byte     -- 8-bit value
+  | ptrByte  : BlockId → Offset → Fin 8 → Byte  -- i-th byte of a pointer
+\end{lstlisting}
+
+The \texttt{Byte} type is the key innovation over CompCert's opaque values.
+By storing pointer provenance inside individual bytes (\texttt{ptrByte}),
+the model can track pointer bytes through arbitrary stores and loads,
+enabling exact round-trip lemmas: storing a pointer and loading it back
+returns exactly the original pointer, even when memory is byte-addressed.
+
+\begin{definition}[Block]
+A \emph{block} is a record $\{\mathit{size} : \mathbb{N},\;
+\mathit{alive} : \mathbb{B},\;
+\mathit{bytes} : \mathrm{Fin}\,\mathit{size} \to \texttt{Byte}\}$.
+\end{definition}
+
+Freed blocks remain in the memory map with $\mathit{alive} = \mathbf{false}$.
+This \emph{tombstone discipline} lets use-after-free be detected as a named
+UB rather than silently aliasing a fresh allocation.
+
+\subsection{Undefined Behaviour Taxonomy}
+\label{sec:ub-taxonomy}
+
+\begin{definition}[UBKind]
+The following forms of undefined behaviour are explicitly named:
+\end{definition}
+
+\begin{center}
+\small
+\begin{tabular}{ll}
+\toprule
+Constructor & Condition \\
+\midrule
+\texttt{outOfBounds b off}    & Access outside block $b$ \\
+\texttt{useAfterFree b}       & Access to freed block $b$ \\
+\texttt{uninitRead p}         & Reading an uninitialised byte at $p$ \\
+\texttt{doubleFree b}         & \texttt{free} on already-freed block \\
+\texttt{invalidFree p}        & \texttt{free} on null or interior pointer \\
+\texttt{nullDeref}            & Dereference of the null pointer \\
+\texttt{misaligned p align}   & Misaligned access \\
+\texttt{integerOverflow}      & Signed integer overflow \\
+\texttt{divisionByZero}       & Division or modulo by zero \\
+\texttt{ptrArithOOB}          & Pointer arithmetic escaping source block \\
+\texttt{aliasingViolation}    & TBAA violation \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The \texttt{aliasingViolation} constructor represents type-based alias analysis
+(TBAA) violations — accesses that a compiler would forbid under strict-aliasing
+rules (e.g., reading an \texttt{int} through a \texttt{float*} in C).
+It is included in the taxonomy for completeness and to enable future extensions
+that track type provenance; the current interpreter does not raise it because
+it does not perform aliasing analysis.
+All other UB constructors are actively raised by the memory operations defined
+in \S\ref{sec:memory}.
+
+\subsection{The MemResult Monad}
+
+\begin{definition}[MemResult]
+$\texttt{MemResult}\;\alpha$ has three constructors:
+$\texttt{ok}\;a$, $\texttt{ub}\;k$, and $\texttt{err}\;s$.
+\end{definition}
+
+\texttt{MemResult} is a monad: \texttt{bind} propagates the first UB or
+error encountered, short-circuiting further evaluation.
+Inside \texttt{do}-notation, \texttt{MemResult.throw\;k} raises a named UB.
+This allows memory operations to be composed monadically without explicit
+case analysis at every call site.
+
+\begin{lstlisting}[language=Lean4,caption={Sequential composition short-circuits UB.}]
+instance : Bind MemResult where
+  bind
+    | ok a,  f => f a      -- continue
+    | ub k,  _ => ub k     -- propagate UB
+    | err s, _ => err s    -- propagate error
+\end{lstlisting}
+
+\subsection{Memory State and Allocator}
+
+\begin{definition}[Memory]
+The \emph{memory state} is
+$\{\mathit{nextId} : \mathbb{N},\;
+ \mathit{blocks} : \texttt{Finmap}\;(\lambda\mathit{bid}\;{:}\;\texttt{BlockId} \Rightarrow \texttt{Block})\}$.
+\end{definition}
+
+\texttt{Memory.empty} initialises \texttt{nextId} to $1$, reserving block $0$
+for the null pointer.
+\texttt{alloc\;m\;n} allocates $n$ uninitialized bytes at \texttt{m.nextId},
+returns a base pointer, and increments \texttt{nextId}.
+Because fresh IDs are strictly greater than all existing ones, no aliasing
+is possible.
+
+\subsection{Primitive Operations}
+
+Four primitive operations build on \texttt{validateAccess}:
+
+\begin{lstlisting}[language=Lean4,caption={Access validation and byte-level load.}]
+def validateAccess (m : Memory) (p : Ptr) (sz : Nat)
+    : MemResult Block :=
+  if p.block = 0 then throw .nullDeref
+  else match m.blocks.lookup p.block with
+    | none     => throw (.outOfBounds p.block p.offset)
+    | some blk =>
+      if !blk.alive then throw (.useAfterFree p.block)
+      else if p.offset + sz > blk.size
+           then throw (.outOfBounds p.block p.offset)
+      else ok blk
+
+def loadByte (m : Memory) (p : Ptr) : MemResult Byte :=
+  match hva : validateAccess m p 1 with
+  | ub k  => ub k
+  | err s => err s
+  | ok blk =>
+    have h : p.offset < blk.size := ...
+    match blk.bytes ⟨p.offset, h⟩ with
+    | .uninit => ub (.uninitRead p)
+    | byte    => ok byte
+\end{lstlisting}
+
+\texttt{storeByte} updates the block's byte function pointwise.
+\texttt{loadBytes}/\texttt{storeBytes} handle $n$-byte accesses.
+\texttt{loadNat}/\texttt{storeNat} and \texttt{loadPtr}/\texttt{storePtr}
+(in \texttt{Encoding.lean}) compose byte operations into word-level
+accesses using little-endian encoding.
+
+\subsection{Key Lemmas}
+
+\begin{theorem}[\texttt{storeByte\_loadByte\_same}]
+\label{thm:slsame}
+If \texttt{storeByte\;m\;p\;b = ok\;m'}, then
+\texttt{loadByte\;m'\;p = ok\;b}~(assuming $b \neq \texttt{uninit}$).
+\end{theorem}
+
+\begin{theorem}[\texttt{storeByte\_loadByte\_diff}]
+\label{thm:sldiff}
+If \texttt{storeByte\;m\;p\;b = ok\;m'} and $q \neq p$
+(either different block or different offset), then
+\texttt{loadByte\;m'\;q = loadByte\;m\;q}.
+\end{theorem}
+
+Theorem~\ref{thm:sldiff} is the non-trivial coherence lemma.
+Its proof handles two disjointness cases (different block $\Rightarrow$
+trivial Finmap lookup; same block, different offset $\Rightarrow$
+pointwise byte function update) and requires careful Lean~4 proof engineering:
+nested struct literals in \texttt{have} type annotations trigger a parser
+error in Lean~4.30, so the updated block is named via \texttt{set} before
+the \texttt{have}.
+
+\begin{theorem}[\texttt{validateAccess\_bound}]
+If \texttt{validateAccess\;m\;p\;sz = ok\;blk}, then
+$p.\mathit{offset} + \mathit{sz} \leq \mathit{blk}.\mathit{size}$.
+\end{theorem}
+
+This bound lemma feeds into every load and store proof, guaranteeing that
+all Fin-indexed array accesses are within bounds.

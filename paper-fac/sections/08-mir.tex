@@ -1,0 +1,137 @@
+%% ============================================================
+%%  §8  MIR Connector
+%% ============================================================
+
+\section{The MIR Connector}
+\label{sec:mir}
+
+The MIR connector (\texttt{LeanMVerify/MIR/}) is a \emph{partially verified}
+bridge between Rust's Mid-level Intermediate Representation~\cite{rust2023mir}
+and LeanMVerify's IR (Layer~3).
+For straight-line MIR fragments (acyclic CFGs with no back edges),
+the translation is formally proved correct via a simulation relation.
+CFG-level simulation (loops) is admitted as future work.
+Files: \texttt{Syntax.lean}, \texttt{Semantics.lean},
+\texttt{Translator.lean}, \texttt{Correctness.lean}.
+
+\subsection{MIR Syntax}
+
+The MIR syntax layer models the key MIR constructs as Lean inductive types:
+
+\begin{center}
+\small
+\begin{tabular}{ll}
+\toprule
+MIR concept & Lean type \\
+\midrule
+Local variable        & \texttt{LocalIdx = Nat} \\
+Place                 & $\{\texttt{local\_} : \texttt{LocalIdx}\}$ \\
+Scalar constant       & \texttt{Scalar} (int, bool, unit) \\
+Operand               & \texttt{copy\;p} $\mid$ \texttt{move\;p} $\mid$ \texttt{const\;s} \\
+Binary operator       & \texttt{BinOp} (add, sub, mul, div, eq, ne, lt, le, gt, ge, offset, \ldots) \\
+Rvalue                & \texttt{use}, \texttt{binaryOp}, \texttt{unaryOp}, \texttt{ref}, \texttt{rawPtr}, \texttt{cast} \\
+Statement kind        & \texttt{assign\;d\;rv} $\mid$ \texttt{storageLive\;\_} $\mid$ \texttt{storageDead\;\_} $\mid$ \texttt{noop} \\
+Terminator            & \texttt{return\_}, \texttt{unreachable}, \texttt{goto}, \texttt{switchInt}, \texttt{assert\_}, \texttt{call} \\
+Basic block           & $\{\texttt{stmts} : \texttt{List\;StatementKind},\;\texttt{terminator} : \texttt{Terminator}\}$ \\
+Body                  & $\{\texttt{blocks} : \texttt{List\;BasicBlock}\}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{MIR Semantics}
+
+\texttt{MIRState} pairs a local variable store
+($\texttt{LocalIdx} \to \texttt{Option\;Val}$) with a \texttt{Memory}.
+\texttt{evalOperand}, \texttt{evalRvalue}, \texttt{execStatement}, and
+\texttt{execStatements} give a reference semantics for MIR, independent
+of the translation.
+
+\subsection{Translation}
+
+\paragraph{Variable naming.}
+MIR local $n$ translates to IR variable \texttt{"\_" ++ toString\;n}.
+This injective encoding is stated as \texttt{localName\_injective} (admitted;
+requires digit-encoding lemmas).
+
+\paragraph{Operands and rvalues.}
+\texttt{translateOperand} maps \texttt{copy\;p}/\texttt{move\;p} to
+\texttt{Expr.var\;(localName\;p.local\_)} and \texttt{const\;s} to the
+corresponding literal.
+\texttt{translateRvalue} handles the full rvalue grammar, encoding
+MIR operators not directly present in the IR (e.g., $\leq$ encoded as
+$\neg(r < l)$):
+
+\begin{lstlisting}[language=Lean4,caption={Binary operator translation.}]
+def translateBinOp (op : BinOp) (l r : Expr) : Expr :=
+  match op with
+  | .add => .add l r    | .sub => .sub l r
+  | .eq  => .eq  l r    | .ne  => .not (.eq l r)
+  | .lt  => .lt  l r    | .le  => .not (.lt r l)
+  | .gt  => .lt  r l    | .ge  => .not (.lt l r)
+  | .offset => .ptrAdd l r
+  | _ => .lit 0    -- bitwise/shift: not modelled
+\end{lstlisting}
+
+\paragraph{Statements.}
+\texttt{translateStatement} maps \texttt{assign\;d\;rv} to
+\texttt{Stmt.assign\;(localName\;d)\;(translateRvalue\;rv)};
+\texttt{storageLive}, \texttt{storageDead}, and \texttt{noop} translate
+to \texttt{Stmt.skip}.
+
+\paragraph{CFG linearisation.}
+\texttt{translateFrom\;body\;fuel\;bb\;visited} traverses the CFG starting
+at basic block \texttt{bb}, using \texttt{fuel} as a recursion bound.
+Back edges (detected via \texttt{visited}) become \texttt{Stmt.skip},
+conservatively modeling them as zero-trip loops.
+Binary conditional terminators (\texttt{switchInt} with one branch)
+translate to \texttt{Stmt.ite}; general switches translate the default branch.
+\texttt{call} terminators model the external call as a no-op and continue
+to the successor block.
+
+\subsection{Simulation Relation and Correctness}
+
+\begin{definition}[\texttt{MIRState.Sound}]
+$\texttt{ms.Sound}\;s \;\triangleq\;
+(\forall n\;v,\;\texttt{ms.locals}\;n = \texttt{some}\;v
+\;\to\; s.\mathit{env}.\texttt{get}\;(\texttt{localName}\;n) = \texttt{some}\;v)
+\wedge \texttt{ms.mem} = s.\mathit{mem}$.
+\end{definition}
+
+Sound states agree on all defined locals and share the same heap.
+
+\begin{theorem}[\texttt{evalOperand\_correct}]
+If $\texttt{ms.Sound}\;s$ and
+$\texttt{evalOperand}\;\mathit{ms}\;\mathit{op} = \texttt{some}\;v$,
+then $\texttt{evalExpr}\;s.\mathit{env}\;(\texttt{translateOperand}\;\mathit{op}) = \texttt{ok}\;v$.
+\end{theorem}
+
+\begin{theorem}[\texttt{evalRvalue\_correct}]
+If $\texttt{ms.Sound}\;s$ and
+$\texttt{evalRvalue}\;\mathit{ms}\;\mathit{rv} = \texttt{some}\;v$,
+then $\texttt{evalExpr}\;s.\mathit{env}\;(\texttt{translateRvalue}\;\mathit{rv}) = \texttt{ok}\;v$.
+\end{theorem}
+
+Proved for all rvalue constructors, including all binary operators
+(division zero-case handled by \texttt{by\_cases}), unary operators,
+\texttt{ref}/\texttt{rawPtr}, and all cast variants.
+
+\begin{theorem}[\texttt{execStatement\_correct}]
+If $\texttt{ms.Sound}\;s$ and
+$\texttt{execStatement}\;\mathit{ms}\;\mathit{stmt} = \texttt{some}\;\mathit{ms'}$,
+then $\exists s',\;
+\texttt{exec}\;1\;s\;(\texttt{translateStatement}\;\mathit{stmt}) = \texttt{ok}\;s'
+\wedge \texttt{ms'.Sound}\;s'$.
+\end{theorem}
+
+\begin{theorem}[\texttt{execStatements\_correct}]
+If $\texttt{ms.Sound}\;s$ and the MIR statement list executes to $\mathit{ms'}$,
+then the translated IR sequence executes to a sound state $s'$.
+Proved by induction on the statement list.
+\end{theorem}
+
+\begin{remark}
+\texttt{translateBody\_correct} (full CFG simulation) is admitted.
+For single-block bodies it reduces to \texttt{execStatements\_correct}.
+General CFG simulation requires an induction on the reachable-block
+partial order, which we identify as future work.
+\end{remark}

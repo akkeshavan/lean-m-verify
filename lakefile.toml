@@ -1,0 +1,10 @@
+name = "LeanMVerify"
+version = "0.1.0"
+defaultTargets = ["LeanMVerify"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+
+[[lean_lib]]
+name = "LeanMVerify"

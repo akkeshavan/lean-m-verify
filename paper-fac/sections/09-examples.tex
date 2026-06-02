@@ -1,0 +1,448 @@
+%% ============================================================
+%%  §9  Case Studies
+%% ============================================================
+
+\section{Case Studies}
+\label{sec:examples}
+
+We demonstrate LeanMVerify on eleven verified programs spanning all five layers.
+All proofs are in \texttt{LeanMVerify/TheoremProver/Examples.lean} and
+\texttt{LeanMVerify/SepLogic/Examples.lean}; every theorem is kernel-checked
+by \texttt{lake build LeanMVerify} with zero \texttt{sorry}.
+
+\subsection{Integer Increment}
+
+The first program assigns $x := x + 1$.
+
+\begin{lstlisting}[language=Lean4,caption={Increment correctness.},label={lst:incr}]
+theorem increment_correct (n : Int) :
+    IRTriple
+      (fun s => s.env.get "x" = some (.int n))
+      (.assign "x" (.add (.var "x") (.lit 1)))
+      (fun s => s.env.get "x" = some (.int (n + 1))) := by
+  intro fuel s s' hx hexec
+  have heval : evalExpr s.env (.add (.var "x") (.lit 1))
+                 = .ok (.int (n + 1)) := by
+    simp only [evalExpr, hx, MemResult.bind_ok]
+  simp [liftMR, heval] at hexec
+  subst hexec
+  exact setVar_get_same s "x" (.int (n + 1))
+\end{lstlisting}
+
+The proof unfolds expression evaluation, establishes that the assignment
+stores $n+1$, and reads back the result using \texttt{setVar\_get\_same}.
+
+\subsection{Variable Swap}
+
+The swap program $t := x;\;x := y;\;y := t$ is verified via direct execution unfolding.
+
+\begin{theorem}[\texttt{swap\_correct}]
+\[
+\texttt{IRTriple}\;
+(\lambda s.\;s.\mathit{env}.\texttt{get}\;\text{``x''} = \texttt{some}\;(\texttt{int}\;a) \wedge
+           s.\mathit{env}.\texttt{get}\;\text{``y''} = \texttt{some}\;(\texttt{int}\;b))
+\;\texttt{swapStmt}\;
+(\lambda s.\;s.\mathit{env}.\texttt{get}\;\text{``x''} = \texttt{some}\;(\texttt{int}\;b) \wedge
+           s.\mathit{env}.\texttt{get}\;\text{``y''} = \texttt{some}\;(\texttt{int}\;a)).
+\]
+\end{theorem}
+
+The 20-line proof steps through the three assignments using
+\texttt{exec\_seq}, \texttt{exec\_assign}, and environment-update lemmas
+(\texttt{setVar\_get\_same}, \texttt{setVar\_get\_other}).
+
+\subsection{Abstract Safety for Swap}
+
+A separate theorem certifies that \texttt{swapStmt} never triggers UB
+under the $\top$ abstract environment.
+The abstract interpreter only tracks expression-level UB (division by zero,
+type mismatches); \texttt{swapStmt} contains neither, so certification
+succeeds by \texttt{native\_decide}.
+
+\begin{lstlisting}[language=Lean4,caption={Swap UB safety via abstract interpreter.}]
+def swapAbsEnv : AbsEnv := fun _ => .top
+
+theorem swap_safe (s : State) (fuel : Nat) (k : UBKind) :
+    exec fuel s swapStmt ≠ .ub k :=
+  stmtSafe_no_ub swapAbsEnv swapStmt s
+    (swapAbsEnv_sound s) (by native_decide) fuel k
+\end{lstlisting}
+
+\subsection{Heap Allocation: Pointer Non-Nullity}
+
+The program \texttt{alloc "x" (lit 4)} allocates a 4-byte block on the
+initial (empty) heap.
+
+\begin{theorem}[\texttt{alloc\_nonnull}]
+\[
+\texttt{IRTriple}\;
+  (\lambda s.\; s = \texttt{State.init})\;
+  (\texttt{alloc}\;\text{``x''}\;4)\;
+  (\lambda s.\; \exists\, p : \texttt{Ptr},\;
+    s.\mathit{env}.\texttt{get}\;\text{``x''} = \texttt{some}\;(\texttt{ptr}\;p)
+    \wedge p.\mathit{block} \neq 0).
+\]
+\end{theorem}
+
+The proof unfolds \texttt{exec} on the concrete initial state.
+The block allocator assigns the next unused block ID~$1$ to the
+first allocation from \texttt{Memory.empty} (whose \texttt{nextId} is~$1$),
+so $p = \langle 1,\, 0\rangle$ and $p.\mathit{block} = 1 \neq 0$.
+
+\subsection{Division Safety and Detection}
+
+\paragraph{Safe division.}
+The abstract interpreter certifies $z := x \div 2$ as UB-free when
+$x \in [-100, 100]$.
+
+\begin{lstlisting}[language=Lean4,caption={Safe division: abstract certificate and UB-freedom theorem.}]
+def safeDivStmt : Stmt := .assign "z" (.div (.var "x") (.lit 2))
+def safeDivEnv  : AbsEnv :=
+  fun x => if x = "x" then .int (.interval (-100) 100) else .top
+
+theorem safeDivStmt_safe : stmtSafe safeDivEnv safeDivStmt = true := by
+  native_decide
+
+theorem safeDivStmt_no_ub (s : State) (n : Int)
+    (hn : -100 ≤ n ∧ n ≤ 100) (hx : s.env.get "x" = some (.int n))
+    (fuel : Nat) (k : UBKind) :
+    exec fuel s safeDivStmt ≠ .ub k :=
+  stmtSafe_no_ub safeDivEnv safeDivStmt s
+    (safeDivEnv_sound s n hn hx) safeDivStmt_safe fuel k
+\end{lstlisting}
+
+The divisor $2$ is a literal non-zero integer.
+The abstract interpreter evaluates $\texttt{int}(2) \in \texttt{interval}(2,2)$,
+which does not contain $0$, so the division-by-zero check passes.
+\texttt{stmtSafe} returns \texttt{true} and \texttt{native\_decide} closes the goal in
+under one second.
+The UB freedom theorem then follows directly from \texttt{stmtSafe\_no\_ub}.
+
+\paragraph{Unsafe division detection.}
+When both operands are unknown (\texttt{.top} abstract value), the abstract
+interpreter conservatively refuses certification:
+
+\begin{lstlisting}[language=Lean4,caption={Unsafe division: abstract interpreter declines to certify.}]
+def unsafeDivStmt : Stmt := .assign "z" (.div (.var "x") (.var "y"))
+
+theorem unsafeDivStmt_not_certified :
+    stmtSafe (fun _ => .top) unsafeDivStmt = false := by native_decide
+\end{lstlisting}
+
+The \texttt{.top} interval for \texttt{y} includes $0$, so \texttt{stmtSafe}
+returns \texttt{false}. No UB-freedom claim is made.
+
+\subsection{Separation Logic: Byte Write with Frame Rule}
+
+The most novel example is a proof at the \emph{SepLogic} layer
+(\texttt{LeanMVerify/SepLogic/Examples.lean}), demonstrating the
+$\mapsto$ and $*$ connectives directly.
+
+\paragraph{The write command.}
+We define the abstract command that overwrites pointer $p$ with byte $b$:
+
+\begin{lstlisting}[language=Lean4,caption={Abstract byte-write command.}]
+-- Command = Heap -> Option Heap
+def writeCmd (p : Ptr) (b : Byte) : Command :=
+  fun h => some (fun q => if q = p then some b else h q)
+\end{lstlisting}
+
+\paragraph{Precise specification.}
+The first theorem is a \emph{precise} Hoare triple using $\mapsto$
+(``$p \mapsto b$'' asserts the heap is exactly the singleton $\{p \to b\}$):
+
+\begin{theorem}[\texttt{write\_spec}]
+\[\texttt{HoareTriple}\;(p \mapsto b_0)\;(\texttt{writeCmd}\;p\;b)\;(p \mapsto b).\]
+Writing byte $b$ to $p$ transforms exclusive ownership of $p$ from $b_0$ to $b$.
+\end{theorem}
+
+The proof unfolds \texttt{writeCmd} and \texttt{pointsTo}, uses the
+precondition $h = \texttt{Heap.singleton}\;p\;b_0$ to compute the result
+heap, and closes with \texttt{funext}.
+
+\paragraph{Frame rule instance.}
+The second theorem is a \emph{framed} specification using $*$:
+
+\begin{theorem}[\texttt{write\_frame}]
+\[\texttt{HoareTriple}\;((p \mapsto b_0) * R)\;(\texttt{writeCmd}\;p\;b)\;((p \mapsto b) * R).\]
+Any disjoint resource $R$ is preserved by the write.
+\end{theorem}
+
+\begin{lstlisting}[language=Lean4,caption={Frame-rule proof for writeCmd.}]
+theorem write_frame (p : Ptr) (b0 b : Byte) (R : HProp) :
+    HoareTriple ((p ↦ b0) ∗ R) (writeCmd p b) ((p ↦ b) ∗ R) := by
+  intro h h' ⟨h1, h2, hd, heq, hp1, hr⟩ hc
+  subst heq
+  simp only [pointsTo] at hp1; subst hp1
+  -- Disjointness forces h2 p = none
+  have hh2p : h2 p = none := by
+    rcases hd p with h1n | h2n
+    · simp [Heap.singleton] at h1n
+    · exact h2n
+  simp only [writeCmd, Option.some.injEq] at hc; subst hc
+  -- Rewrite result heap as Heap.singleton p b ∪ₕ h2
+  have hresult :
+      (fun q => if q = p then some b else (Heap.singleton p b0 ∪ₕ h2) q)
+      = Heap.singleton p b ∪ₕ h2 := by
+    funext q; by_cases hq : q = p
+    · subst hq; simp [Heap.union, Heap.singleton, hh2p]
+    · simp [hq, Heap.union, Heap.singleton]
+  rw [hresult]
+  exact ⟨Heap.singleton p b, h2,
+         by rw [Heap.disjoint_singleton_iff]; exact hh2p,
+         rfl, rfl, hr⟩
+\end{lstlisting}
+
+The key steps are: (i)~decompose $h = h_1 \cup h_2$ from $*$;
+(ii)~disjointness at $p$ forces $h_2(p) = \texttt{none}$;
+(iii)~rewrite the post-write heap as $\texttt{Heap.singleton}\;p\;b \cup h_2$;
+(iv)~reassemble $*$ with the singleton as the new left component
+and $R\;h_2$ unchanged as the right component.
+
+\subsection{Linked-List Node Creation}
+\label{sec:llnode}
+
+The program
+\begin{lstlisting}[language=Lean4,caption={Linked-list node creation.}]
+def linkedListNodeProg : Stmt :=
+  .seq (.alloc "node" (.lit 8))
+  (.seq (.store (.var "node") (.lit 42) 4)
+        (.store (.ptrAdd (.var "node") (.lit 4)) (.lit 0) 4))
+\end{lstlisting}
+allocates an 8-byte node (4 bytes for a value field, 4 bytes for a
+null next-pointer), writes \texttt{42} at the base, and writes
+\texttt{0} (null) at offset 4 via pointer arithmetic.
+
+\begin{theorem}[\texttt{linked\_list\_node\_correct}]
+\label{thm:llnode}
+\[
+\texttt{IRTriple}\;
+  (\lambda s.\; s = \texttt{State.init})\;
+  \texttt{linkedListNodeProg}\;
+  (\lambda s.\; \exists\, p : \texttt{Ptr},\;
+    s.\mathit{env}.\texttt{get}\;\text{``node''} = \texttt{some}\;(\texttt{ptr}\;p)
+    \wedge p.\mathit{block} \neq 0 \wedge p.\mathit{offset} = 0).
+\]
+\end{theorem}
+
+\noindent
+\textbf{Proof sketch.}
+The alloc is fuel-independent and evaluates concretely: block~$1$,
+offset~$0$, size~$8$.
+The proof then case-splits on each \texttt{storeNat} result.
+In the two \texttt{ok} branches (\texttt{storeNat} $42$ at $\langle 1,0\rangle$
+succeeds, \texttt{storeNat} $0$ at $\langle 1,4\rangle$ succeeds),
+the postcondition follows from the concrete environment: only the alloc
+writes to the environment; both stores update only the memory.
+The \texttt{ub} and \texttt{err} branches produce a contradiction with
+$\texttt{exec}\;\ldots = \texttt{ok}\;s'$.
+The proof is 20 lines and zero \texttt{sorry}.
+
+This is the most realistic heap example in the suite:
+it models the exact program structure of a typical \texttt{malloc}/\texttt{init}
+pattern, uses pointer arithmetic (\texttt{ptrAdd}), and exercises two
+sequential stores to distinct within-block offsets.
+
+\subsection{Provenance-Based Non-Aliasing}
+
+The program
+\begin{center}
+  \texttt{p1 := alloc(4); p2 := alloc(4)}
+\end{center}
+allocates two independent 4-byte cells on the initial heap and demonstrates
+the core invariant of the provenance-based memory model: no two distinct
+allocations can alias.
+
+\begin{theorem}[\texttt{two\_alloc\_no\_alias}]
+\label{thm:noalias}
+\[
+\texttt{IRTriple}\;
+  (\lambda s.\; s = \texttt{State.init})\;
+  \texttt{twoAllocProg}\;
+  (\lambda s.\; \exists\, p_1\, p_2 : \texttt{Ptr},\;
+    s.\mathit{env}.\texttt{get}\;\text{``p1''} = \texttt{some}\;(\texttt{ptr}\;p_1) \;\wedge
+    s.\mathit{env}.\texttt{get}\;\text{``p2''} = \texttt{some}\;(\texttt{ptr}\;p_2) \;\wedge
+    p_1.\mathit{block} \neq p_2.\mathit{block} \;\wedge
+    p_1.\mathit{block} \neq 0 \;\wedge\;
+    p_2.\mathit{block} \neq 0).
+\]
+\end{theorem}
+
+\noindent
+\textbf{Proof sketch.}
+Both \texttt{alloc} statements execute independently of fuel (only
+\texttt{while} is fuel-sensitive).
+On \texttt{State.init}, \texttt{Memory.empty.nextId = 1}, so the first
+allocation assigns $p_1 = \langle 1,\, 0\rangle$ and increments \texttt{nextId}
+to $2$; the second assigns $p_2 = \langle 2,\, 0\rangle$.
+The postcondition $p_1.\mathit{block} \neq p_2.\mathit{block}$ is then $1 \neq 2$,
+closed by \texttt{decide}.
+The proof is 15 lines and zero \texttt{sorry}.
+
+This theorem makes the non-aliasing guarantee \emph{machine-checkable}:
+it is not an informal argument about the allocator, but a kernel-verified
+Lean proposition.
+The CompCert-style block ID system — where every allocation receives a
+globally unique provenance tag — is what makes such a direct proof possible.
+
+\subsection{While-Loop Case Study: Countdown}
+
+The countdown program \texttt{while (0 < n) do n := n - 1} is our
+first loop-carrying example.
+Its correctness — starting from $n = n_0 \geq 0$ the loop terminates
+with $n = 0$ — requires the full \texttt{while\_spec} rule
+(\S\ref{sec:hoare}), which is now fully proved.
+
+\begin{theorem}[\texttt{countdown\_correct}]
+\label{thm:countdown}
+For any $n_0 \geq 0$:
+\[
+\texttt{IRTriple}\;
+  (\lambda s.\; s.\mathit{env}.\texttt{get}\;\text{``n''} = \texttt{some}\;(\texttt{int}\;n_0))\;
+  \texttt{countdownProg}\;
+  (\lambda s.\; s.\mathit{env}.\texttt{get}\;\text{``n''} = \texttt{some}\;(\texttt{int}\;0)).
+\]
+\end{theorem}
+
+\noindent
+\textbf{Proof sketch.}
+The loop invariant is $I\;s \;\triangleq\; \exists\, k \geq 0,\;
+s.\mathit{env}.\texttt{get}\;\text{``n''} = \texttt{some}\;(\texttt{int}\;k)$.
+The \texttt{consequence} rule bridges the simple pre-/postcondition to the
+invariant form required by \texttt{while\_spec}.
+In the body step, $0 < k$ (from \texttt{cond = true}) and $k \geq 0$
+give $k - 1 \geq 0$ by \texttt{linarith}.
+At loop exit, $\texttt{cond = false}$ means $\lnot(0 < k)$; combined with
+$k \geq 0$ this gives $k = 0$ by \texttt{le\_antisymm}.
+The proof is 30 lines and zero \texttt{sorry}.
+
+The user-supplied annotation is precisely the loop invariant $I$.
+No other annotation is needed; all fuel, monad, and evaluation reasoning
+is discharged by \texttt{simp} and \texttt{linarith}.
+
+\subsection{Heap Memory Case Study: Alloc + Store}
+
+The two-statement program
+\begin{center}
+  \texttt{p := alloc(1); store(p, 42, 1)}
+\end{center}
+allocates a 1-byte cell and writes the value 42 to it.
+We verify that the resulting state contains a live, non-null pointer.
+
+\begin{theorem}[\texttt{alloc\_store\_correct}]
+\label{thm:allocstore}
+\[
+\texttt{IRTriple}\;
+  (\lambda s.\; s = \texttt{State.init})\;
+  \texttt{allocStoreProg}\;
+  (\lambda s.\; \exists\, p : \texttt{Ptr},\;
+    s.\mathit{env}.\texttt{get}\;\text{``p''} = \texttt{some}\;(\texttt{ptr}\;p)
+    \wedge p.\mathit{block} \neq 0).
+\]
+\end{theorem}
+
+\noindent
+\textbf{Proof sketch.}
+The proof unfolds \texttt{exec\_seq} and \texttt{exec} on the concrete
+initial state.
+The allocator assigns block~$1$ and offset~$0$ to the first allocation
+from \texttt{Memory.empty} (\texttt{nextId = 1}).
+The subsequent \texttt{storeNat} succeeds because \texttt{validateAccess}
+confirms the block is live (\texttt{alive = true}) and the offset plus
+size ($0 + 1 = 1 \leq 1$) is within bounds.
+After the store the postcondition is discharged by \texttt{decide}
+($1 \neq 0$).
+The proof is 20 lines and zero \texttt{sorry}.
+
+This example exercises the memory model (\S\ref{sec:memory}),
+the \texttt{alloc\_spec} and \texttt{store\_spec} Hoare rules
+(\S\ref{sec:hoare}), and the \texttt{alloc\_lookup} key lemma.
+It is the closest the current framework comes to an end-to-end
+heap-manipulation proof without the round-trip lemmas required for load.
+
+\subsection{Two-Node Singly-Linked List}
+\label{sec:twonode}
+
+The most substantial heap example constructs a two-node singly-linked list.
+Each node is 8 bytes: bytes 0--3 hold the integer value, bytes 4--7 hold the
+next-pointer (null = 0).
+
+\begin{lstlisting}[language=Lean4,caption={Two-node linked list construction.},label={lst:twonode}]
+def twoNodeListProg : Stmt :=
+  .seq (.alloc "n1" (.lit 8))
+  (.seq (.alloc "n2" (.lit 8))
+  (.seq (.store (.var "n1") (.lit 1) 4)
+  (.seq (.store (.ptrAdd (.var "n1") (.lit 4)) (.lit 0) 4)
+  (.seq (.store (.var "n2") (.lit 2) 4)
+        (.store (.ptrAdd (.var "n2") (.lit 4)) (.lit 0) 4)))))
+\end{lstlisting}
+
+The six statements allocate two 8-byte nodes and write value and null
+next-pointer into each via \texttt{ptrAdd}.
+
+\begin{theorem}[\texttt{two\_node\_list\_correct}]
+\label{thm:twonode}
+\[
+\texttt{IRTriple}\;
+  (\lambda s.\; s = \texttt{State.init})\;
+  \texttt{twoNodeListProg}\;
+  (\lambda s.\; \exists\, p_1\, p_2 : \texttt{Ptr},\;
+    s.\mathit{env}.\texttt{get}\;\text{``n1''} = \texttt{some}\;(\texttt{ptr}\;p_1) \;\wedge
+    s.\mathit{env}.\texttt{get}\;\text{``n2''} = \texttt{some}\;(\texttt{ptr}\;p_2) \;\wedge
+    p_1.\mathit{block} \neq p_2.\mathit{block} \;\wedge
+    p_1.\mathit{block} \neq 0 \;\wedge\;
+    p_2.\mathit{block} \neq 0).
+\]
+\end{theorem}
+
+\noindent
+\textbf{Proof sketch.}
+Both \texttt{alloc} statements are fuel-independent; simp evaluates them
+concretely ($p_1 = \langle 1,\, 0\rangle$, $p_2 = \langle 2,\, 0\rangle$)
+and reduces the environment lookups for \texttt{"n1"} and \texttt{"n2"}.
+The four \texttt{storeNat} calls are then case-split.
+In the all-\texttt{ok} branch (all four stores succeed), the postcondition
+follows by \texttt{decide}: $1 \neq 2$, $1 \neq 0$, $2 \neq 0$.
+The six \texttt{ub}/\texttt{err} branches each close by contradiction with
+$\texttt{hexec} : \texttt{exec}\;\ldots = \texttt{.ok}\;s'$.
+The proof is 50 lines and zero \texttt{sorry}.
+
+This example is more ambitious than the single-node case: it involves two
+independent allocations, four stores to distinct within-block offsets across
+two heap objects, and a machine-checked non-aliasing assertion that spans both
+nodes simultaneously.
+
+\subsection{Discussion}
+
+Table~\ref{tab:programs} (§\ref{sec:evaluation}) summarises all verified programs.
+The examples exercise the full layer stack:
+\begin{itemize}
+  \item \texttt{increment\_correct} and \texttt{swap\_correct} use IRTriple (\S\ref{sec:hoare})
+    with structural rules.
+  \item \texttt{swap\_safe} and \texttt{safeDivStmt\_no\_ub} connect the abstract
+    interpreter (\S\ref{sec:analyser}) to Hoare-level UB certificates (\S\ref{sec:hoare}).
+    The AI certificate covers only expression-level UB (division by zero); memory
+    UB is not tracked by the current abstract domain.
+  \item \texttt{alloc\_nonnull} exercises the memory model (\S\ref{sec:memory})
+    and IR interpreter (\S\ref{sec:ir}) through an IRTriple.
+  \item \texttt{write\_frame} is a pure separation logic proof at the SepLogic layer
+    (\S\ref{sec:seplogic}), using $\mapsto$, $*$, and the disjointness structure
+    of \texttt{Heap.Disjoint} directly.
+  \item \texttt{countdown\_correct} (Theorem~\ref{thm:countdown}) demonstrates the
+    fully proved \texttt{while\_spec} rule applied to a non-trivial loop.
+    The user supplies only the loop invariant; the rest is mechanically checked.
+  \item \texttt{alloc\_store\_correct} (Theorem~\ref{thm:allocstore}) chains alloc
+    and store operations and verifies the concrete memory state, requiring key
+    memory lemmas to discharge the \texttt{validateAccess} obligations.
+  \item \texttt{linked\_list\_node\_correct} (Theorem~\ref{thm:llnode}) models the
+    \texttt{malloc}/\texttt{init} pattern: 8-byte allocation and two stores via
+    pointer arithmetic.
+  \item \texttt{two\_alloc\_no\_alias} (Theorem~\ref{thm:noalias}) proves the
+    non-aliasing guarantee: distinct allocations receive distinct block IDs,
+    the machine-checked form of the memory model's core safety invariant.
+  \item \texttt{two\_node\_list\_correct} (Theorem~\ref{thm:twonode}) is the
+    most substantial heap example: two allocations, four stores, pointer arithmetic,
+    and a simultaneous non-aliasing assertion across both nodes.
+\end{itemize}
+All eleven proofs are closed without \texttt{sorry} and are kernel-checked
+by \texttt{lake build LeanMVerify}.

@@ -1,0 +1,139 @@
+%% ============================================================
+%%  §4  Separation Logic
+%% ============================================================
+
+\section{Separation Logic}
+\label{sec:seplogic}
+
+The separation logic layer (\texttt{LeanMVerify/SepLogic/}) provides the
+assertion language for reasoning about heap programs.
+It is defined in three files: \texttt{Heap.lean}, \texttt{Connectives.lean},
+and \texttt{Properties.lean}.
+
+\subsection{Heap Model}
+
+Rather than using the full \texttt{Memory} type directly, separation logic
+operates on a simplified \emph{heap} that abstracts away block metadata:
+
+\begin{definition}[Heap]
+$\texttt{Heap} = \texttt{Ptr} \to \texttt{Option}\;\texttt{Byte}$
+— a partial map from pointers to bytes.
+\end{definition}
+
+This finite total-function representation (with \texttt{none} meaning
+``not owned'') is standard in mechanized separation logics~\cite{jung2018iris}
+and lets us define all connectives as simple Lean functions without
+additional axioms.
+
+Key heap operations:
+\begin{itemize}
+  \item $\texttt{Heap.emp} = \lambda\_ \Rightarrow \texttt{none}$ — the empty heap.
+  \item $\texttt{Heap.singleton}\;p\;b = \lambda q \Rightarrow \texttt{if}\;q = p\;\texttt{then some}\;b\;\texttt{else none}$.
+  \item $h_1 \cup_h h_2$ — union (defined only when disjoint).
+  \item $\texttt{Heap.Disjoint}\;h_1\;h_2 = \forall p,\;h_1\;p = \texttt{none} \lor h_2\;p = \texttt{none}$.
+\end{itemize}
+
+\subsection{Heap Predicates and Connectives}
+
+\begin{definition}[HProp]
+$\texttt{HProp} = \texttt{Heap} \to \texttt{Prop}$.
+Heap predicates are Lean propositions over heaps.
+\end{definition}
+
+The connectives are:
+
+\begin{center}
+\small
+\begin{tabular}{lll}
+\toprule
+Notation & Definition & Meaning \\
+\midrule
+$\mathbf{emp}$      & $\lambda h.\; h = \texttt{Heap.emp}$                           & Heap is empty \\
+$p \mapsto b$       & $\lambda h.\; h = \texttt{singleton}\;p\;b$                    & Singleton heap \\
+$p \mapsto{?} b$    & $\lambda h.\; h\;p = \texttt{some}\;b$                         & Imprecise points-to \\
+$P \ast Q$          & $\lambda h.\; \exists h_1\;h_2,\;\mathit{Disj} \wedge h = h_1\cup_h h_2 \wedge P\;h_1 \wedge Q\;h_2$ & Separating conjunction \\
+$P \mathbin{-\!\ast} Q$ & $\lambda h.\; \forall h',\;\mathit{Disj}\;h\;h' \to P\;h' \to Q\;(h\cup_h h')$ & Magic wand \\
+$\lceil\phi\rceil$  & $\lambda\_.\;\phi$                                              & Pure lift \\
+$\exists_h x,\;P$   & $\lambda h.\;\exists x,\;P\;x\;h$                              & Heap existential \\
+$P \Rightarrow_s Q$ & $\forall h,\;P\;h \to Q\;h$                                   & Entailment \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Design: Shallow Embedding}
+
+The shallow embedding means every connective is a Lean function, not a
+syntactic constructor.
+Proofs of heap properties are ordinary Lean proofs using Lean's own logic.
+The key advantage is that the full expressive power of Lean's type theory
+is available without building a separate reification mechanism.
+The tradeoff, noted in \S\ref{sec:background}, is that heap predicates
+cannot be decided or enumerated.
+
+\subsection{Algebraic Laws}
+
+The following laws are proved in \texttt{Properties.lean}:
+
+\begin{theorem}[\texttt{sep\_comm}]
+$P \ast Q \Rightarrow_s Q \ast P$.
+\end{theorem}
+
+\begin{theorem}[\texttt{sep\_assoc}]
+$(P \ast Q) \ast R \Rightarrow_s P \ast (Q \ast R)$.
+\end{theorem}
+
+\begin{theorem}[\texttt{sep\_emp\_left}, \texttt{sep\_emp\_right}]
+$\mathbf{emp} \ast P \Rightarrow_s P$ and $P \ast \mathbf{emp} \Rightarrow_s P$.
+\end{theorem}
+
+\begin{theorem}[\texttt{wand\_intro}, \texttt{wand\_elim}]
+$(P \ast Q \Rightarrow_s R) \iff (P \Rightarrow_s Q \mathbin{-\!\ast} R)$
+(adjunction between $\ast$ and $\mathbin{-\!\ast}$).
+\end{theorem}
+
+\begin{theorem}[\texttt{pure\_intro}]
+$P\;h \to \lceil\phi\rceil \ast P \Rightarrow_s P$ when $\phi$ holds.
+\end{theorem}
+
+\begin{remark}
+Two lemmas — \texttt{pure\_elim\_sep} and \texttt{pure\_pre} — are admitted
+with \texttt{sorry} in the current artefact.
+Both follow from the frame rule and pure lifting but require a small
+auxiliary about Heap disjointness that was deferred.
+All other algebraic laws are fully proved.
+\end{remark}
+
+\subsection{Hoare Triples over Heaps}
+
+\texttt{SepLogic/HoareTriple.lean} defines a Hoare triple for
+heap-transforming commands:
+
+\begin{definition}[Heap HoareTriple]
+$\texttt{HoareTriple}\;P\;c\;Q$, where
+$c : \texttt{Heap} \to \texttt{Option}\;\texttt{Heap}$, means:
+for all $h$ and $h'$, if $P\;h$ and $c\;h = \texttt{some}\;h'$,
+then $Q\;h'$.
+\end{definition}
+
+This heap-level triple is the specification vehicle for pointer-manipulating
+commands expressed purely in terms of the abstract \texttt{Heap} model.
+
+\begin{remark}[Relationship between Layer~2 and Layer~5]
+\label{rem:sep-ir-interface}
+The SepLogic \texttt{HoareTriple} (Layer~2) and the IR \texttt{IRTriple}
+(Layer~5) are currently \emph{parallel}, not composed.
+The two layers share the concrete types \texttt{Ptr} and \texttt{Byte}
+(from Layer~1), but they operate on different state representations:
+\texttt{HoareTriple} reasons about the abstract \texttt{Heap = Ptr $\to$
+Option~Byte} model, while \texttt{IRTriple} reasons about full IR
+\texttt{State} records (variable environment + \texttt{Memory}).
+The SepLogic connectives ($\mapsto$, $\ast$) are therefore not yet
+embedded in IR pre/postconditions.
+\S\ref{sec:examples} demonstrates both layers on separate examples;
+the frame-rule proof in \S\ref{sec:examples} (writeCmd) operates at the
+SepLogic level, while the IRTriple examples operate at the IR level.
+Connecting the two via a \emph{lifting lemma}
+($\texttt{HProp} \to \texttt{State} \to \texttt{Prop}$) and extending
+load/store specifications to use $\mapsto$ and $\ast$ is identified as
+the central direction for future work (\S\ref{sec:conclusion}).
+\end{remark}

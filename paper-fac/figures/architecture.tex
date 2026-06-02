@@ -1,0 +1,64 @@
+%% ============================================================
+%%  figures/architecture.tex
+%%  Five-layer architecture diagram for LeanMVerify
+%% ============================================================
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  layer/.style={
+    draw, rounded corners=4pt,
+    minimum width=9.5cm, minimum height=0.75cm,
+    font=\small\bfseries, align=center,
+    inner sep=4pt
+  },
+  sublabel/.style={font=\scriptsize\itshape, align=center},
+  >=Stealth
+]
+
+%% Layers from bottom to top
+\node[layer, fill=blue!10]  (L1) at (0,0)
+  {Layer 1: Memory Model \quad\footnotesize(\texttt{Memory/})};
+\node[sublabel] at (5.2,0)
+  {\texttt{MemResult} · \texttt{Ptr} · \texttt{Byte} · \texttt{Block} · \texttt{alloc/free/load/store}};
+
+\node[layer, fill=green!10] (L2) at (0,1.1)
+  {Layer 2: Separation Logic \quad\footnotesize(\texttt{SepLogic/})};
+\node[sublabel] at (5.2,1.1)
+  {\texttt{Heap} · \texttt{emp} · $\mapsto$ · $\ast$ · $-\!\ast$ · $\lceil\phi\rceil$ · entailment laws};
+
+\node[layer, fill=yellow!15] (L3) at (0,2.2)
+  {Layer 3: IR + Interpreter \quad\footnotesize(\texttt{IR/})};
+\node[sublabel] at (5.2,2.2)
+  {\texttt{Expr} · \texttt{Stmt} · \texttt{exec} · \texttt{Outcome} · structural lemmas};
+
+\node[layer, fill=orange!15] (L4) at (0,3.3)
+  {Layer 4: Abstract Interpreter \quad\footnotesize(\texttt{Analyser/})};
+\node[sublabel] at (5.2,3.3)
+  {\texttt{IntAbs} · \texttt{AbsVal} · transfer functions · soundness};
+
+\node[layer, fill=red!10]   (L5) at (0,4.4)
+  {Layer 5: Hoare Logic + WP \quad\footnotesize(\texttt{TheoremProver/})};
+\node[sublabel] at (5.2,4.4)
+  {\texttt{IRTriple} · \texttt{wp\_sound} · \texttt{stmtSafe\_no\_ub} · increment/swap};
+
+%% MIR connector on the side
+\node[layer, fill=purple!10, minimum width=3cm, minimum height=2.0cm,
+      text width=2.8cm] (MIR) at (7.0,1.6)
+  {MIR\\Connector\\[2pt]\footnotesize(\texttt{MIR/})};
+
+%% Arrows
+\draw[->] (L1.north) -- (L2.south);
+\draw[->] (L2.north) -- (L3.south);
+\draw[->] (L3.north) -- (L4.south);
+\draw[->] (L4.north) -- (L5.south);
+\draw[->, dashed] (MIR.west) -- +(-0.5,0) |- (L3.east)
+  node[midway, right=2pt, font=\scriptsize] {translates to};
+
+\end{tikzpicture}
+\caption{The five-layer architecture of LeanMVerify.
+         Each layer builds on the one below; the MIR connector
+         translates Rust's Mid-level IR into Layer~3's IR via a
+         proved simulation relation.}
+\label{fig:architecture}
+\end{figure}

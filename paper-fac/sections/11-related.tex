@@ -1,0 +1,108 @@
+%% ============================================================
+%%  §11  Related Work
+%% ============================================================
+
+\section{Related Work}
+\label{sec:related}
+
+\subsection{Feature Comparison}
+
+Table~\ref{tab:comparison} positions LeanMVerify against the closest
+related systems.
+
+\begin{table}[t]
+\caption{Feature comparison of verification frameworks for unsafe/low-level programs.
+  \checkmark = fully supported; $\sim$ = partial or ongoing; $\times$ = not supported;
+  ``SMT'' = discharged by untrusted solver.}
+\label{tab:comparison}
+\centering
+\small
+\begin{tabular}{lccccc}
+\toprule
+Feature & LeanMVerify & VST & \textsc{Iris} & Prusti & Creusot \\
+\midrule
+Proof assistant language & Lean~4 & Coq & Coq & Rust/Why3 & Rust/Why3 \\
+Unsafe raw pointers & \checkmark & \checkmark & \checkmark & $\sim$ & $\sim$ \\
+Verified memory model & \checkmark & \checkmark & \checkmark & $\times$ & $\times$ \\
+Separation logic & \checkmark & \checkmark & \checkmark & $\times$ & $\times$ \\
+Abstract interpretation & \checkmark & $\times$ & $\times$ & SMT & SMT \\
+AI-to-Hoare certificate & \checkmark & $\times$ & $\times$ & $\times$ & $\times$ \\
+MIR/Rust frontend & $\sim$ & $\times$ & $\times$ & \checkmark & \checkmark \\
+Concurrency & $\times$ & $\times$ & \checkmark & $\times$ & $\times$ \\
+Kernel-only trust base & \checkmark & \checkmark & \checkmark & $\times$ & $\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Related Systems}
+
+\paragraph{CompCert.}
+The CompCert verified C compiler~\cite{leroy2009compcert} provides a
+formally verified compilation chain from C to assembly.
+Its memory model~\cite{leroy2008memory}, with block-based provenance and
+typed values, is the direct inspiration for LeanMVerify's memory layer.
+The key differences are: (a)~CompCert is defined in Coq and targets
+compiler correctness, not program verification; (b)~LeanMVerify embeds
+the memory model as a library for program-level reasoning;
+(c)~LeanMVerify adds a typed byte representation (\texttt{ptrByte}) that
+enables byte-granularity pointer round-trip theorems.
+
+\paragraph{Iris and HeapLang.}
+Iris~\cite{jung2018iris} is a state-of-the-art higher-order concurrent
+separation logic framework mechanized in Coq.
+HeapLang is Iris's reference language with heap operations.
+LeanMVerify's separation logic layer follows the same shallow-embedding
+style as Iris.
+The main differences are: Iris targets concurrent programs with ghost state
+and invariants; LeanMVerify targets sequential unsafe programs and emphasizes
+an explicit UB taxonomy.
+
+\paragraph{VeriFast.}
+VeriFast~\cite{jacobs2011verifast} is a verification tool for C and Java
+based on separation logic.
+It uses a dedicated assertion language and automated SMT-based proof search.
+Unlike LeanMVerify, VeriFast's verifier is not itself formally proved
+correct; its soundness depends on trusting the SMT oracle.
+
+\paragraph{Prusti and Creusot.}
+Prusti~\cite{astrauskas2019prusti} and Creusot~\cite{creusot2022}
+verify safe Rust programs through automated SMT discharging.
+Both exploit Rust's ownership system to avoid aliasing reasoning.
+Neither handles raw pointers or manual memory management.
+LeanMVerify targets exactly this unsafe fragment.
+
+\paragraph{Cerberus.}
+Cerberus~\cite{memarian2019cerberus} gives a formal semantics for C,
+including a detailed provenance model for pointers.
+It is not a proof assistant library; its goal is executable semantics
+and testing rather than machine-checked program proofs.
+
+\paragraph{RefinedRust.}
+RefinedRust~\cite{gaeher2024refinedrust} is a recent framework for
+verifying Rust programs using Iris in Coq, handling ownership types
+and borrowing.
+It is considerably more expressive than LeanMVerify for safe Rust but
+targets a different fragment; the interaction with unsafe code is an open
+problem in that line of work as well.
+
+\paragraph{VST and Frama-C.}
+The Verified Software Toolchain (VST)~\cite{appel2014vst}) verifies C programs
+in Coq using a separation logic built on top of CompCert's memory model.
+Frama-C~\cite{cuoq2012framac} provides a family of plug-ins for C analysis
+and verification.
+Both are mature tools for C; LeanMVerify targets Rust's unsafe fragment and
+is built in Lean~4.
+
+\paragraph{Abstract interpretation in proof assistants.}
+Jourdan et al.~\cite{jourdan2015compcert} verified an abstract interpreter
+inside CompCert's Coq proof.
+LeanMVerify's abstract interpreter follows the same approach in Lean~4:
+the soundness theorem is a Lean proposition proved by the kernel, not a
+property of a separate trusted tool.
+
+\paragraph{Lean 4 verification projects.}
+Several recent projects use Lean~4 for program verification.
+Mathlib4~\cite{mathlib2020} provides the mathematical foundation.
+LNSym~\cite{lnsym2024} verifies ARM instruction semantics.
+LeanMVerify is, to our knowledge, the first Lean~4 framework targeting
+unsafe Rust/C at the memory-model level.

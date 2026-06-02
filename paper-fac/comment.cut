@@ -1,0 +1,7 @@
+All scientific contributions — research design, theorem statements, proof
+strategies, architectural decisions, and conclusions — are the author's own.
+An AI coding assistant (Claude Code, Anthropic) was used to generate and
+test Lean~4 proof scripts and improve the text of this paper, under the
+author's direction throughout.
+No theorem is claimed without independent Lean kernel verification;
+\texttt{lake build LeanMVerify} is the sole reproducibility certificate.

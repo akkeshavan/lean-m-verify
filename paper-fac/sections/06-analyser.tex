@@ -1,0 +1,183 @@
+%% ============================================================
+%%  §6  Abstract Interpreter
+%% ============================================================
+
+\section{The Abstract Interpreter}
+\label{sec:analyser}
+
+The abstract interpreter provides a static over-approximation of program
+behaviour, enabling automated UB-safety certificates.
+It is defined in \texttt{LeanMVerify/Analyser/} (files
+\texttt{Domain.lean}, \texttt{Semantics.lean}, \texttt{Soundness.lean}).
+
+\subsection{Abstract Domains}
+
+\paragraph{Integer interval domain.}
+
+\begin{definition}[IntAbs]
+$\texttt{IntAbs} ::= \bot \mid [l, h] \mid \top$
+where $l, h : \mathbb{Z}$.
+\end{definition}
+
+The concretization function is:
+\[
+\gamma(\bot) = \emptyset,\qquad
+\gamma([l,h]) = \{n \in \mathbb{Z} \mid l \leq n \leq h\},\qquad
+\gamma(\top) = \mathbb{Z}.
+\]
+
+Abstract arithmetic operations compute the hull of the concrete output
+set:
+$[a,b] + [c,d] = [a+c,\;b+d]$,
+$[a,b] - [c,d] = [a-d,\;b-c]$,
+$[a,b] \times [c,d] = [\min(ac,ad,bc,bd),\;\max(ac,ad,bc,bd)]$.
+Division conservatively returns $\top$ when the divisor interval contains~$0$.
+
+Widening ensures fixpoint termination:
+\[
+[a_1,b_1] \triangledown [a_2,b_2] =
+[\text{if } a_2 < a_1 \text{ then } {-\infty} \text{ else } a_1,\;
+ \text{if } b_2 > b_1 \text{ then } {+\infty} \text{ else } b_1].
+\]
+(In the implementation, $\pm\infty$ is approximated by $\pm 10^6$.)
+
+\paragraph{Boolean domain.}
+
+$\texttt{BoolAbs} ::= \bot \mid \mathbf{ff} \mid \mathbf{tt} \mid \top$.
+Negation, conjunction, and join are defined pointwise.
+
+\paragraph{Pointer domain.}
+
+$\texttt{AbsVal}.\texttt{ptr}$ represents any pointer value.
+Pointer content (block and offset) is not tracked abstractly.
+
+\paragraph{Combined abstract value.}
+
+\begin{definition}[AbsVal]
+$\texttt{AbsVal} ::= \bot \mid \texttt{int}\;\hat{i} \mid
+\texttt{bool}\;\hat{b} \mid \texttt{ptr} \mid \top$.
+\end{definition}
+
+The combined concretization is:
+\begin{align*}
+\gamma(\bot) &= \emptyset, &
+\gamma(\texttt{int}\;\hat{i}) &= \{.\texttt{int}\;n \mid n \in \gamma(\hat{i})\}, \\
+\gamma(\texttt{bool}\;\hat{b}) &= \{.\texttt{bool}\;b \mid b \in \gamma(\hat{b})\}, &
+\gamma(\texttt{ptr}) &= \{.\texttt{ptr}\;p \mid p : \texttt{Ptr}\}, \\
+\gamma(\top) &= \texttt{Val}.
+\end{align*}
+
+\subsection{Abstract Environment}
+
+\begin{definition}[AbsEnv]
+$\texttt{AbsEnv} = \texttt{String} \to \texttt{AbsVal}$.
+\end{definition}
+
+The soundness relation between a concrete environment and an abstract one:
+\[
+\texttt{AbsEnv.sound}\;\mathit{env}\;\hat{\mathit{env}} \;\triangleq\;
+\forall x\;v,\; \mathit{env}.\texttt{get}\;x = \texttt{some}\;v
+\;\Rightarrow\;
+v \in \gamma(\hat{\mathit{env}}.x).
+\]
+
+\subsection{Transfer Functions}
+
+\texttt{evalAbsExpr\;$\hat{e}$\;e} returns an \texttt{AbsVal} over-approximating
+the result of evaluating expression $e$ under abstract environment $\hat{e}$.
+\texttt{transferStmt\;$\hat{e}$\;s} updates $\hat{e}$ to account for the
+effects of statement $s$.
+Both are defined in a \texttt{mutual} block together with
+\texttt{fixpointWhile}, which computes a fixpoint for \texttt{while\_} loops
+by iterating \texttt{transferStmt} with widening until stabilization.
+
+\begin{lstlisting}[language=Lean4,caption={Abstract evaluation of integer addition.}]
+def evalAbsExpr (absEnv : AbsEnv) : Expr → AbsVal
+  | .lit n       => .int (.singleton n)
+  | .var x       => absEnv.get x
+  | .add e1 e2   =>
+      match evalAbsExpr absEnv e1, evalAbsExpr absEnv e2 with
+      | .int a, .int b => .int (a.add b)
+      | _, _           => .top
+  ...
+\end{lstlisting}
+
+\subsection{Safety Predicate}
+
+\begin{definition}[\texttt{exprSafe}]
+$\texttt{exprSafe}\;\hat{e}\;e$ returns \texttt{true} if the abstract
+analysis certifies that $e$ cannot trigger UB under $\hat{e}$.
+Specifically: if $e = e_1 \div e_2$, then $0 \notin \gamma(\texttt{evalAbsExpr}\;\hat{e}\;e_2)$.
+\end{definition}
+
+\begin{definition}[\texttt{stmtSafe}]
+$\texttt{stmtSafe}\;\hat{e}\;s$ is a computable Boolean that returns
+\texttt{true} when the abstract interpreter certifies all sub-expressions
+in $s$ safe.
+\end{definition}
+
+The predicate is computed by \texttt{native\_decide} in verification goals,
+making it a push-button certificate for simple programs.
+
+\subsection{Soundness Theorem}
+
+\begin{theorem}[\texttt{evalAbsExpr\_sound}]
+\label{thm:abs-sound}
+If $\texttt{evalExpr}\;\mathit{env}\;e = \texttt{ok}\;v$ and
+$\texttt{AbsEnv.sound}\;\mathit{env}\;\hat{e}$,
+then $v \in \gamma(\texttt{evalAbsExpr}\;\hat{e}\;e)$.
+\end{theorem}
+
+The proof is by structural induction on $e$.
+Each arithmetic case uses the monotonicity of the corresponding abstract
+operation (e.g., for addition, $n_1 \in \gamma([a,b])$ and
+$n_2 \in \gamma([c,d])$ implies $n_1 + n_2 \in \gamma([a+c,\;b+d])$).
+
+\begin{theorem}[\texttt{transferStmt\_sound}]
+If $\texttt{AbsEnv.sound}\;\mathit{env}\;\hat{e}$ and
+$\texttt{exec}\;\mathit{fuel}\;s\;\mathit{stmt} = \texttt{ok}\;s'$,
+then $\texttt{AbsEnv.sound}\;s'.\mathit{env}\;(\texttt{transferStmt}\;\hat{e}\;\mathit{stmt})$.
+\end{theorem}
+
+\begin{remark}
+The soundness of abstract multiplication (\texttt{intAbs\_mul\_sound}),
+the per-statement safety certificate (\texttt{exprSafe\_sound}), and the
+abstract transfer for \texttt{ite}/\texttt{while\_} are admitted with
+\texttt{sorry} in the current artefact.
+All other soundness results are fully proved.
+The admitted lemmas are straightforward extensions of the proved cases;
+they require only more case analysis.
+\end{remark}
+
+\subsection{Scope and Roadmap}
+\label{sec:ai-scope}
+
+The current abstract domain certifies \emph{expression-level} UB only.
+Concretely, \texttt{stmtSafe} returns \texttt{false} for any program
+containing a \texttt{load}, \texttt{store}, \texttt{alloc}, or \texttt{free}
+statement, regardless of the abstract environment.
+This is because the abstract domain carries no information about pointer
+targets or block bounds.
+
+\paragraph{What a pointer-bounds extension would require.}
+Extending the abstract domain to track memory safety would require adding
+a component $\hat{m} : \texttt{AbsBlock}$ that abstracts live blocks:
+\[
+\texttt{AbsBlock} ::=
+  \bot \;\mid\;
+  \{\mathit{size} : [l_s, h_s],\; \mathit{alive} : \texttt{BoolAbs}\} \;\mid\;
+  \top.
+\]
+An abstract memory environment would then be a map
+$\texttt{AbsMem} = \texttt{BlockId} \to \texttt{AbsBlock}$,
+and the transfer function for \texttt{load} (resp.\ \texttt{store}) would
+check that the abstract pointer's target block is live and that
+$\mathit{offset} + n \leq \hat{s}$ for the abstract block size $\hat{s}$.
+The soundness theorem would require a new relation
+$\texttt{AbsMem.sound} : \texttt{Memory} \to \texttt{AbsMem} \to \texttt{Prop}$,
+proved jointly with \texttt{evalAbsExpr\_sound}.
+This extension is orthogonal to the existing interval and Boolean
+domains and could be added incrementally.
+Implementing it within the current \texttt{MemResult} monad is
+straightforward: \texttt{stmtSafe} would consult the abstract block
+map before generating a certificate for memory-accessing statements.

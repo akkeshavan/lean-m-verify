@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "If you use LeanMVerify in academic work, please cite the
+  paper and the artefact."
+title: "LeanMVerify: A Lean 4 Foundation for Memory-Safe Reasoning
+  about a Restricted Sequential Unsafe Pointer IR"
+type: software
+authors:
+  - name: "Anonymized for Double-Blind Peer Review"
+abstract: >-
+  LeanMVerify is an admit-free Lean 4 framework for proving
+  memory-safety properties of a restricted sequential
+  pointer-manipulating IR with explicit byte-level provenance.  The
+  framework integrates a CompCert-style memory model, a shallow
+  separation logic, a fuelled operational semantics, a
+  partial-correctness Hoare logic, and a proof-producing abstract
+  interpreter, with kernel-checked bridges to a named end property
+  `MemorySafe`.
+license: Apache-2.0
+keywords:
+  - formal-verification
+  - lean4
+  - memory-safety
+  - separation-logic
+  - abstract-interpretation
+  - hoare-logic
+  - compcert-memory-model
+  - unsafe-rust
+  - mir-translation
+preferred-citation:
+  type: article
+  title: "LeanMVerify: A Lean 4 Foundation for Memory-Safe Reasoning
+    about a Restricted Sequential Unsafe Pointer IR"
+  authors:
+    - name: "Anonymized for Double-Blind Peer Review"
+  journal: "ACM Transactions on Programming Languages and Systems
+    (TOPLAS)"
+  year: 2026
+  notes: "Under review."

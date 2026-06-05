@@ -5,75 +5,98 @@
 \section{Conclusion}
 \label{sec:conclusion}
 
-We have presented LeanMVerify, a mechanized, layered verification framework
-for unsafe Rust/C programs built entirely in Lean~4.
-The framework's five layers — memory model, separation logic, IR and
-interpreter, abstract interpreter, and Hoare logic — have formally verified
-interfaces where currently implemented:
-each layer is proved correct with respect to the layer below, and the
-chain culminates in machine-checked correctness theorems for eleven verified
-programs including loops, heap allocation, pointer arithmetic, and
-provenance-based non-aliasing.
+\paragraph{What is now validated.}
+LeanMVerify is a Lean~4 \emph{theorem infrastructure} for low-level
+safety reasoning.  Concretely, the artefact delivers (i) a
+provenance-aware byte-level memory model with a named UB taxonomy and
+seven operationally-active UBKind constructors
+(\S\ref{sec:ub-taxonomy}); (ii) typed-load round-trip lemmas
+(\texttt{loadNat\_storeNat\_same}, \texttt{loadPtr\_storePtr\_same})
+that close the read-after-write gap (\S\ref{sec:read-back});
+(iii) a partial-correctness Hoare logic with kernel-checked WP
+soundness and \texttt{while\_spec}; (iv) a proof-producing abstract
+interpreter whose \texttt{stmtSafe} certificate is connected to a
+no-UB theorem at the Hoare level for division-by-zero, together with
+a modular \texttt{PtrDomain} extension that certifies tracked stores
+and frees (now with full transfer-function soundness for
+assign/alloc/store/free/seq, \S\ref{sec:analyser});
+(v) a precondition-only SepLogic--IR bridge that lifts
+\texttt{p\,$\mapsto$\,b} predicates into IR-level access-validity
+obligations; (vi) a MIR connector with a proved forward-CFG
+simulation theorem covering \texttt{return\_}, \texttt{unreachable},
+forward \texttt{goto}, \texttt{assert\_}, \texttt{call}, and
+single-arm \texttt{switchInt}; (vii) a named end property
+\texttt{MemorySafe} with sound-by-construction bridges from each
+certification mechanism; and (viii) a Tier-1 source-language POC
+(\S\ref{sec:tier1-pipeline}, \texttt{examples/}) with fourteen real
+Rust/C files mapped line-by-line to the verified IR theorems, plus
+a checked-in 14-week pipeline roadmap (\texttt{TIER2\_PLAN.md}).
+The artefact is admit-free: 37 files, 9{,}489 lines, 207 named
+theorems / lemmas, every result kernel-checked
+(\texttt{scripts/regenerate-counts.sh}).
 
-The central technical contribution is the integration of four verification
-techniques — CompCert-style memory semantics, separation logic,
-abstract interpretation, and Hoare logic — into a single coherent framework
-where every proof obligation is kernel-checked.
-This eliminates the trusted-oracle gap that arises when SMT solvers or
-external tools are used as black boxes.
+\paragraph{What is not yet validated.}
+The contribution is foundational, not a production verifier.
+Concretely: allocation failure is not modelled; \texttt{integerOverflow}
+is defined but inactive; the SepLogic--IR bridge is one-directional
+and preconditions-only; general multi-arm \texttt{switchInt} and full
+back-edge MIR loops remain out of scope; and concurrency, traits,
+generics, and closures are outside the model entirely.  The bump
+allocator capstone (\S\ref{sec:bump-allocator}) demonstrates stateful
+read-back at a small scale; larger systems case studies (singly-linked
+list traversal, free-list allocator) are the natural follow-on.
 
-The MIR connector extends the framework's applicability to actual Rust
-programs: MIR statement lists are translated to IR with a formally proved
-simulation relation, enabling the Hoare logic to be applied to the output
-of \texttt{rustc} directly.
-
-\paragraph{Limitations.}
-The framework currently handles only sequential, single-threaded programs.
-Concurrency, closures, trait objects, and generics are outside the model.
-The loop invariant rule (\texttt{while\_spec}) and the WP soundness theorem
-(\texttt{wp\_sound}) are fully proved in the current artefact.
-Verification of looping programs therefore requires a user-supplied invariant
-but is otherwise mechanically checked end-to-end.
-The abstract interpreter is sound but not complete.
-We make no scalability claims.
-
-\paragraph{Future work.}
-The most pressing extensions are:
+\paragraph{Open follow-on work, in priority order.}
 \begin{enumerate}
-  \item \textbf{Completing the admitted lemmas.}
-    Byte-encoding round-trip theorems and the CFG-level simulation are
-    mathematically routine; they require additional Lean infrastructure
-    (Fin-indexed bit manipulation, reachable-block induction) rather than
-    new ideas.
-    The loop invariant rule and WP soundness are already fully proved.
-  \item \textbf{Connecting SepLogic to IRTriple.}
-    The separation logic (Layer~2) and the IR Hoare logic (Layer~5) currently
-    operate as parallel sandboxes: \texttt{IRTriple} uses \texttt{State}-level
-    predicates while \texttt{HoareTriple} uses \texttt{HProp} over the
-    abstract \texttt{Heap}.
-    A lifting lemma $\texttt{HProp} \to \texttt{State} \to \texttt{Prop}$
-    would embed $\mapsto$ and $\ast$ into \texttt{IRTriple} specifications,
-    enabling load/store rules to be stated and proved in the full separation
-    logic vocabulary.
-    This is the single most impactful extension to the framework.
+  \item \textbf{Capstone case studies exercising read-back.}
+    With the typed-load round-trip lemmas now proved
+    (\texttt{loadBytes\_storeBytes\_same},
+    \texttt{loadNat\_storeNat\_same}, \texttt{loadPtr\_storePtr\_same};
+    \S\ref{sec:read-back}), the architectural blockers to verifying
+    stateful unsafe systems code are removed.  A first capstone
+    --- a bump allocator with init, two consecutive stateful
+    allocations, and full kernel-checked correctness --- is now in
+    the artefact (\S\ref{sec:bump-allocator}).  The natural next
+    capstones are a singly-linked list library
+    (insert/traverse/length) and a bump allocator with
+    allocation-failure semantics (which requires extending the
+    memory model with a may-fail \texttt{alloc}).
+  \item \textbf{General-multi-arm \texttt{switchInt}.}
+    \texttt{translateFrom\_correct} now handles
+    \texttt{return\_}/\texttt{unreachable}/\texttt{goto~$t$}/
+    \texttt{assert\_}/\texttt{call}/single-arm \texttt{switchInt}
+    (all with $t > bb$) under \texttt{Body.SimpleForwardCFG}.
+    Extending to general multi-arm \texttt{switchInt} requires
+    discriminant-equality case analysis over an arbitrary
+    arm-list length; the proof pattern is identical to the
+    single-arm case but the bookkeeping is heavier.
+  \item \textbf{Automatic \texttt{PtrMem.sound} threading.}
+    Today the per-statement transfer-soundness theorems
+    (\texttt{transferStmtPtr\_sound\_assign}/\texttt{alloc}/
+    \texttt{store}/\texttt{free}/\texttt{seq}, \S\ref{sec:analyser}) are
+    proved, but the user still composes them by hand.  Adding a tactic
+    that closes the analyser/PtrDomain pipeline mechanically would
+    eliminate routine boilerplate.
+  \item \textbf{Lifted \texttt{store\_spec} and \texttt{load\_spec}
+    in the SepLogic bridge.}
+    The forward direction of the SepLogic--IR bridge.  With the
+    typed-load round-trip now available, this becomes a routine
+    composition: lift the post-state heap predicate $p \mapsto b'$
+    after a store of $b'$ at $p$.
   \item \textbf{Concurrency.}
-    Extending the memory model with a memory consistency model (e.g.,
-    SC or TSO) and the Hoare logic with rely-guarantee or concurrent
+    Extending the memory model with a memory consistency model
+    (SC or TSO) and the Hoare logic with rely-guarantee or concurrent
     separation logic.
-  \item \textbf{Scaling to real Rust.}
-    The MIR connector currently handles straight-line code and acyclic
-    CFGs.
-    Extending it to handle loops via invariant annotations would enable
-    verification of non-trivial Rust functions.
-  \item \textbf{Integration with Rustc.}
-    A build plugin that extracts MIR from \texttt{rustc} and feeds it
-    to the connector would provide an end-to-end verification workflow.
+  \item \textbf{Rustc plugin.}
+    A build hook that extracts MIR from \texttt{rustc} and feeds it
+    through \texttt{translateBody} would yield an end-to-end
+    Rust-source-to-IR-proof workflow.
 \end{enumerate}
 
 \noindent
-LeanMVerify demonstrates that a complete, layered verification stack for
-unsafe programs is achievable inside a proof assistant without trusted
-oracles.
-The framework is publicly available and reproducible under a single build
-command, providing a foundation for future work on formally verified
-systems software.
+The core result is a \emph{Lean-native theorem infrastructure for
+low-level safety reasoning}, with explicit, kernel-checked bridges
+between memory, separation logic, IR, abstract interpretation, and
+Hoare reasoning, gathered around a single named safety target.
+This is a foundation on which substantive unsafe-systems verification
+work --- starting with a verified bump allocator --- can now be built.

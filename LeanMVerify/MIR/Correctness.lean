@@ -283,21 +283,349 @@ theorem execStatements_correct
         exact ⟨s', hexec_rest, hSound'⟩
 
 -- ===========================================================================
--- Section 8: Full body correctness (admitted for CFG)
+-- Section 8: CFG-level translation correctness
 -- ===========================================================================
 
-/-- **Translation correctness** for acyclic CFGs (admitted).
+-- (Deprecated helper: `Terminator.simpleSuccessor` was a draft predicate
+-- replaced by `Body.SimpleForwardCFG` below.)
 
-    For single-block bodies, this reduces to `execStatements_correct` applied
-    to `bb0`'s statement list.  General CFG simulation requires induction on
-    the reachable-block order. -/
+/-- A body has a \emph{simple forward CFG} when every terminator is either
+    `return_`/`unreachable` (no successor) or `goto t` with `t > bb`
+    (forward edge).  This excludes `switchInt`, `assert_`, and `call`
+    terminators, which require additional reasoning about discriminant
+    values and external call effects.  Loops (back edges) are also
+    excluded by the strict-greater-than condition. -/
+def Body.SimpleForwardCFG (body : Body) : Prop :=
+  ∀ bb : BBIdx, ∀ blk : BasicBlock, body.getBlock bb = some blk →
+    match blk.terminator with
+    | .return_       => True
+    | .unreachable   => True
+    | .goto t        => t > bb
+    | .assert_ _ _ t => t > bb
+    | .call _ _ _ t  => t > bb
+    | .switchInt _ [(_, t1)] t2 => t1 > bb ∧ t2 > bb
+    | _              => False
+
+/-- **Generalized translation correctness for simple forward CFGs.**
+
+    For bodies whose terminators are only `return_`, `unreachable`, or
+    `goto t` (with `t > bb`), MIR `execBody` and IR `exec` of the
+    `translateFrom` linearisation simulate each other.  Proved by
+    induction on `fuel`; the forward-CFG hypothesis ensures translateFrom's
+    back-edge short-circuit never fires.
+
+    \emph{Out of scope for this lemma:} `switchInt`, `assert_`, `call` —
+    each requires extra discriminant / boolean / call-effect reasoning
+    that we identify as future work. -/
+theorem translateFrom_correct
+    (body : Body) (hFwd : body.SimpleForwardCFG) :
+    ∀ (fuel : Nat) (bb : BBIdx) (visited : List BBIdx)
+      (_hVis : ∀ b ∈ visited, b < bb)
+      (ms : MIRState) (s : State) (ms' : MIRState),
+      ms.Sound s →
+      execBody body ms fuel bb = some ms' →
+      ∃ s' : State,
+        exec 1 s (translateFrom body fuel bb visited) = .ok s' ∧
+        ms'.Sound s' := by
+  intro fuel
+  induction fuel with
+  | zero =>
+    intro bb visited _ ms s ms' _ hExec
+    simp [execBody] at hExec
+  | succ n ih =>
+    intro bb visited hVis ms s ms' hSound hExec
+    -- `bb ∉ visited`: every visited entry has index `< bb` so cannot equal `bb`.
+    have hNotMem : bb ∉ visited := fun hmem => absurd (hVis bb hmem) (Nat.lt_irrefl _)
+    have hNotVis : ¬ visited.contains bb = true := by
+      intro h
+      have hex := List.contains_iff_exists_mem_beq.mp h
+      obtain ⟨b, hb_mem, hb_eq⟩ := hex
+      have hb_eq' : bb = b := beq_iff_eq.mp hb_eq
+      subst hb_eq'
+      exact absurd (hVis bb hb_mem) (Nat.lt_irrefl _)
+    simp [execBody] at hExec
+    -- Dispatch on the block lookup.
+    cases hblk : body.getBlock bb with
+    | none => rw [hblk] at hExec; simp at hExec
+    | some block =>
+      rw [hblk] at hExec
+      simp only [Option.bind] at hExec
+      cases hstmts : execStatements ms block.stmts with
+      | none => rw [hstmts] at hExec; simp at hExec
+      | some ms_mid =>
+        rw [hstmts] at hExec
+        simp only at hExec
+        obtain ⟨s_mid, hexec_stmts, hSound_mid⟩ :=
+          execStatements_correct block.stmts ms s ms_mid hSound hstmts
+        have hterm_fwd := hFwd bb block hblk
+        -- Convert hNotVis to the equational form used by `simp [if_false]`.
+        have hNotVis' : visited.contains bb = false := by
+          cases h : visited.contains bb
+          · rfl
+          · exact absurd h hNotVis
+        -- Dispatch on the terminator BEFORE unfolding translateFrom.
+        cases hterm : block.terminator with
+        | return_ =>
+          rw [hterm] at hExec
+          simp at hExec
+          subst hExec
+          refine ⟨s_mid, ?_, hSound_mid⟩
+          show exec 1 s (translateFrom body (n+1) bb visited) = .ok s_mid
+          unfold translateFrom
+          simp only [hNotVis', Bool.false_eq_true, if_false, hblk, hterm]
+          rw [exec_seq, hexec_stmts]
+          exact exec_skip 1 s_mid
+        | unreachable =>
+          rw [hterm] at hExec
+          simp at hExec
+        | goto target =>
+          rw [hterm] at hExec
+          simp only at hExec
+          have htarget : target > bb := by rw [hterm] at hterm_fwd; exact hterm_fwd
+          have hVis' : ∀ b ∈ (bb :: visited), b < target := by
+            intro b hb
+            cases hb with
+            | head => exact htarget
+            | tail _ hb' => exact Nat.lt_trans (hVis b hb') htarget
+          obtain ⟨s', hexec_rest, hSound'⟩ :=
+            ih target (bb :: visited) hVis' ms_mid s_mid ms' hSound_mid hExec
+          refine ⟨s', ?_, hSound'⟩
+          show exec 1 s (translateFrom body (n+1) bb visited) = .ok s'
+          unfold translateFrom
+          simp only [hNotVis', Bool.false_eq_true, if_false, hblk, hterm]
+          rw [exec_seq, hexec_stmts]
+          exact hexec_rest
+        | switchInt disc targets otherwise =>
+          rw [hterm] at hExec hterm_fwd
+          simp only at hExec
+          -- ForwardCFG forces targets to a single-arm list.  Case on targets.
+          rcases htargets : targets with _ | ⟨⟨val, thenBB⟩, rest⟩
+          · -- targets = []  → hterm_fwd : False.
+            rw [htargets] at hterm_fwd
+            exact absurd hterm_fwd id
+          · cases rest with
+            | cons _ _ =>
+              -- targets has ≥ 2 entries → hterm_fwd : False.
+              rw [htargets] at hterm_fwd
+              exact absurd hterm_fwd id
+            | nil =>
+              -- targets = [(val, thenBB)].
+              rw [htargets] at hterm_fwd hExec
+              -- hterm_fwd : thenBB > bb ∧ otherwise > bb
+              obtain ⟨hThen, hOther⟩ := hterm_fwd
+              have hVisThen : ∀ b ∈ (bb :: visited), b < thenBB := by
+                intro b hb
+                cases hb with
+                | head => exact hThen
+                | tail _ hb' => exact Nat.lt_trans (hVis b hb') hThen
+              have hVisOther : ∀ b ∈ (bb :: visited), b < otherwise := by
+                intro b hb
+                cases hb with
+                | head => exact hOther
+                | tail _ hb' => exact Nat.lt_trans (hVis b hb') hOther
+              -- MIR: evalOperand ms_mid disc = some (.int z).
+              cases hdisc : evalOperand ms_mid disc with
+              | none => rw [hdisc] at hExec; simp at hExec
+              | some v =>
+                cases v with
+                | bool _ | ptr _ => rw [hdisc] at hExec; simp at hExec
+                | int z =>
+                  rw [hdisc] at hExec; simp only at hExec
+                  have hE := evalOperand_correct ms_mid s_mid disc (.int z) hSound_mid hdisc
+                  by_cases hVal : val = z
+                  · -- Taken branch.
+                    simp only [switchIntTarget, if_pos hVal] at hExec
+                    obtain ⟨s', hexec_rest, hSound'⟩ :=
+                      ih thenBB (bb :: visited) hVisThen ms_mid s_mid ms' hSound_mid hExec
+                    refine ⟨s', ?_, hSound'⟩
+                    show exec 1 s (translateFrom body (n + 1) bb visited) = .ok s'
+                    unfold translateFrom
+                    simp only [hNotVis', Bool.false_eq_true, if_false, hblk, hterm, htargets]
+                    rw [exec_seq, hexec_stmts]
+                    show exec 1 s_mid
+                      (.ite (.eq (translateOperand disc) (.lit val))
+                            (translateFrom body n thenBB (bb :: visited))
+                            (translateFrom body n otherwise (bb :: visited)))
+                      = .ok s'
+                    have hcond : evalExpr s_mid.env
+                      (.eq (translateOperand disc) (.lit val)) = .ok (.bool true) := by
+                      simp [evalExpr, hE, hVal]
+                    rw [exec_ite_true _ _ _ _ _ hcond]
+                    exact hexec_rest
+                  · -- Otherwise branch.
+                    simp only [switchIntTarget, if_neg hVal] at hExec
+                    obtain ⟨s', hexec_rest, hSound'⟩ :=
+                      ih otherwise (bb :: visited) hVisOther ms_mid s_mid ms' hSound_mid hExec
+                    refine ⟨s', ?_, hSound'⟩
+                    show exec 1 s (translateFrom body (n + 1) bb visited) = .ok s'
+                    unfold translateFrom
+                    simp only [hNotVis', Bool.false_eq_true, if_false, hblk, hterm, htargets]
+                    rw [exec_seq, hexec_stmts]
+                    show exec 1 s_mid
+                      (.ite (.eq (translateOperand disc) (.lit val))
+                            (translateFrom body n thenBB (bb :: visited))
+                            (translateFrom body n otherwise (bb :: visited)))
+                      = .ok s'
+                    have hValNeq : (z == val) = false := by
+                      by_cases hb : (z == val) = true
+                      · exact absurd (beq_iff_eq.mp hb).symm hVal
+                      · exact eq_false_of_ne_true hb
+                    have hcond : evalExpr s_mid.env
+                      (.eq (translateOperand disc) (.lit val)) = .ok (.bool false) := by
+                      simp [evalExpr, hE, hValNeq]
+                    rw [exec_ite_false _ _ _ _ _ hcond]
+                    exact hexec_rest
+        | assert_ cond expected target =>
+          rw [hterm] at hExec
+          simp only at hExec
+          -- MIR exec for assert_: evalOperand ms_mid cond = some (.bool b), b = expected,
+          -- then recurse to target.
+          have htarget : target > bb := by rw [hterm] at hterm_fwd; exact hterm_fwd
+          have hVis' : ∀ b ∈ (bb :: visited), b < target := by
+            intro b hb
+            cases hb with
+            | head => exact htarget
+            | tail _ hb' => exact Nat.lt_trans (hVis b hb') htarget
+          -- Case-split on evalOperand cond in m_mid.
+          cases hcond : evalOperand ms_mid cond with
+          | none => rw [hcond] at hExec; simp at hExec
+          | some v =>
+            cases v with
+            | int _ | ptr _ => rw [hcond] at hExec; simp at hExec
+            | bool b =>
+              rw [hcond] at hExec; simp only at hExec
+              by_cases hb_exp : b = expected
+              · rw [if_pos hb_exp] at hExec
+                obtain ⟨s', hexec_rest, hSound'⟩ :=
+                  ih target (bb :: visited) hVis' ms_mid s_mid ms' hSound_mid hExec
+                refine ⟨s', ?_, hSound'⟩
+                -- IR translation: `.seq stmts (.seq (.assert_ check) (translateFrom body n target vis'))`
+                -- where check = e if expected else (.not e), e = translateOperand cond.
+                show exec 1 s (translateFrom body (n+1) bb visited) = .ok s'
+                unfold translateFrom
+                simp only [hNotVis', Bool.false_eq_true, if_false, hblk, hterm]
+                rw [exec_seq, hexec_stmts]
+                -- The outer match on `.ok s_mid` reduces; now goal is
+                -- `exec 1 s_mid (.seq (.assert_ check) (translateFrom ...)) = .ok s'`.
+                simp only []
+                rw [exec_seq]
+                -- Show the assert_ passes.
+                have hE := evalOperand_correct ms_mid s_mid cond (.bool b) hSound_mid hcond
+                cases expected with
+                | true =>
+                  -- check = e = translateOperand cond.  evalExpr = .ok (.bool true).
+                  have hb_eq : b = true := hb_exp
+                  subst hb_eq
+                  simp only [if_pos rfl]
+                  show (match exec 1 s_mid (.assert_ (translateOperand cond)) with
+                        | .ok s'' => exec 1 s'' (translateFrom body n target (bb :: visited))
+                        | other => other) = .ok s'
+                  simp only [exec, liftMR, hE]
+                  exact hexec_rest
+                | false =>
+                  -- check = .not e.  evalExpr (.not e) = .ok (.bool (!false)) = .ok (.bool true).
+                  have hb_eq : b = false := hb_exp
+                  subst hb_eq
+                  -- Compute evalExpr of `.not e`.
+                  have hE_not : evalExpr s_mid.env (.not (translateOperand cond)) =
+                      .ok (.bool true) := by
+                    simp [evalExpr, hE]
+                  show (match exec 1 s_mid (.assert_ (.not (translateOperand cond))) with
+                        | .ok s'' => exec 1 s''
+                            (translateFrom body n target (bb :: visited))
+                        | other => other) = .ok s'
+                  simp only [exec, liftMR, hE_not]
+                  exact hexec_rest
+              · rw [if_neg hb_exp] at hExec; simp at hExec
+        | call _ _ dest target =>
+          rw [hterm] at hExec
+          simp only at hExec
+          -- MIR exec for call: ms_mid.setLocal dest.local_ (.int 0), then recurse.
+          have htarget : target > bb := by rw [hterm] at hterm_fwd; exact hterm_fwd
+          have hVis' : ∀ b ∈ (bb :: visited), b < target := by
+            intro b hb
+            cases hb with
+            | head => exact htarget
+            | tail _ hb' => exact Nat.lt_trans (hVis b hb') htarget
+          -- Build s_call: IR state after `.assign (localName dest.local_) (.lit 0)`.
+          let s_call := s_mid.setVar (localName dest.local_) (.int 0)
+          have hSound_call : (ms_mid.setLocal dest.local_ (.int 0)).Sound s_call :=
+            setLocal_setVar_sound ms_mid s_mid dest.local_ (.int 0) hSound_mid
+          obtain ⟨s', hexec_rest, hSound'⟩ :=
+            ih target (bb :: visited) hVis'
+              (ms_mid.setLocal dest.local_ (.int 0)) s_call ms' hSound_call hExec
+          refine ⟨s', ?_, hSound'⟩
+          show exec 1 s (translateFrom body (n+1) bb visited) = .ok s'
+          unfold translateFrom
+          simp only [hNotVis', Bool.false_eq_true, if_false, hblk, hterm]
+          rw [exec_seq, hexec_stmts]
+          -- After the outer match reduces, goal is exec on the inner seq.
+          show exec 1 s_mid (.seq (.assign (localName dest.local_) (.lit 0))
+                                  (translateFrom body n target (bb :: visited))) = .ok s'
+          rw [exec_seq]
+          -- `exec 1 s_mid (.assign (localName dest.local_) (.lit 0)) = .ok s_call`.
+          have hassign : exec 1 s_mid (.assign (localName dest.local_) (.lit 0)) = .ok s_call := by
+            simp only [exec_assign, liftMR, evalExpr]
+            rfl
+          rw [hassign]
+          exact hexec_rest
+
+/-- **Translation correctness** for terminating-entry bodies.
+
+    The MIR semantics models only intra-block statement execution
+    (`execStatements`), so a meaningful simulation theorem can connect MIR
+    to IR only for blocks whose terminator translates to `.skip` —
+    i.e. `return_` or `unreachable`.  Under this restriction the proof is
+    the entry-block instance of `execStatements_correct`.
+
+    \emph{This is a special case of `translateFrom_correct` above (for
+    \texttt{Body.SimpleForwardCFG} bodies); see also that theorem for
+    multi-block extension to \texttt{goto t} terminators with $t > bb$. -/
 theorem translateBody_correct
     (body : Body) (ms ms' : MIRState) (s : State)
     (hSound : ms.Sound s)
-    (hExec : execStatements ms (body.getBlock 0 |>.map (·.stmts) |>.getD []) = some ms') :
+    (hExec : execStatements ms (body.getBlock 0 |>.map (·.stmts) |>.getD []) = some ms')
+    (hTerm : ∀ blk, body.getBlock 0 = some blk →
+              blk.terminator = .return_ ∨ blk.terminator = .unreachable) :
     ∃ s' : State,
       exec 1 s (translateBody body) = .ok s' ∧
       ms'.Sound s' := by
-  sorry
+  -- Discriminate on whether the entry block exists.
+  cases hblk : body.getBlock 0 with
+  | none =>
+    -- Empty CFG: `translateBody` is `.skip`; `hExec` collapses to `ms = ms'`.
+    rw [hblk] at hExec
+    simp only [Option.map, Option.getD, execStatements,
+               Option.some.injEq] at hExec
+    subst hExec
+    refine ⟨s, ?_, hSound⟩
+    -- translateBody body = translateFrom body (n+1) 0 [] → match getBlock = none → .skip
+    show exec 1 s (translateFrom body (body.blocks.length + 1) 0 []) = .ok s
+    unfold translateFrom
+    simp [hblk]
+  | some block0 =>
+    -- Entry block exists.  Use `execStatements_correct` on its statements.
+    rw [hblk] at hExec
+    simp only [Option.map, Option.getD] at hExec
+    obtain ⟨s_mid, hexec_stmts, hSound_mid⟩ :=
+      execStatements_correct block0.stmts ms s ms' hSound hExec
+    refine ⟨s_mid, ?_, hSound_mid⟩
+    -- The terminator translation produces `.skip` by `hTerm`.
+    have hTerm0 := hTerm block0 hblk
+    show exec 1 s (translateFrom body (body.blocks.length + 1) 0 []) = .ok s_mid
+    unfold translateFrom
+    -- Reduce: fuel = .succ n, visited.contains 0 = false, getBlock = some block0.
+    simp only [hblk, List.contains_nil, Bool.false_eq_true, if_false]
+    rcases hTerm0 with hret | hunr
+    · -- `return_` terminator: rest = .skip.  Conclusion is `.seq stmts .skip`.
+      rw [hret]
+      simp only []
+      rw [exec_seq, hexec_stmts]
+      exact exec_skip 1 s_mid
+    · -- `unreachable` terminator: same shape.
+      rw [hunr]
+      simp only []
+      rw [exec_seq, hexec_stmts]
+      exact exec_skip 1 s_mid
 
 end LeanMVerify.MIR

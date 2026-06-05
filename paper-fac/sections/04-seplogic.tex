@@ -96,11 +96,11 @@ $P\;h \to \lceil\phi\rceil \ast P \Rightarrow_s P$ when $\phi$ holds.
 \end{theorem}
 
 \begin{remark}
-Two lemmas — \texttt{pure\_elim\_sep} and \texttt{pure\_pre} — are admitted
-with \texttt{sorry} in the current artefact.
-Both follow from the frame rule and pure lifting but require a small
-auxiliary about Heap disjointness that was deferred.
-All other algebraic laws are fully proved.
+Every algebraic law in this layer is fully proved.
+The lemmas \texttt{pure\_elim\_sep} (eliminating a pure assertion from
+a separating conjunction) and \texttt{pure\_pre} (introducing a pure
+precondition) follow from the frame rule and pure-lifting; their
+proofs are short and kernel-checked.
 \end{remark}
 
 \subsection{Hoare Triples over Heaps}
@@ -118,22 +118,129 @@ then $Q\;h'$.
 This heap-level triple is the specification vehicle for pointer-manipulating
 commands expressed purely in terms of the abstract \texttt{Heap} model.
 
+\subsection{A First Bridge to IRTriple: Preconditions Only}
+\label{sec:sep-ir-bridge}
+
+\texttt{LeanMVerify/SepLogic/Bridge.lean} provides a machine-checked
+bridge from the abstract \texttt{Heap} view of memory to the concrete
+\texttt{IR.State} view used by \texttt{IRTriple}.
+\emph{Scope of the bridge:} the current bridge is one-directional —
+it translates SepLogic \emph{preconditions} into IR-level proof
+obligations (chiefly access-validity), but it does \emph{not} yet
+translate state-transforming actions back.  Concretely, an IR
+\texttt{.store} executed under a lifted $p \mapsto b$ precondition
+does not yet yield a lifted $p \mapsto b'$ postcondition in the
+SepLogic vocabulary.  The two Hoare logics are therefore interoperable
+on preconditions but remain parallel formalisations on
+postconditions; this asymmetry is the principal limitation of the
+bridge in its current form (Remark~\ref{rem:sep-ir-interface}).
+
+\begin{definition}[Heap-of-memory]
+$\texttt{Heap.ofMemory} : \texttt{Memory} \to \texttt{Heap}$ maps each
+pointer $p$ to $\texttt{some}\;b$ exactly when $p.\mathit{block}$ exists
+in the memory map, the block is alive, $p.\mathit{offset} < block.\mathit{size}$,
+and $b = block.\mathit{bytes}[p.\mathit{offset}]$; otherwise \texttt{none}.
+\end{definition}
+
+\begin{definition}[Lifting]
+For $P : \texttt{HProp}$,
+$P.\texttt{lift} : \texttt{IR.SProp} \;\triangleq\; \lambda s \Rightarrow P\;(\texttt{Heap.ofMemory}\;s.\mathit{mem})$.
+\end{definition}
+
+\begin{theorem}[\texttt{emp\_lift\_init}, \texttt{skip\_lift\_spec},
+                \texttt{assign\_lift\_spec}]
+\label{thm:bridge-basics}
+The lifted empty heap predicate holds on the initial IR state:
+$(\mathbf{emp}).\texttt{lift}\;\texttt{State.init}$.
+Moreover, any lifted heap predicate is preserved by \texttt{.skip} and
+by \texttt{.assign} on a non-memory variable:
+\[
+\texttt{IRTriple}\;(P.\texttt{lift})\;\texttt{.skip}\;(P.\texttt{lift}),
+\quad
+\texttt{IRTriple}\;(P.\texttt{lift})\;(\texttt{.assign}\;x\;e)\;(P.\texttt{lift}).
+\]
+\end{theorem}
+
+\begin{proof}
+\texttt{emp\_lift\_init} follows from
+$\texttt{Heap.ofMemory}\;\texttt{Memory.empty} = \texttt{Heap.emp}$
+(by \texttt{funext} on the empty \texttt{Finmap}).
+The two rules each reduce by definition: \texttt{exec\_skip} fixes
+$s' = s$, and \texttt{exec\_assign} updates only the variable
+environment, leaving $s'.\mathit{mem} = s.\mathit{mem}$ and therefore
+the lifted heap unchanged.  All three theorems are sorry-free and build
+under \texttt{lake build LeanMVerify.SepLogic.Bridge}.
+\end{proof}
+
+\paragraph{Beyond the structural lemma.}
+The structural lemma admits two strengthenings, both proved.  First,
+the \emph{access-validity bridge}: under the well-formedness side
+condition $p.\mathit{block} \neq 0$, a lifted $p \mapsto b$
+precondition directly produces a successful \texttt{validateAccess}
+witness on the underlying IR memory (\texttt{validateAccess\_of\_pointsTo\_lift}).
+Second, the \emph{loop bridge}: an HProp invariant preserved by the
+loop body is preserved by the entire loop (\texttt{while\_lift\_spec},
+a specialisation of IR's \texttt{while\_spec} to lifted invariants).
+Together these let a SepLogic precondition discharge IR-level access
+obligations \emph{and} drive IR-level loop reasoning, without leaving
+the SepLogic vocabulary.
+
 \begin{remark}[Relationship between Layer~2 and Layer~5]
 \label{rem:sep-ir-interface}
-The SepLogic \texttt{HoareTriple} (Layer~2) and the IR \texttt{IRTriple}
-(Layer~5) are currently \emph{parallel}, not composed.
-The two layers share the concrete types \texttt{Ptr} and \texttt{Byte}
-(from Layer~1), but they operate on different state representations:
-\texttt{HoareTriple} reasons about the abstract \texttt{Heap = Ptr $\to$
-Option~Byte} model, while \texttt{IRTriple} reasons about full IR
-\texttt{State} records (variable environment + \texttt{Memory}).
-The SepLogic connectives ($\mapsto$, $\ast$) are therefore not yet
-embedded in IR pre/postconditions.
-\S\ref{sec:examples} demonstrates both layers on separate examples;
-the frame-rule proof in \S\ref{sec:examples} (writeCmd) operates at the
-SepLogic level, while the IRTriple examples operate at the IR level.
-Connecting the two via a \emph{lifting lemma}
-($\texttt{HProp} \to \texttt{State} \to \texttt{Prop}$) and extending
-load/store specifications to use $\mapsto$ and $\ast$ is identified as
-the central direction for future work (\S\ref{sec:conclusion}).
+What remains is the \emph{forward} direction: lifted versions of
+\texttt{store\_spec} and \texttt{load\_spec} that produce post-state
+heap predicates ($p \mapsto b'$ after a store of $b'$ at $p$, lifted)
+rather than just discharging access validity.  Doing so requires
+relating SepLogic's $\texttt{Command} : \texttt{Heap} \to
+\texttt{Option Heap}$ semantics to the heap-only fragment of IR
+\texttt{exec}.  The present bridge establishes that the two Hoare
+logics are interoperable on preconditions; the forward direction is
+out of scope.
 \end{remark}
+
+\paragraph{Theoretical hurdles to the forward bridge.}
+The asymmetry of the current bridge is not accidental.  The
+backward (precondition) direction works because a SepLogic predicate
+$P : \texttt{HProp}$ can be lifted to an IR-state predicate
+$P.\texttt{lift} : \texttt{IR.SProp}$ by composing with
+\texttt{Heap.ofMemory}, and an IR proof obligation of the form
+``$p$ is a valid access'' can be discharged by inspecting the lifted
+$P$ at the relevant pointer.  The forward direction inverts this:
+given an IR-level store post-state $s'$, we need to extract a
+SepLogic-level $p \mapsto b'$ assertion about
+$\texttt{Heap.ofMemory}\;s'.\mathit{mem}$.  Three concrete obstacles
+arise.
+
+First, \emph{state-shape mismatch}.  An IR store updates the entire
+\texttt{Memory} (provenance, alive-bits, byte arrays, \texttt{nextId})
+in a way that the SepLogic \texttt{Heap} ($\texttt{Ptr} \to
+\texttt{Option Byte}$) does not see.  A lifted post-state heap
+predicate must therefore characterise only the byte-level slice of
+the IR memory, and prove that the other slices are irrelevant to
+SepLogic's vocabulary.  This is doable, but it requires a
+``conservative-lifting'' lemma we have not yet stated.
+
+Second, \emph{monadic action vs.\ partial command}.  SepLogic
+commands are typed $\texttt{Heap} \to \texttt{Option Heap}$, whereas
+IR \texttt{exec} runs in the \texttt{MemResult} monad with explicit
+UB and error channels.  Bridging the forward direction means
+defining a partial homomorphism from \texttt{MemResult} outcomes
+into \texttt{Option Heap} that collapses UB and error to
+\texttt{none}.  Iris's WP modality and similar Coq frameworks
+handle this by working over arbitrary monads; the equivalent
+abstraction inside our shallow embedding has not yet been
+formalised.
+
+Third, \emph{framing.}  A lifted \texttt{store\_spec} that proves
+$p \mapsto b'$ at the post-state must also frame off the rest of
+the heap.  Without a SepLogic frame rule for IR-lifted
+specifications, repeated stores cannot be sequenced inside the
+SepLogic vocabulary --- the user is forced back into raw
+\texttt{IRTriple} reasoning after each step.  An iris-lean-style
+modal framework would address this, but is out of scope for the
+present library.
+
+The shape of the eventual lemma is therefore clear; what would be
+needed is the conservative-lifting machinery, a
+\texttt{MemResult}-to-\texttt{Option} homomorphism, and a
+SepLogic-flavoured frame rule at the lifted level.

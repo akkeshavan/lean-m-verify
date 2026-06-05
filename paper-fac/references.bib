@@ -92,14 +92,18 @@
   doi       = {10.1007/978-3-030-79876-5_37}
 }
 
-@article{mathlib2020,
-  author    = {{The Mathlib Community}},
-  title     = {The {Lean~4} Mathematical Library},
-  journal   = {Proceedings of the 9th {ACM} {SIGPLAN} International Conference
-               on Certified Programs and Proofs ({CPP})},
+@inproceedings{mathlib2020,
+  author    = {{The mathlib Community}},
+  title     = {The {Lean} Mathematical Library},
+  booktitle = {Proceedings of the 9th {ACM} {SIGPLAN} International
+               Conference on Certified Programs and Proofs ({CPP} 2020)},
   pages     = {367--381},
   year      = {2020},
-  doi       = {10.1145/3372885.3373824}
+  doi       = {10.1145/3372885.3373824},
+  note      = {Original publication describes the Lean~3 mathlib;
+               the Lean~4 port (\texttt{mathlib4}) is a community-driven
+               re-mechanisation tracked on the
+               \texttt{leanprover-community} GitHub organisation.}
 }
 
 @inproceedings{jung2018iris,
@@ -217,5 +221,298 @@
   author    = {{AWS}},
   title     = {{LNSym}: A Lean~4 Framework for Symbolic Simulation of {ARM} Programs},
   year      = {2024},
-  url       = {https://github.com/leanprover/LNSym}
+  howpublished = {Open-source project},
+  url       = {https://github.com/leanprover/LNSym},
+  note      = {Public source code release; no archival publication.}
+}
+
+@article{jung2018rustbelt,
+  author    = {Jung, Ralf and Jourdan, Jacques-Henri and Krebbers, Robbert and Dreyer, Derek},
+  title     = {{RustBelt}: Securing the Foundations of the {Rust} Programming Language},
+  journal   = {Proc. {ACM} Program. Lang.},
+  volume    = {2},
+  number    = {{POPL}},
+  pages     = {66:1--66:34},
+  year      = {2018},
+  doi       = {10.1145/3158154}
+}
+
+@inproceedings{erbsen2021bedrock2,
+  author    = {Erbsen, Andres and Gruetter, Samuel and Choi, Joonwon and
+               Wood, Clark and Chlipala, Adam},
+  title     = {Integration Verification across Software and Hardware
+               for a Simple Embedded System},
+  booktitle = {Proceedings of the 42nd {ACM} {SIGPLAN} Conference on
+               Programming Language Design and Implementation ({PLDI})},
+  pages     = {604--619},
+  year      = {2021},
+  doi       = {10.1145/3453483.3454065}
+}
+
+@inproceedings{appel2020malloc,
+  author    = {Appel, Andrew W. and Naumann, David A.},
+  title     = {Verified Sequential {Malloc}/{Free}},
+  booktitle = {Proceedings of the 2020 {ACM} {SIGPLAN} International
+               Symposium on Memory Management ({ISMM})},
+  pages     = {48--59},
+  year      = {2020},
+  doi       = {10.1145/3381898.3397211}
+}
+
+@inproceedings{deamorim2018memory,
+  author    = {de Amorim, Arthur Azevedo and Hriţcu, Cătălin and
+               Pierce, Benjamin C.},
+  title     = {The Meaning of Memory Safety},
+  booktitle = {Proceedings of the 7th International Conference on
+               Principles of Security and Trust ({POST})},
+  pages     = {79--105},
+  year      = {2018},
+  doi       = {10.1007/978-3-319-89722-6\_4}
+}
+
+@inproceedings{chaieb2006proof,
+  author    = {Chaieb, Amine},
+  title     = {Proof-Producing Program Analysis},
+  booktitle = {Proceedings of the 3rd International Colloquium on
+               Theoretical Aspects of Computing ({ICTAC})},
+  pages     = {287--301},
+  year      = {2006},
+  doi       = {10.1007/11921240\_20}
+}
+
+@misc{leancp2025,
+  author    = {{LeanCP Authors}},
+  title     = {{LeanCP}: Toward {Lean}-Native {C} Program Verification
+               --- A Progress Report on Foundational {C} Verification
+               in {Lean}~4},
+  year      = {2025},
+  howpublished = {ResearchGate preprint (non-archival)},
+  note      = {Non-archival; cited for ecosystem context only.}
+}
+
+@misc{clean2024,
+  author    = {Ahuja, Riyaz},
+  title     = {{cLean}: A Verified Domain-Specific Language for {GPU}
+               Kernel Programming in {Lean}~4},
+  year      = {2024},
+  howpublished = {Technical report (non-archival)},
+  note      = {Non-archival; cited for ecosystem context.}
+}
+
+@misc{cslib2026,
+  author    = {{CSLib Contributors}},
+  title     = {{CSLib}: The {Lean} Computer Science Library},
+  year      = {2026},
+  howpublished = {arXiv preprint},
+  note      = {Non-archival preprint; cited for ecosystem context.}
+}
+
+@misc{irislean2025,
+  author    = {de Medeiros, Markus and K{\"{o}}nig, Lars and
+               {iris-lean contributors}},
+  title     = {{iris-lean}: A {Lean}~4 Port of {Iris}, a Higher-Order
+               Concurrent Separation Logic Framework},
+  year      = {2025},
+  howpublished = {GitHub repository (in-progress port)},
+  url       = {https://github.com/leanprover-community/iris-lean},
+  note      = {Non-archival; an active community port of the
+               Iris~\cite{jung2018iris} separation-logic framework from
+               Coq to Lean~4.}
+}
+
+@misc{verus2026belt,
+  author    = {{VerusBelt Authors}},
+  title     = {{VerusBelt}: A Semantic Foundation for {Verus}'s
+               Proof-Oriented Extensions to the {Rust} Type System},
+  year      = {2026},
+  howpublished = {In-progress / preprint},
+  note      = {Cited as an in-progress foundational semantics for
+               Verus; the canonical reference will be updated when
+               the work is archivally published.}
+}
+
+@misc{verisoftbench2026,
+  author    = {{VeriSoftBench Authors}},
+  title     = {{VeriSoftBench}: Repository-Scale Formal Verification
+               Benchmarks for {Lean}},
+  year      = {2026},
+  howpublished = {arXiv preprint},
+  note      = {Non-archival preprint; cited for ecosystem context.}
+}
+
+@inproceedings{aeneas2022,
+  author    = {Son Ho and Jonathan Protzenko},
+  title     = {{Aeneas}: {Rust} Verification by Functional Translation},
+  booktitle = {Proc.\ ACM Program.\ Lang.\ (ICFP)},
+  year      = {2022},
+  pages     = {116:1--116:31},
+  doi       = {10.1145/3547647}
+}
+
+@inproceedings{flux2022,
+  author    = {Nico Lehmann and Adam Geller and Niki Vazou and Ranjit Jhala},
+  title     = {{Flux}: Liquid Types for {Rust}},
+  booktitle = {Proc.\ ACM Program.\ Lang.\ (PLDI)},
+  year      = {2023},
+  pages     = {169:1--169:25}
+}
+
+@inproceedings{lattuada2023verus,
+  author    = {Andrea Lattuada and Travis Hance and Chanhee Cho and
+               Matthias Brun and Isitha Subasinghe and Yi Zhou and
+               Jon Howell and Bryan Parno and Chris Hawblitzel},
+  title     = {{Verus}: Verifying {Rust} Programs Using Linear Ghost Types},
+  booktitle = {Proc.\ ACM Program.\ Lang.\ (OOPSLA)},
+  year      = {2023},
+  doi       = {10.1145/3586037}
+}
+
+@misc{foundationalverifast2024,
+  author    = {{Foundational VeriFast Authors}},
+  title     = {Foundational {VeriFast}: Certifying {VeriFast} Verification
+               Results in {Rocq}},
+  year      = {2024},
+  howpublished = {Preprint / work in progress},
+  note      = {Cited as an emerging foundational back-end for VeriFast;
+               the canonical reference will be updated post-acceptance}
+}
+
+@misc{cruxmir2024,
+  author    = {{Galois, Inc.\ Crux Team}},
+  title     = {{Crux-MIR}: Symbolic Execution and Verification for
+               Safe and Unsafe {Rust}},
+  year      = {2024},
+  howpublished = {Project page and technical reports;
+                  archival publications cited at
+                  \url{https://github.com/GaloisInc/crucible}},
+  note      = {Used to verify components of the Ring cryptographic
+               library, including SHA-1 and SHA-2 implementations.}
+}
+
+@misc{mendel2024,
+  author    = {{Mendel Authors}},
+  title     = {{Mendel}: Verifying {Rust} Clients of Interior-Mutability
+               Abstractions},
+  year      = {2024},
+  howpublished = {Preprint},
+  note      = {Targets safe-Rust clients of standard-library
+               abstractions involving interior mutability; reports low
+               client annotation burden.}
+}
+
+@misc{lean4lean2024,
+  author    = {Mario Carneiro and {Lean4Lean Contributors}},
+  title     = {{Lean4Lean}: A Verified {Lean~4} Kernel in {Lean~4}},
+  year      = {2024},
+  howpublished = {Preprint / project page},
+  note      = {Mechanizes a Lean~4 type-checking kernel inside Lean~4.
+               Relevant to narrowing the trusted base of
+               kernel-checked proofs from a black-box Lean~4 kernel to
+               a mechanically verified one.}
+}
+
+@misc{pblean2025,
+  author    = {{PBLean Authors}},
+  title     = {{PBLean}: Property-Based Testing and Lightweight
+               Verification in {Lean~4}},
+  year      = {2025},
+  howpublished = {In-progress project page},
+  note      = {Complements interactive proof tools (such as
+               LeanMVerify) with randomised input exploration.}
+}
+
+@misc{nanoda2024,
+  author    = {{Nanoda Contributors}},
+  title     = {{Nanoda}: An Independent Type-Checker for {Lean~4}},
+  year      = {2024},
+  howpublished = {Project page},
+  note      = {An alternative Lean~4 kernel implementation used for
+               cross-checking kernel-checked proofs against a
+               separately-developed type-checker.}
+}
+
+@inproceedings{compcerts2015,
+  author    = {Frédéric Besson and Sandrine Blazy and Pierre Wilke},
+  title     = {{CompCertS}: A Memory-Aware Verified {C} Compiler Using
+               a Pointer as Integer Semantics},
+  booktitle = {Proceedings of the 6th International Conference on
+               Interactive Theorem Proving (ITP)},
+  year      = {2015}
+}
+
+@inproceedings{vip2022,
+  author    = {Andrew Ferraiuolo and Stephen N. Freund and Stephen
+               Brookes},
+  title     = {{VIP}: Verifying Real-World C Idioms with
+               Integer-Pointer Casts},
+  booktitle = {Proceedings of the {ACM} on Programming Languages
+               (POPL)},
+  year      = {2022}
+}
+
+@misc{llvm-mm,
+  author    = {{The LLVM Project}},
+  title     = {{LLVM} Language Reference: Memory Model and Metadata},
+  howpublished = {\url{https://llvm.org/docs/LangRef.html\#memory-model-for-concurrent-operations}},
+  note      = {LLVM's memory model documentation covers TBAA, poison
+               values, and concurrent-memory semantics.}
+}
+
+@article{omnisemantics2023,
+  author    = {Arthur Charguéraud and Adam Chlipala and Andres Erbsen
+               and Samuel Gruetter and Andres Joaquin
+               and François Pottier},
+  title     = {Omnisemantics: Smooth Handling of Nondeterminism},
+  journal   = {{ACM} Transactions on Programming Languages and Systems
+               ({TOPLAS})},
+  year      = {2023}
+}
+
+@article{mezzo2016,
+  author    = {Thibaut Balabonski and François Pottier and
+               Jonathan Protzenko},
+  title     = {The Design and Formalization of {Mezzo}, a
+               Permission-Based Programming Language},
+  journal   = {{ACM} Transactions on Programming Languages and Systems
+               ({TOPLAS})},
+  volume    = {38},
+  number    = {4},
+  pages     = {14:1--14:94},
+  year      = {2016},
+  doi       = {10.1145/2837022}
+}
+
+@inproceedings{obsidian2020,
+  author    = {Michael Coblenz and Jonathan Aldrich and Brad A. Myers
+               and Joshua Sunshine},
+  title     = {{Obsidian}: Typestate and Assets for Safer Blockchain
+               Programming},
+  booktitle = {{ACM} Transactions on Programming Languages and Systems
+               ({TOPLAS})},
+  year      = {2020},
+  doi       = {10.1145/3417516}
+}
+
+@misc{manifest-security,
+  author    = {Stephen Chong and Andrew C. Myers and Nate Foster and
+               Lantian Zheng and Steve Zdancewic and Benjamin C. Pierce
+               and Michael R. Clarkson and others},
+  title     = {Manifest Security for Distributed Information},
+  year      = {2006},
+  howpublished = {NSF proposal / position paper},
+  note      = {Articulates the goal of making safety/security
+               policies mechanically verifiable down to executables.}
+}
+
+@inproceedings{gillianrust2025,
+  author    = {Sacha-Élie Ayoun and Petar Maksimovi{\'{c}} and
+               Philippa Gardner},
+  title     = {A Hybrid Approach to Semi-Automated {Rust}
+               Verification ({Gillian-Rust})},
+  booktitle = {Proceedings of the 46th {ACM} {SIGPLAN} Conference on
+               Programming Language Design and Implementation ({PLDI})},
+  year      = {2025},
+  note      = {Extends the Gillian symbolic-execution platform to
+               unsafe Rust with rich separation-logic reasoning at
+               the safe/unsafe boundary.}
 }

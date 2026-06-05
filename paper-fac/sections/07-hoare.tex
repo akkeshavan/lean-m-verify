@@ -154,17 +154,20 @@ can be directly used in Hoare proofs.
 \begin{remark}[SepLogic and IRTriple are not yet composed]
 \texttt{IRTriple} pre/postconditions are propositions over IR \texttt{State}
 records.
-The SepLogic connectives ($p \mapsto b$, $P \ast Q$) from Layer~2 are not
-yet embedded in \texttt{IRTriple} specifications:
-load/store/alloc/free rules are stated as WP relations over the concrete
-\texttt{Memory} type rather than via $\mapsto$ and $\ast$.
-The two layers share the \texttt{Ptr}/\texttt{Byte} vocabulary but
-currently operate as parallel sandboxes (see Remark~\ref{rem:sep-ir-interface}).
+The SepLogic connectives ($p \mapsto b$, $P \ast Q$) from Layer~2 are
+embedded into \texttt{IRTriple} preconditions via the bridge
+(\S\ref{sec:sep-ir-bridge}) — the \texttt{HProp.lift} lifting plus the
+points-to extraction lemmas suffice to discharge IR-level access
+validity from a SepLogic precondition.  Full bidirectional
+integration --- lifted \texttt{load\_spec} and \texttt{store\_spec}
+rules stated in the $\mapsto$ / $\ast$ vocabulary --- is out of scope
+here.
 \end{remark}
-The certificate currently covers \emph{expression-level} UB
-(division by zero, type mismatches in arithmetic);
-memory-access UB (out-of-bounds, use-after-free) requires pointer-bounds
-tracking in the abstract domain, which is future work
-(\S\ref{sec:evaluation}).
+The certificate currently covers \emph{expression-level} UB ---
+specifically \texttt{ub~.divisionByZero}.  Arithmetic type mismatches
+are classified as \texttt{err}, not \texttt{ub}, by the IR semantics
+and are therefore outside the scope of this no-UB guarantee.
+Memory-access UB (out-of-bounds, use-after-free) requires pointer-bounds
+tracking in the abstract domain, which is out of scope here.
 The proof uses \texttt{Theorem~\ref{thm:abs-sound}} (\texttt{evalAbsExpr\_sound})
 together with the \texttt{stmtSafe} predicate's construction.

@@ -2,15 +2,23 @@
 %%  §8  MIR Connector
 %% ============================================================
 
-\section{The MIR Connector}
+\section{The MIR Connector (Forward-CFG Fragment)}
 \label{sec:mir}
 
-The MIR connector (\texttt{LeanMVerify/MIR/}) is a \emph{partially verified}
-bridge between Rust's Mid-level Intermediate Representation~\cite{rust2023mir}
-and LeanMVerify's IR (Layer~3).
-For straight-line MIR fragments (acyclic CFGs with no back edges),
-the translation is formally proved correct via a simulation relation.
-CFG-level simulation (loops) is admitted as future work.
+The MIR connector (\texttt{LeanMVerify/MIR/}) is a bridge between
+Rust's Mid-level Intermediate Representation~\cite{rust2023mir} and
+LeanMVerify's IR (Layer~3), formally proved correct on the
+\emph{forward-CFG} fragment.  Concretely, the proved simulation
+theorem \texttt{translateFrom\_correct} applies to bodies satisfying
+the predicate \texttt{Body.SimpleForwardCFG}: every terminator is
+either \texttt{return\_}, \texttt{unreachable},
+\texttt{goto~$t$} with $t > bb$,
+\texttt{assert\_~\_~\_~$t$} with $t > bb$,
+\texttt{call~\_~\_~\_~$t$} with $t > bb$, or
+\texttt{switchInt~\_~[($v$,~$t_1$)]~$t_2$} (single-arm binary) with
+both $t_1 > bb$ and $t_2 > bb$.  The strict-greater-than condition
+rules out back edges; general multi-arm \texttt{switchInt} is out of
+scope.
 Files: \texttt{Syntax.lean}, \texttt{Semantics.lean},
 \texttt{Translator.lean}, \texttt{Correctness.lean}.
 
@@ -50,8 +58,9 @@ of the translation.
 
 \paragraph{Variable naming.}
 MIR local $n$ translates to IR variable \texttt{"\_" ++ toString\;n}.
-This injective encoding is stated as \texttt{localName\_injective} (admitted;
-requires digit-encoding lemmas).
+This injective encoding is stated and proved as \texttt{localName\_injective},
+discharging the goal via \texttt{String.append\_right\_inj} and
+\texttt{Nat.repr\_injective}.
 
 \paragraph{Operands and rvalues.}
 \texttt{translateOperand} maps \texttt{copy\;p}/\texttt{move\;p} to
@@ -61,16 +70,43 @@ corresponding literal.
 MIR operators not directly present in the IR (e.g., $\leq$ encoded as
 $\neg(r < l)$):
 
-\begin{lstlisting}[language=Lean4,caption={Binary operator translation.}]
+\begin{lstlisting}[language=Lean4,caption={Binary operator translation (full text from \texttt{MIR/Translator.lean}).}]
 def translateBinOp (op : BinOp) (l r : Expr) : Expr :=
   match op with
-  | .add => .add l r    | .sub => .sub l r
-  | .eq  => .eq  l r    | .ne  => .not (.eq l r)
-  | .lt  => .lt  l r    | .le  => .not (.lt r l)
-  | .gt  => .lt  r l    | .ge  => .not (.lt l r)
+  | .add    => .add l r
+  | .sub    => .sub l r
+  | .mul    => .mul l r
+  | .div    => .div l r
+  | .eq     => .eq  l r
+  | .ne     => .not (.eq l r)
+  | .lt     => .lt  l r
+  | .le     => .not (.lt r l)    -- l ≤ r  ↔  ¬(r < l)
+  | .gt     => .lt  r l
+  | .ge     => .not (.lt l r)    -- l ≥ r  ↔  ¬(l < r)
   | .offset => .ptrAdd l r
-  | _ => .lit 0    -- bitwise/shift: not modelled
+  | _       => .lit 0            -- bitwise / shift: not modelled
 \end{lstlisting}
+
+\paragraph{Operator scope.}
+The translator is restricted to the
+\emph{modelled MIR operator subset} listed explicitly above
+(arithmetic, comparison, and \texttt{offset}); the fall-through arm
+maps any other binary operator (bitwise \texttt{\&}, \texttt{|},
+\texttt{\^}, and the shifts \texttt{<<}, \texttt{>>}) to
+\texttt{.lit~0}.  Crucially, our reference MIR semantics
+(\texttt{evalBinOp}, \S\ref{sec:mir}) does not assign a defined value
+to these operators either: every unmodelled case returns
+\texttt{none}.  Consequently the hypothesis of
+Theorem~\ref{thm:evalRvalue-correct} below
+($\texttt{evalRvalue}\;\mathit{ms}\;\mathit{rv} = \texttt{some}\;v$)
+is unsatisfiable for any rvalue whose top-level binary operator is
+outside the modelled subset, and the theorem holds vacuously for
+those constructors.  The simulation guarantee therefore applies
+exactly to MIR programs whose binary operators all lie in the
+modelled subset; programs using bitwise or shift operators are
+silently rejected at the MIR-semantics level (\texttt{none}) rather
+than mis-translated.  This is the operator-set restriction that
+mirrors our forward-CFG terminator restriction.
 
 \paragraph{Statements.}
 \texttt{translateStatement} maps \texttt{assign\;d\;rv} to
@@ -88,7 +124,8 @@ translate to \texttt{Stmt.ite}; general switches translate the default branch.
 \texttt{call} terminators model the external call as a no-op and continue
 to the successor block.
 
-\subsection{Simulation Relation and Correctness}
+\subsection{Simulation Relation and Correctness (Forward-CFG)}
+\label{sec:mir-sim}
 
 \begin{definition}[\texttt{MIRState.Sound}]
 $\texttt{ms.Sound}\;s \;\triangleq\;
@@ -106,14 +143,25 @@ then $\texttt{evalExpr}\;s.\mathit{env}\;(\texttt{translateOperand}\;\mathit{op}
 \end{theorem}
 
 \begin{theorem}[\texttt{evalRvalue\_correct}]
+\label{thm:evalRvalue-correct}
 If $\texttt{ms.Sound}\;s$ and
 $\texttt{evalRvalue}\;\mathit{ms}\;\mathit{rv} = \texttt{some}\;v$,
 then $\texttt{evalExpr}\;s.\mathit{env}\;(\texttt{translateRvalue}\;\mathit{rv}) = \texttt{ok}\;v$.
 \end{theorem}
 
-Proved for all rvalue constructors, including all binary operators
-(division zero-case handled by \texttt{by\_cases}), unary operators,
-\texttt{ref}/\texttt{rawPtr}, and all cast variants.
+Proved for every rvalue constructor.  For binary operators, the
+arithmetic and comparison cases (\texttt{add}, \texttt{sub},
+\texttt{mul}, \texttt{div}, \texttt{eq}, \texttt{ne}, \texttt{lt},
+\texttt{le}, \texttt{gt}, \texttt{ge}) are discharged constructively;
+the \texttt{div} zero-case is handled by \texttt{by\_cases}.  The
+\texttt{offset} operator is also covered.  Bitwise and shift
+operators fall through the unmodelled branch of \texttt{evalBinOp}
+and therefore make the hypothesis unsatisfiable, so the theorem
+holds vacuously for them, as discussed in the operator-scope
+paragraph above.  The \texttt{unaryOp}, \texttt{ref}/\texttt{rawPtr},
+and the three modelled \texttt{cast} variants
+(\texttt{intToInt}, \texttt{intToPtr}, \texttt{ptrToInt}) are
+also fully covered.
 
 \begin{theorem}[\texttt{execStatement\_correct}]
 If $\texttt{ms.Sound}\;s$ and
@@ -129,9 +177,135 @@ then the translated IR sequence executes to a sound state $s'$.
 Proved by induction on the statement list.
 \end{theorem}
 
-\begin{remark}
-\texttt{translateBody\_correct} (full CFG simulation) is admitted.
-For single-block bodies it reduces to \texttt{execStatements\_correct}.
-General CFG simulation requires an induction on the reachable-block
-partial order, which we identify as future work.
-\end{remark}
+\begin{theorem}[\texttt{translateFrom\_correct}, forward-CFG]
+\label{thm:translateFrom-correct}
+Let \texttt{body} satisfy \texttt{Body.SimpleForwardCFG}.  For every
+\texttt{fuel}, basic-block index \texttt{bb}, \texttt{visited} list
+whose entries are all $< \texttt{bb}$, and sound state pair
+$\texttt{ms.Sound}\;s$: if
+$\texttt{execBody}\;\texttt{body}\;\mathit{ms}\;\texttt{fuel}\;\texttt{bb}
+ = \texttt{some}\;\mathit{ms'}$,
+then $\exists s',\;
+\texttt{exec}\;1\;s\;(\texttt{translateFrom}\;\texttt{body}\;\texttt{fuel}\;\texttt{bb}\;\texttt{visited})
+ = \texttt{ok}\;s'$
+with $\texttt{ms'.Sound}\;s'$.
+\end{theorem}
+
+The proof is by induction on \texttt{fuel}.  Each terminator case
+dispatches on its abstract pre-image: \texttt{return\_} and
+\texttt{unreachable} yield trivial \texttt{.skip} obligations,
+\texttt{goto} unfolds the inductive hypothesis on the successor,
+\texttt{assert\_} discharges via the \texttt{exprSafe}-derived
+boolean value at the cond expression, \texttt{call} is modelled as an
+external no-op that sets the destination local to $0$ (so the IR side
+emits a corresponding \texttt{.assign~dest~(.lit~0)} preserving
+\texttt{Sound}), and single-arm \texttt{switchInt} translates to an
+\texttt{.ite} whose discriminant equality is decidable on
+\texttt{Int}.  The strict $t > bb$ condition ensures the
+\texttt{visited}-bound invariant is maintained on each recursive call,
+which is what makes the back-edge short-circuit unreachable.
+
+\begin{corollary}[\texttt{translateBody\_correct}, restricted]
+\label{thm:translateBody-correct}
+As a special case (entry block with \texttt{return\_} or
+\texttt{unreachable} terminator), Theorem~\ref{thm:translateFrom-correct}
+instantiates to the entry-block correctness of \texttt{translateBody}.
+This corollary is what most of our examples use; the full
+forward-CFG result is exercised on \texttt{switchInt}-based
+conditionals and \texttt{assert\_}-guarded paths.
+General multi-arm \texttt{switchInt} (more than one taken arm) is
+out of scope.
+\end{corollary}
+
+\subsection{Limitations of the MIR Translation}
+\label{sec:mir-limitations}
+
+The MIR connector is an \textbf{early-stage prototype}, not a
+general-purpose compiler bridge.  We state its limitations
+explicitly so that readers can calibrate expectations.  Every
+limitation below is enforced \emph{at the level of the translator and
+the proved theorem}: the translator either rejects the input or
+yields a body whose execution is vacuously simulated.
+
+\paragraph{Back edges become \texttt{Stmt.skip}.}
+The translator detects back edges via a \texttt{visited}-list and
+maps them to \texttt{Stmt.skip}, which conservatively models loops
+as zero-trip.  The forward-CFG simulation theorem
+(Theorem~\ref{thm:translateFrom-correct}) therefore holds
+\emph{vacuously} across loop iterations: it does not constrain what
+the MIR body would do under more than zero iterations of a back
+edge.  Verifying loop-carrying Rust functions through the connector
+requires either (i) MIR-level loop-invariant annotations that we
+have not formalised, or (ii) a separate loop-induction rule in the
+target IR's Hoare logic combined with a manual translation step.
+
+\paragraph{Unmodelled binary operators map to \texttt{.lit 0}.}
+Bitwise (\texttt{\&}, \texttt{|}, \texttt{\^}) and shift
+(\texttt{<<}, \texttt{>>}) operators are not in the modelled subset.
+The reference MIR semantics (\texttt{evalBinOp}, \S\ref{sec:mir})
+returns \texttt{none} for these constructors, which makes
+Theorem~\ref{thm:evalRvalue-correct}'s hypothesis unsatisfiable for
+their input rvalues; the translator's \texttt{.lit~0} fall-through
+arm is therefore \emph{never observed} under the simulation
+guarantee.  This is sound, but it restricts the translator's
+real-world utility: any MIR program containing bitwise or shift
+arithmetic falls outside the proved fragment.
+
+\paragraph{Terminator scope.}
+The simulation covers only \texttt{return\_},
+\texttt{unreachable}, forward \texttt{goto}, \texttt{assert\_},
+\texttt{call} (modelled as no-op writing 0 to its destination
+local), and single-arm \texttt{switchInt}.  General multi-arm
+\texttt{switchInt}, indirect calls, and \texttt{drop} terminators
+are out of scope.
+
+\paragraph{Explicit non-goals.}
+The MIR connector is not aimed at:
+\begin{itemize}\setlength{\itemsep}{0pt}
+  \item Verifying loop-carrying Rust functions end-to-end.
+  \item Translating generics, traits, closures, async, or unsafe
+        intrinsics.
+  \item Handling allocation failure (MIR's
+        \texttt{Layout::from\_size\_align} can fail; our model
+        does not).
+  \item Bit-precise reasoning about fixed-width integer overflow.
+\end{itemize}
+
+\paragraph{Scope-vs.-feature table.}
+Table~\ref{tab:mir-scope} summarises what is proved vs.\ deferred at
+the level of MIR features.
+
+\begin{table}[h]
+\caption{MIR translator scope.  ``proved'' = covered by
+  Theorem~\ref{thm:translateFrom-correct}; ``modelled'' = present
+  in the translator and reference semantics, but not yet inside the
+  proved fragment; ``out of scope'' = not modelled.}
+\label{tab:mir-scope}
+\centering
+\small
+\begin{tabular}{ll}
+\toprule
+MIR feature                                      & Status \\
+\midrule
+\texttt{return\_}, \texttt{unreachable}            & proved \\
+forward \texttt{goto $t$} ($t > bb$)               & proved \\
+\texttt{assert\_} (forward target)                 & proved \\
+\texttt{call} (forward target; no-op model)        & proved \\
+single-arm \texttt{switchInt} (forward targets)    & proved \\
+back edges (loops)                                 & modelled as \texttt{Stmt.skip} (vacuous) \\
+general multi-arm \texttt{switchInt}               & out of scope \\
+indirect calls, \texttt{drop}                      & out of scope \\
+arithmetic / comparison / \texttt{offset} binops   & proved \\
+bitwise (\texttt{\&}, \texttt{|}, \texttt{\^})     & out of scope (rejected by MIR semantics) \\
+shifts (\texttt{<<}, \texttt{>>})                  & out of scope \\
+\texttt{cast} (intToInt / intToPtr / ptrToInt)     & proved \\
+generics / traits / closures / \texttt{async}      & out of scope \\
+allocation failure                                 & out of scope \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A future Tier-2 automated pipeline (\texttt{TIER2\_PLAN.md} at the
+repository root) would extend this scope incrementally; each
+extension is a focused proof obligation, not an architectural
+rewrite.

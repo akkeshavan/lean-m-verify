@@ -1,0 +1,80 @@
+name: Verify
+
+# CI workflow for LeanMVerify.
+#
+# On every push and pull request, this workflow:
+#   1. Installs the Lean toolchain (pinned to v4.30.0).
+#   2. Builds the artefact (kernel-checks every theorem).
+#   3. Runs scripts/regenerate-counts.sh and asserts zero `sorry`.
+#   4. Verifies all Tier-1 source-language demos compile under rustc/clang.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build-lean:
+    name: Kernel-check Lean artefact
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan and Lean v4.30.0
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf \
+            | sh -s -- -y --default-toolchain leanprover/lean4:v4.30.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Cache Lake build artefacts
+        uses: actions/cache@v4
+        with:
+          path: |
+            .lake/build
+            .lake/packages
+          key: lake-${{ runner.os }}-lean4-30-0-${{ hashFiles('lakefile.toml', 'lake-manifest.json') }}
+
+      - name: Build core (Memory / SepLogic / IR)
+        run: lake build LeanMVerify
+
+      - name: Build upper-phase targets
+        run: |
+          lake build LeanMVerify.Analyser
+          lake build LeanMVerify.Analyser.PtrDomain
+          lake build LeanMVerify.TheoremProver
+          lake build LeanMVerify.MIR
+          lake build LeanMVerify.SepLogic.Bridge
+          lake build LeanMVerify.MemorySafety
+          lake build LeanMVerify.MemorySafetyExamples
+          lake build LeanMVerify.BumpAllocator
+          lake build LeanMVerify.Memcpy
+          lake build LeanMVerify.LinkedList
+
+      - name: Regenerate counts and check zero sorry
+        run: |
+          chmod +x scripts/regenerate-counts.sh
+          OUTPUT=$(./scripts/regenerate-counts.sh)
+          echo "$OUTPUT"
+          if echo "$OUTPUT" | grep -q "Actual sorry/admit uses    : 0"; then
+            echo "OK: zero sorry/admit"
+          else
+            echo "FAIL: non-zero sorry/admit count"
+            exit 1
+          fi
+
+  build-demos:
+    name: Compile Tier-1 source demos
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install rustc and clang
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y rustc clang
+
+      - name: Build all Rust + C demos
+        run: |
+          chmod +x examples/build-demos.sh
+          cd examples && ./build-demos.sh

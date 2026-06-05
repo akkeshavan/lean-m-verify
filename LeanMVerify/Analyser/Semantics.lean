@@ -139,9 +139,12 @@ def transferStmt (env : AbsEnv) : Stmt → AbsEnv
         | .bool .tt => AbsEnv.bot   -- true branch: else is dead
         | _         => transferStmt env selse
       envThen.join envElse
-  | .while_ cond body =>
-      -- Compute a fixpoint with widening
-      fixpointWhile 20 env cond body
+  | .while_ _ _ =>
+      -- Conservative: after the loop every variable is widened to ⊤.
+      -- A more precise treatment would invoke `fixpointWhile` (retained below)
+      -- and prove its convergence; the current choice prioritises simplicity
+      -- and soundness over precision.
+      AbsEnv.top
 
 /-- Fixpoint iteration for while loops with widening.
     Iterates at most `fuel` times, widening at each step. -/
@@ -184,14 +187,22 @@ def exprSafe (env : AbsEnv) : Expr → Bool
   | .intToPtr e | .ptrToInt e => exprSafe env e
 
 /-- Conservative UB analysis for statements.
-    Returns `true` if the analyser can prove no UB will occur. -/
+    Returns `true` if the analyser can prove no UB will occur.
+
+    Memory operations (`load`, `store`, `free`) and loops (`while_`) are
+    deliberately not certified by the base interval domain: memory UB
+    (out-of-bounds, use-after-free, uninit read) requires pointer-bounds
+    tracking (see `PtrDomain`), and loop UB-freedom requires invariant
+    discovery.  `alloc` is genuinely UB-free in the present model
+    (its return type is `Memory × Ptr`, not `MemResult`) and therefore
+    remains certifiable. -/
 def stmtSafe (env : AbsEnv) : Stmt → Bool
   | .skip        => true
   | .assign _ e  => exprSafe env e
-  | .load _ p _  => exprSafe env p    -- pointer validity checked at runtime
-  | .store p v _ => exprSafe env p && exprSafe env v
+  | .load _ _ _  => false  -- memory UB not tracked by the base domain
+  | .store _ _ _ => false  -- memory UB not tracked by the base domain
   | .alloc _ n   => exprSafe env n
-  | .free p      => exprSafe env p
+  | .free _      => false  -- memory UB not tracked by the base domain
   | .assert_ e   => exprSafe env e && assertDefinitelyTrue env e
   | .seq s1 s2   =>
       stmtSafe env s1 &&
@@ -200,8 +211,6 @@ def stmtSafe (env : AbsEnv) : Stmt → Bool
       exprSafe env cond &&
       stmtSafe env sthen &&
       stmtSafe env selse
-  | .while_ cond body =>
-      exprSafe env cond &&
-      stmtSafe env body
+  | .while_ _ _  => false  -- loop UB-freedom requires invariant discovery
 
 end LeanMVerify.Analyser

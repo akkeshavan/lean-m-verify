@@ -39,7 +39,13 @@ Widening ensures fixpoint termination:
 [\text{if } a_2 < a_1 \text{ then } {-\infty} \text{ else } a_1,\;
  \text{if } b_2 > b_1 \text{ then } {+\infty} \text{ else } b_1].
 \]
-(In the implementation, $\pm\infty$ is approximated by $\pm 10^6$.)
+(In the implementation, $\pm\infty$ is a notational stand-in for the
+large integer constants $\pm 10^6$.  This is purely an internal
+representation choice for the unused \texttt{fixpointWhile} routine
+(see Remark below); soundness of the abstract interpreter does not
+depend on it, because the current \texttt{transferStmt} maps
+\texttt{while\_} bodies to \texttt{AbsEnv.top} and never invokes the
+widening operator in any proved theorem.)
 
 \paragraph{Boolean domain.}
 
@@ -91,15 +97,17 @@ Both are defined in a \texttt{mutual} block together with
 \texttt{fixpointWhile}, which computes a fixpoint for \texttt{while\_} loops
 by iterating \texttt{transferStmt} with widening until stabilization.
 
-\begin{lstlisting}[language=Lean4,caption={Abstract evaluation of integer addition.}]
-def evalAbsExpr (absEnv : AbsEnv) : Expr → AbsVal
+\begin{lstlisting}[language=Lean4,caption={Abstract evaluation of integer addition (excerpt from \texttt{Analyser/Semantics.lean}).}]
+def evalAbsExpr (env : AbsEnv) : Expr → AbsVal
   | .lit n       => .int (.singleton n)
-  | .var x       => absEnv.get x
+  | .var x       => env.get x
   | .add e1 e2   =>
-      match evalAbsExpr absEnv e1, evalAbsExpr absEnv e2 with
+      match evalAbsExpr env e1, evalAbsExpr env e2 with
       | .int a, .int b => .int (a.add b)
+      | .bot, _ | _, .bot => .bot
       | _, _           => .top
-  ...
+  -- (remaining cases: blit, null, sub, mul, div, eq, lt, not, and,
+  --  ptrAdd, intToPtr, ptrToInt — see source file)
 \end{lstlisting}
 
 \subsection{Safety Predicate}
@@ -140,14 +148,38 @@ then $\texttt{AbsEnv.sound}\;s'.\mathit{env}\;(\texttt{transferStmt}\;\hat{e}\;\
 \end{theorem}
 
 \begin{remark}
-The soundness of abstract multiplication (\texttt{intAbs\_mul\_sound}),
-the per-statement safety certificate (\texttt{exprSafe\_sound}), and the
-abstract transfer for \texttt{ite}/\texttt{while\_} are admitted with
-\texttt{sorry} in the current artefact.
-All other soundness results are fully proved.
-The admitted lemmas are straightforward extensions of the proved cases;
-they require only more case analysis.
+The abstract transfer function and its soundness theorem are fully
+proved for every constructor.  The \texttt{while\_} case is handled
+conservatively: \texttt{transferStmt} maps every \texttt{while\_} statement
+to \texttt{AbsEnv.top}, for which soundness is immediate.  A
+fixpoint-based implementation (\texttt{fixpointWhile} with widening)
+is retained in the source for a future precision upgrade; its
+soundness would require an additional iteration-count induction.
 \end{remark}
+
+\paragraph{Precision implications of the conservative \texttt{while\_} rule.}
+Mapping \texttt{while\_} bodies to \texttt{AbsEnv.top} makes the
+soundness theorem trivial but loses all per-variable precision across
+the loop.  In practice this means:
+\begin{itemize}\setlength{\itemsep}{0pt}
+  \item Any program that contains a \texttt{while\_} loop and is
+        subsequently passed to the analyser via \texttt{stmtSafe}
+        receives \texttt{stmtSafe = false} on every loop instance
+        (regardless of the loop body), because expression-level safety
+        checks downstream of the loop see no interval information.
+  \item The only certified-by-AI loop in our case-study suite is
+        \texttt{countdownProg} (\texttt{while~0~<~n~do~n~:=~n-1}),
+        and its UB-freedom is established at the Hoare-logic level
+        via \texttt{while\_spec} plus an explicit loop invariant —
+        not by \texttt{stmtSafe}.
+  \item Loop verification therefore proceeds entirely through the
+        manual Hoare program logic (\texttt{IRTriple}); the analyser
+        is silent on loops by design.
+\end{itemize}
+A precision upgrade --- replacing \texttt{AbsEnv.top} with the
+existing \texttt{fixpointWhile} widening fixpoint --- would let the
+analyser certify simple counter-style loops, but is out of scope
+here.
 
 \subsection{Scope and Roadmap}
 \label{sec:ai-scope}

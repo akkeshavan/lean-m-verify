@@ -163,9 +163,11 @@ def translateFrom (body : Body) (fuel : Nat) (bb : BBIdx) (visited : List BBIdx)
                 let e     := translateOperand cond
                 let check := if expected then e else .not e
                 .seq (.assert_ check) (translateFrom body n target vis')
-            | .call _ _ _ target =>
-                -- Model external call as no-op; continue to successor
-                translateFrom body n target vis'
+            | .call _ _ dest target =>
+                -- Model external call: set the destination to 0 (matching
+                -- MIR's execBody semantics) and continue to successor.
+                .seq (.assign (localName dest.local_) (.lit 0))
+                     (translateFrom body n target vis')
           .seq stmts rest
 termination_by fuel
 

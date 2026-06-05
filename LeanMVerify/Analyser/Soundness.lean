@@ -944,10 +944,12 @@ theorem transferStmt_sound
               exact absVal_join_right (hElse x v hget)
           | bot | top | int _ | ptr =>
             exact absVal_join_right (hElse x v hget)
-  | while_ _ _ _ =>
-    -- Fixpoint argument: fixpointWhile is a sound over-approximation of the loop.
-    -- Full proof requires induction on the number of loop iterations and
-    -- showing the widening sequence converges to a sound invariant; admitted here.
-    sorry
+  | while_ _ _ =>
+    -- `transferStmt env (.while_ _ _) = AbsEnv.top` by definition,
+    -- and `AbsEnv.top` is sound for any concrete environment.
+    unfold transferStmt
+    intro x v _
+    -- `(AbsEnv.top).get x = .top`; `.top.γ = Set.univ`.
+    simp [AbsEnv.top, AbsEnv.get, AbsVal.γ]
 
 end LeanMVerify.Analyser

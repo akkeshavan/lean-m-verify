@@ -166,9 +166,11 @@ theorem stmtSafe_no_ub
     | err m =>
       simp [exec, liftMR, heval] at h
   | load _ _ _ | store _ _ _ | free _ | while_ _ _ =>
-    all_goals (intro fuel k h; sorry)
-    -- Memory UB (out-of-bounds, use-after-free): not tracked by current abstract domain.
-    -- While: requires invariant preservation argument across loop iterations.
+    -- `stmtSafe` returns `false` for these constructors by definition,
+    -- so `hsafe : stmtSafe ... = true` is `false = true` and gives `False`.
+    -- (Memory UB and loop UB are certified by the extended `PtrDomain` /
+    -- `IRTriple` rules, not by the base interval domain alone.)
+    all_goals (intro fuel k _; simp [stmtSafe] at hsafe)
 
 -- ===========================================================================
 -- Section 3: Connecting safety to Hoare triples

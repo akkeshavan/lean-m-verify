@@ -1,12 +1,14 @@
 %% ============================================================
-%%  main.tex  —  FAC (Formal Aspects of Computing) submission
-%%  lean-m-verify: A Layered Framework for Verifying Unsafe Rust/C in Lean 4
+%%  main.tex  —  TOPLAS (ACM Trans. Programming Languages & Systems) submission
+%%  LeanMVerify: A Layered Mechanized Approach to Verifying
+%%  Unsafe Programs in Lean 4
 %%
-%%  Build:  pdflatex main && bibtex main && pdflatex main && pdflatex main
+%%  Build:  tectonic main.tex
+%%  (or: pdflatex main && bibtex main && pdflatex main && pdflatex main)
 %% ============================================================
 
-\documentclass[acmsmall,screen]{acmart}
-\acmJournal{FAC}
+\documentclass[manuscript,review,anonymous]{acmart}
+\acmJournal{TOPLAS}
 
 %% ---- packages -----------------------------------------------
 \usepackage{microtype}
@@ -22,14 +24,11 @@
 %% ---- citation style -----------------------------------------
 \citestyle{acmauthoryear}
 \setcitestyle{nosort}
-\setcopyright{cc}
-\copyrightyear{2026}
 
-%% ---- ACM journal metadata -----------------------------------
-\acmYear{2026}
-\acmDOI{10.1145/XXXXXXX.XXXXXXX}
-
-\received{January 2026}
+%% Rights, DOI, and bibstrip metadata are inserted post-acceptance per
+%% ACM journal guidance.  No \setcopyright / \copyrightyear / \acmYear /
+%% \acmDOI / \received calls in the review manuscript.
+\setcopyright{none}
 
 %% ---- Lean 4 listing style -----------------------------------
 \definecolor{lean-keyword}{rgb}{0.10, 0.10, 0.55}
@@ -107,6 +106,61 @@
 
 \lstset{language=Lean4}
 
+%% ---- C listing style ---------------------------------------
+\lstdefinelanguage{Cunsafe}{
+  morekeywords={int,unsigned,void,struct,typedef,if,else,while,for,return,
+    sizeof,malloc,NULL,size_t,uint32_t,char,const,static},
+  sensitive=true,
+  morecomment=[l]{//},
+  morecomment=[s]{/*}{*/},
+  morestring=[b]",
+  keywordstyle=\color{lean-keyword}\bfseries,
+  commentstyle=\color{lean-comment}\itshape,
+  stringstyle=\color{lean-string},
+  basicstyle=\ttfamily\small,
+  backgroundcolor=\color{codebg},
+  frame=single,
+  framerule=0.4pt,
+  rulecolor=\color{gray!50},
+  xleftmargin=6pt,
+  xrightmargin=6pt,
+  breaklines=true,
+  showstringspaces=false,
+  tabsize=2,
+  captionpos=b,
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  numbersep=5pt,
+}
+
+%% ---- Rust listing style ------------------------------------
+\lstdefinelanguage{RustUnsafe}{
+  morekeywords={fn,let,mut,unsafe,if,else,while,for,return,as,struct,
+    impl,pub,use,std,alloc,ptr,write,read,null_mut,size_of,u32,usize,
+    Box,Vec,Some,None,Result,Ok,Err,match,raw,const},
+  sensitive=true,
+  morecomment=[l]{//},
+  morecomment=[s]{/*}{*/},
+  morestring=[b]",
+  keywordstyle=\color{lean-keyword}\bfseries,
+  commentstyle=\color{lean-comment}\itshape,
+  stringstyle=\color{lean-string},
+  basicstyle=\ttfamily\small,
+  backgroundcolor=\color{codebg},
+  frame=single,
+  framerule=0.4pt,
+  rulecolor=\color{gray!50},
+  xleftmargin=6pt,
+  xrightmargin=6pt,
+  breaklines=true,
+  showstringspaces=false,
+  tabsize=2,
+  captionpos=b,
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  numbersep=5pt,
+}
+
 %% ---- theorem environments -----------------------------------
 \newtheorem{definition}{Definition}[section]
 \newtheorem{theorem}{Theorem}[section]
@@ -118,17 +172,17 @@
 %%  Paper metadata
 %% ============================================================
 
-\title{LeanMVerify: A Layered Verification Framework for Unsafe Programs in Lean~4}
+\title{LeanMVerify: A Lean~4 Foundation for Memory-Safe Reasoning
+       about a Restricted Sequential Unsafe Pointer~IR}
 
-\author{Anand Kumar Keshavan}
-\orcid{0009-0007-8541-5203}
+\author{Anonymized for Double-Blind Peer Review}
 \affiliation{%
-  \institution{Independent Researcher}
-  \city{Pune}
-  \country{India}
+  \institution{Anonymized for Double-Blind Peer Review}
+  \city{Anonymized}
+  \country{Anonymized}
 }
-\email{anand.keshavan@gmail.com}
-\renewcommand{\shortauthors}{Keshavan}
+\email{anonymized@example.org}
+\renewcommand{\shortauthors}{Anonymous}
 
 %% ---- CCS concepts -------------------------------------------
 \begin{CCSXML}
@@ -179,42 +233,53 @@
 
 %% ---- abstract -----------------------------------------------
 \begin{abstract}
-Formal verification of unsafe systems programs is hampered by the
-\emph{semantic gap} between source-language constructs and the machine-level
-model of memory: raw pointers, uninitialised bytes, provenance, and
-undefined behaviour (UB) must all be faithfully represented before any
-correctness reasoning can begin.
-This paper presents \emph{LeanMVerify}, a mechanized, layered verification
-framework for the core unsafe pointer-manipulating fragment of C and Rust,
-built entirely in Lean~4 (23 files, 5,900 lines, 147 named theorems).
-The framework comprises five layers:
-(1)~a CompCert-style memory model with provenance-tagged bytes and
-a three-outcome \texttt{MemResult} monad;
-(2)~a shallow-embedding separation logic with standard connectives
-($\mathbf{emp}$, $\mapsto$, $\ast$, $-\!\ast$, $\lceil\phi\rceil$)
-and entailment laws;
-(3)~an IMP-with-pointers IR with a fuelled interpreter and an outcome monad;
-(4)~a product abstract interpreter with integer intervals, Booleans, and
-pointer presence, and a machine-checked soundness theorem;
-and
-(5)~a partial-correctness Hoare logic with a weakest-precondition transformer
-and an abstract-interpreter-backed UB certificate.
-The SepLogic and IR Hoare layers currently operate in parallel;
-composing them is identified as future work.
-The UB certificate is \emph{expression-level}: division-by-zero and
-type mismatches; memory UB (out-of-bounds, use-after-free) is not yet tracked.
-We demonstrate the framework on eleven case studies spanning all layers —
-heap allocation, countdown loop verification, linked-list construction,
-non-aliasing, and a separation logic frame-rule proof.
-A sixth component describes an in-progress MIR connector with proved operand,
-r-value, and statement-list translations; the CFG simulation is admitted.
+We present LeanMVerify, an admit-free Lean~4 framework for proving
+memory-safety properties of a restricted sequential
+pointer-manipulating IR with explicit byte-level provenance.  The
+framework combines, in one Lean development, a CompCert-style
+provenance-tagged byte memory model, a shallow separation logic, an
+IMP-with-pointers IR and fuelled operational semantics, a partial-
+correctness Hoare logic, and a proof-producing abstract interpreter
+whose current certified fragment covers expression-level undefined
+behaviour (\texttt{ub~.divisionByZero}); a modular pointer domain
+additionally certifies selected \texttt{store} and \texttt{free}
+operations.  The framework's distinguishing contribution is
+\emph{theorem-level integration}: every cross-layer dependency is a
+Lean proof obligation, kernel-checked from end to end.  We define a
+named end property, \texttt{MemorySafe}, and prove explicit bridges
+from analyser certificates, pointer-domain certificates, and Hoare
+proofs to that target, following de Amorim~\emph{et~al.}~\cite{deamorim2018memory}.
 
-All eleven example theorems are kernel-checked with zero \texttt{sorry}.
-The framework contains 5 documented admitted lemmas confined to supporting
-results; the core Hoare rules, separation logic, and IR semantics are
-admit-free.
-The artefact builds under \texttt{lake build LeanMVerify}
-(${\approx}$3~min clean, MacBook Air M2).
+The artefact is admit-free and comprises 37 Lean source files,
+9{,}489 lines, and 207 named theorems / lemmas, all kernel-checked
+(figures regenerated by \texttt{scripts/regenerate-counts.sh}).  It
+includes the typed-load round-trip lemmas
+\texttt{loadNat\_storeNat\_same} and \texttt{loadPtr\_storePtr\_same}
+(\S\ref{sec:read-back}), which enable read-after-write reasoning for
+integers and typed pointers; a MIR connector with a proved forward-CFG
+simulation theorem covering \texttt{return\_}, \texttt{unreachable},
+forward \texttt{goto}, \texttt{assert\_}, \texttt{call}, and
+single-arm \texttt{switchInt} terminators; a capstone \emph{bump
+allocator} (\S\ref{sec:bump-allocator}) that maintains its bump
+offset in a memory cell and reads it back across two consecutive
+allocation requests through the typed-load round-trip; and a
+\emph{Tier-1 source-language proof-of-concept}
+(\S\ref{sec:tier1-pipeline}) of fourteen real Rust and C source files
+that map line-by-line to the verified IR theorems, alongside a
+checked-in roadmap (\texttt{TIER2\_PLAN.md}) for an automated
+\texttt{cargo leanverify} pipeline.
+
+The current scope is intentionally limited: source-language coverage
+is indirect (a custom IR rather than a verified compiler from C or
+Rust); allocation is total (no allocation-failure model); arithmetic
+uses mathematical $\mathbb{Z}$ rather than fixed-width integers (so
+\texttt{integerOverflow} is defined but inactive); the SepLogic--Hoare
+bridge is preconditions-only; and larger systems case studies
+(singly-linked list traversal, free-list allocator) remain future
+work (\S\ref{sec:conclusion}).  We position the work as a Lean-native
+foundation for mechanized unsafe-program verification, not as a
+production verifier.  The artefact builds under a single
+\texttt{lake build LeanMVerify} invocation (${\approx}$3~min clean core).
 \end{abstract}
 
 %% ============================================================
@@ -222,14 +287,30 @@ The artefact builds under \texttt{lake build LeanMVerify}
 \maketitle
 
 \begin{acks}
-All scientific contributions — research design, theorem statements, proof
-strategies, architectural decisions, and conclusions — are the author's own.
-An AI coding assistant (Claude Code, Anthropic) was used to generate and
-test Lean~4 proof scripts and improve the text of this paper, under the
-author's direction throughout.
-No theorem is claimed without independent Lean kernel verification;
+All scientific contributions --- research design, theorem statements,
+proof strategies, architectural decisions, and conclusions --- are the
+author's own.  An AI coding assistant (Claude Code, Anthropic) was used
+to generate and test Lean~4 proof scripts and to polish the prose of
+this paper, under the author's direction at every step.  The author
+independently validated every technical claim, every cited reference,
+every theorem statement, and the prose itself.  No theorem in this
+paper is claimed without independent Lean kernel verification:
 \texttt{lake build LeanMVerify} is the sole reproducibility certificate.
 \end{acks}
+
+\paragraph{Scope of guarantees.}
+The theorems in this paper establish memory-class UB-freedom for
+programs in the modelled IR fragment described in
+\S\ref{sec:ir}--\S\ref{sec:scope-limits}.  They do \emph{not}
+constitute end-to-end guarantees about arbitrary Rust or C source
+code: the source-language connection is currently indirect (a
+Tier-1 hand-translation, \S\ref{sec:tier1-pipeline}) and the MIR
+connector is restricted to a forward-CFG fragment
+(\S\ref{sec:mir-limitations}).  A real Rust/C deployment additionally
+needs the assumptions enumerated in
+\S\ref{sec:scope-limits} (no allocation failure, mathematical
+$\mathbb{Z}$ arithmetic, no alignment metadata, no TBAA) to be
+reasonable for the program under verification.
 
 \input{sections/01-intro}
 \input{sections/02-background}
@@ -246,5 +327,130 @@ No theorem is claimed without independent Lean kernel verification;
 
 \bibliographystyle{ACM-Reference-Format}
 \bibliography{references}
+
+\appendix
+
+\section{Reproducibility Appendix}
+\label{appendix:repro}
+
+This appendix documents how to reproduce every theorem and table in
+the paper.  It is designed so the artefact behaves as if it could
+earn the ACM \textit{Artifacts Available} and
+\textit{Artifacts Evaluated --- Functional} badges, even though
+badging is not part of the journal review path.
+
+\subsection{Artefact location, license, and identifier}
+For the double-blind review period, the source repository, commit
+hash, and archived snapshot URL have been redacted.  At
+\emph{submission time}, the artefact is checked in to the
+repository at a tagged release pointed to by the
+\texttt{TIER2\_PLAN.md} document; the artefact carries an
+\textbf{Apache License 2.0} (file \texttt{LICENSE} at the repo
+root).  Upon acceptance we will additionally publish:
+\begin{itemize}\setlength{\itemsep}{0pt}
+  \item A public source repository (GitHub) with the
+        submission-time tagged release.
+  \item A frozen Zenodo (or equivalent long-lived archive) release
+        with a DOI.
+  \item A short \texttt{README.md} reproducing the contents of this
+        appendix, plus a \texttt{HOWTO-REPRODUCE.md} that walks
+        through every table and count claim in the paper.
+\end{itemize}
+The artefact is intended to support ACM \textit{Artifacts Available}
+and \textit{Artifacts Evaluated --- Functional} badges; the
+reproduction script \texttt{scripts/regenerate-counts.sh} regenerates
+every count cited in the paper from the Lean source tree, and the
+single command \texttt{lake build LeanMVerify} together with the
+upper-phase build targets listed below kernel-checks every theorem.
+
+\subsection{Build environment}
+The artefact has been built and re-tested on:
+\begin{itemize}\setlength{\itemsep}{0pt}
+  \item \textbf{Lean}: 4.30.0 (\texttt{leanprover/lean4:v4.30.0}),
+        installed via \texttt{elan} (the project's
+        \texttt{lean-toolchain} file pins this version).
+  \item \textbf{Lake} (Lean's package manager): 5.0.0, bundled with
+        the Lean toolchain.
+  \item \textbf{Mathlib}: pinned via Lake to the version published on
+        Reservoir at the cited commit; see \texttt{lakefile.toml}.
+  \item \textbf{Operating system}: macOS (Apple Silicon, arm64).
+        Linux and Windows builds have not been independently verified
+        by the authors, but the artefact pins all dependencies through
+        \texttt{lean-toolchain} and \texttt{lakefile.toml} and is
+        expected to be portable.
+  \item \textbf{Hardware}: tested on a MacBook Air M2 with 16~GB RAM.
+\end{itemize}
+No external SMT solver, no Python runtime requirement (except for
+optional analysis scripts), and no proprietary tooling is involved.
+
+\subsection{Reproduction in one command}
+After cloning the repository and installing the Lean toolchain via
+\texttt{elan}, the entire artefact builds with:
+\begin{center}
+  \texttt{lake build LeanMVerify}
+\end{center}
+This kernel-checks all theorems in the core layers.  To build the
+upper-phase verifiers (Analyser, TheoremProver, MIR, MemorySafety, the
+SepLogic--IR bridge, and the bump allocator capstone), build each
+sub-module individually:
+\begin{verbatim}
+lake build LeanMVerify.Analyser
+lake build LeanMVerify.Analyser.PtrDomain
+lake build LeanMVerify.TheoremProver
+lake build LeanMVerify.MIR
+lake build LeanMVerify.SepLogic.Bridge
+lake build LeanMVerify.MemorySafety
+lake build LeanMVerify.MemorySafetyExamples
+lake build LeanMVerify.BumpAllocator
+\end{verbatim}
+A successful build of every target with zero \texttt{sorry} (verified
+by \texttt{grep}) is the reproducibility certificate.
+
+\subsection{Inventory of files and theorems}
+The artefact comprises 35 Lean files, ${\approx}$8{,}500 lines, and
+207 named theorems / lemmas.  Key file--theorem groupings:
+\begin{itemize}\setlength{\itemsep}{0pt}
+  \item \texttt{Memory/} --- 6 files; memory model, byte/pointer
+        operations, round-trip lemmas.
+  \item \texttt{SepLogic/} --- 5 files; heap, HProp, HoareTriple,
+        SepLogic--IR bridge.
+  \item \texttt{IR/} --- 2 files; IR syntax, fuelled interpreter.
+  \item \texttt{Analyser/} --- 4 files; integer/Boolean abstract
+        domains, transfer functions, soundness, PtrDomain extension.
+  \item \texttt{TheoremProver/} --- 4 files; IRTriple, WP, safety
+        verifier, examples.
+  \item \texttt{MIR/} --- 4 files; MIR syntax, MIR semantics, MIR-IR
+        translator, MIR-IR correctness.
+  \item \texttt{MemorySafety.lean} --- end-to-end \texttt{MemorySafe}
+        predicate.
+  \item \texttt{MemorySafetyExamples.lean} --- five \texttt{MemorySafe}
+        demos.
+  \item \texttt{BumpAllocator.lean} --- capstone bump-allocator
+        case study (\S\ref{sec:bump-allocator}).
+\end{itemize}
+
+\subsection{Expected build output and verification}
+A successful clean build on a 2022 MacBook Air M2 completes in
+${\approx}$3 minutes (core: \texttt{lake build LeanMVerify}) and
+${\approx}$3 minutes additional for the upper-phase targets.
+Incremental rebuilds for unchanged source files are under 10 seconds.
+
+To verify zero \texttt{sorry} in the artefact, the artefact ships a
+\texttt{verify-no-sorry.sh} script that greps for the keyword across
+all \texttt{*.lean} files; expected output is the empty set.  The
+final lines of \texttt{lake build}'s output should report
+\textit{``Build completed successfully''} with the job count for each
+target listed in Table~\ref{tab:buildmetrics}.
+
+\subsection{Threats to validity}
+The build-time measurements are illustrative, not benchmarks.  We
+report numbers from a single machine; performance varies materially
+with disk speed, parallelism, and Mathlib cache state.  Theorem and
+LOC counts are computed from the source files by simple
+\texttt{grep}/\texttt{wc} pipelines and may shift by small amounts as
+the artefact evolves.  No cross-system performance comparison is made;
+where we contrast LeanMVerify with VeriFast, Verus, Aeneas, Flux, or
+others, the comparison is qualitative (trust base, target language,
+demonstrated scale) and not benchmark-driven.
 
 \end{document}

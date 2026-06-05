@@ -15,6 +15,10 @@ abstract: >-
   partial-correctness Hoare logic, and a proof-producing abstract
   interpreter, with kernel-checked bridges to a named end property
   `MemorySafe`.
+doi: "10.5281/zenodo.20555419"
+repository-code: "https://github.com/akkeshavan/lean-m-verify"
+version: "1.0-toplas"
+date-released: "2026-06-05"
 license: Apache-2.0
 keywords:
   - formal-verification

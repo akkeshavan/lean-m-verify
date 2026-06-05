@@ -149,5 +149,5 @@ solver, no Python runtime, no proprietary tooling.
   the six call sites.
 
 For any reproducibility issue, please file an issue against the
-public repository (URL redacted for the double-blind review period;
-to be added upon acceptance).
+public repository at https://github.com/akkeshavan/lean-m-verify
+(DOI: https://doi.org/10.5281/zenodo.20555419).

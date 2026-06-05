@@ -1,1 +1,7 @@
 /.lake
+
+# macOS Finder metadata
+.DS_Store
+
+# Claude Code session directory (local-only)
+.claude/

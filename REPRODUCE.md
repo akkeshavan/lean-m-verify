@@ -50,7 +50,7 @@ The `regenerate-counts.sh` output should be:
 LeanMVerify artefact counts
 -------------------------------------------------------------
   Lean source files          : 37
-  Total lines of Lean source : 9432
+  Total lines of Lean source : 9489
   Named theorems / lemmas    : 207
   Actual sorry/admit uses    : 0  (target: 0)
 ```
@@ -80,12 +80,12 @@ Every theorem named in the paper exists at the cited file path:
 | Theorem `MemorySafe_of_PtrMem_*` (§10.3)       | `MemorySafety.lean` |
 | Theorem `MemorySafe_seq` / `_ite` (§10.3)      | `MemorySafety.lean` |
 | Master Theorem 10.1                             | `MemorySafety.lean` |
-| Theorem `bumpInit_post` (§9.X)                 | `BumpAllocator.lean` |
-| Theorem `bumpAlloc_step` (§9.X)                | `BumpAllocator.lean` |
-| Theorem `bump_first_alloc_correct` (§9.X)      | `BumpAllocator.lean` |
-| Theorem `bump_two_alloc_distinct` (§9.X)       | `BumpAllocator.lean` |
-| Theorem `memcpy4_42_correct` (§9.X+1)          | `Memcpy.lean` |
-| Theorem `list2_head_read_correct` (§9.X+1)     | `LinkedList.lean` |
+| Theorem `bumpInit_post` (§9.14)                | `BumpAllocator.lean` |
+| Theorem `bumpAlloc_step` (§9.14)               | `BumpAllocator.lean` |
+| Theorem `bump_first_alloc_correct` (§9.14)     | `BumpAllocator.lean` |
+| Theorem `bump_two_alloc_distinct` (§9.14)      | `BumpAllocator.lean` |
+| Theorem `memcpy4_42_correct` (§9.15)           | `Memcpy.lean` |
+| Theorem `list2_head_read_correct` (§9.15)      | `LinkedList.lean` |
 
 ## Reproducing specific tables
 

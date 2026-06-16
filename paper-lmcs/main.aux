@@ -226,7 +226,7 @@
 \newlabel{tab:inventory}{{4}{38}{Evaluation Inventory}{table.4}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {10.2}Development Statistics}{38}{}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{The role of \texttt  {native\_decide}.}{38}{}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces LeanMVerify development statistics by layer (TOPLAS submission state). Theorem counts include all named \texttt  {theorem} and \texttt  {lemma} declarations (public and \texttt  {private}). Admit count is zero: every theorem is kernel-checked.}}{39}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces LeanMVerify development statistics by layer. Theorem counts include all named \texttt  {theorem} and \texttt  {lemma} declarations (public and \texttt  {private}). Admit count is zero: every theorem is kernel-checked.}}{39}{}\protected@file@percent }
 \newlabel{tab:devstats}{{5}{39}{Development Statistics}{table.5}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Build-time and automation metrics (MacBook Air M2, Lean 4.30.0 / Lake 5.0.0). ``Cached incremental rebuild'' is from a no-change re-run; full builds amortise the Mathlib dependency cost on first checkout. \texttt  {native\_decide} is the only proof-checking tactic that runs outside the Lean kernel; each invocation is on a closed Boolean computation over the abstract interpreter.}}{39}{}\protected@file@percent }
 \newlabel{tab:buildmetrics}{{6}{39}{Development Statistics}{table.6}{}}
@@ -308,7 +308,8 @@
 \citation{omnisemantics2023}
 \citation{mezzo2016}
 \citation{obsidian2020}
-\citation{manifest-security}
+\citation{hoare1969axiomatic}
+\citation{leroy2009compcert}
 \citation{gillianrust2025}
 \@writefile{toc}{\contentsline {paragraph}{Omnisemantics.}{51}{}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{Mezzo.}{51}{}\protected@file@percent }
@@ -353,37 +354,35 @@
 \bibcite{lean4lean2024}{{7}{2024}{{Carneiro and {Lean4Lean Contributors}}}{{}}}
 \bibcite{chaieb2006proof}{{8}{2006}{{Chaieb}}{{}}}
 \bibcite{omnisemantics2023}{{9}{2023}{{Charguéraud et~al.}}{{Charguéraud, Chlipala, Erbsen, Gruetter, Joaquin, and Pottier}}}
-\bibcite{manifest-security}{{10}{2006}{{Chong et~al.}}{{Chong, Myers, Foster, Zheng, Zdancewic, Pierce, Clarkson, et~al.}}}
-\bibcite{obsidian2020}{{11}{2020}{{Coblenz et~al.}}{{Coblenz, Aldrich, Myers, and Sunshine}}}
-\bibcite{cousot1977ai}{{12}{1977}{{Cousot and Cousot}}{{}}}
-\bibcite{cuoq2012framac}{{13}{2012}{{Cuoq et~al.}}{{Cuoq, Kirchner, Kosmatov, Prevosto, Signoles, and Yakobowski}}}
-\bibcite{deamorim2018memory}{{14}{2018}{{de~Amorim et~al.}}{{de~Amorim, Hriţcu, and Pierce}}}
-\bibcite{irislean2025}{{15}{2025}{{de~Medeiros et~al.}}{{de~Medeiros, K{\"{o}}nig, and {iris-lean contributors}}}}
-\citation{jung2018iris}
-\bibcite{moura2021lean4}{{16}{2021}{{de~Moura and Ullrich}}{{}}}
-\bibcite{creusot2022}{{17}{2022}{{Denis et~al.}}{{Denis, Jourdan, and March{\'{e}}}}}
-\bibcite{dijkstra1975wp}{{18}{1975}{{Dijkstra}}{{}}}
-\bibcite{erbsen2021bedrock2}{{19}{2021}{{Erbsen et~al.}}{{Erbsen, Gruetter, Choi, Wood, and Chlipala}}}
-\bibcite{vip2022}{{20}{2022}{{Ferraiuolo et~al.}}{{Ferraiuolo, Freund, and Brookes}}}
-\bibcite{gaeher2024refinedrust}{{21}{2024}{{G{\"{a}}her et~al.}}{{G{\"{a}}her, Sammler, Jung, Krebbers, and Dreyer}}}
-\bibcite{cruxmir2024}{{22}{2024}{{Galois, Inc.\ Crux Team}}{{}}}
-\bibcite{aeneas2022}{{23}{2022}{{Ho and Protzenko}}{{}}}
-\bibcite{hoare1969axiomatic}{{24}{1969}{{Hoare}}{{}}}
-\bibcite{jacobs2011verifast}{{25}{2011}{{Jacobs et~al.}}{{Jacobs, Smans, Philippaerts, Vogels, Penninckx, and Piessens}}}
-\bibcite{jourdan2015compcert}{{26}{2015}{{Jourdan et~al.}}{{Jourdan, Jourdan, Leroy, and Logozzo}}}
-\bibcite{jung2018rustbelt}{{27}{2018{a}}{{Jung et~al.}}{{Jung, Jourdan, Krebbers, and Dreyer}}}
-\bibcite{jung2018iris}{{28}{2018{b}}{{Jung et~al.}}{{Jung, Krebbers, Jourdan, Bizjak, Birkedal, and Dreyer}}}
-\bibcite{lattuada2023verus}{{29}{2023}{{Lattuada et~al.}}{{Lattuada, Hance, Cho, Brun, Subasinghe, Zhou, Howell, Parno, and Hawblitzel}}}
-\bibcite{flux2022}{{30}{2023}{{Lehmann et~al.}}{{Lehmann, Geller, Vazou, and Jhala}}}
-\bibcite{leroy2009compcert}{{31}{2009}{{Leroy}}{{}}}
-\bibcite{leroy2008memory}{{32}{2008}{{Leroy and Blazy}}{{}}}
-\bibcite{memarian2019cerberus}{{33}{2019}{{Memarian et~al.}}{{Memarian, Gomes, Davis, Kell, Richardson, Watson, and Sewell}}}
-\bibcite{ohearn2019separation}{{34}{2019}{{O'Hearn}}{{}}}
-\bibcite{reynolds2002separation}{{35}{2002}{{Reynolds}}{{}}}
-\bibcite{llvm-mm}{{36}{}{{The LLVM Project}}{{}}}
-\bibcite{mathlib2020}{{37}{2020}{{The mathlib Community}}{{}}}
-\bibcite{rust2023mir}{{38}{2023}{{The Rust Reference}}{{}}}
-\bibcite{gillianrust2025}{{39}{2025}{{Élie Ayoun et~al.}}{{Élie Ayoun, Maksimovi{\'{c}}, and Gardner}}}
+\bibcite{obsidian2020}{{10}{2020}{{Coblenz et~al.}}{{Coblenz, Aldrich, Myers, and Sunshine}}}
+\bibcite{cousot1977ai}{{11}{1977}{{Cousot and Cousot}}{{}}}
+\bibcite{cuoq2012framac}{{12}{2012}{{Cuoq et~al.}}{{Cuoq, Kirchner, Kosmatov, Prevosto, Signoles, and Yakobowski}}}
+\bibcite{deamorim2018memory}{{13}{2018}{{de~Amorim et~al.}}{{de~Amorim, Hriţcu, and Pierce}}}
+\bibcite{irislean2025}{{14}{2025}{{de~Medeiros et~al.}}{{de~Medeiros, K{\"{o}}nig, and {iris-lean contributors}}}}
+\bibcite{moura2021lean4}{{15}{2021}{{de~Moura and Ullrich}}{{}}}
+\bibcite{creusot2022}{{16}{2022}{{Denis et~al.}}{{Denis, Jourdan, and March{\'{e}}}}}
+\bibcite{dijkstra1975wp}{{17}{1975}{{Dijkstra}}{{}}}
+\bibcite{erbsen2021bedrock2}{{18}{2021}{{Erbsen et~al.}}{{Erbsen, Gruetter, Choi, Wood, and Chlipala}}}
+\bibcite{vip2022}{{19}{2022}{{Ferraiuolo et~al.}}{{Ferraiuolo, Freund, and Brookes}}}
+\bibcite{gaeher2024refinedrust}{{20}{2024}{{G{\"{a}}her et~al.}}{{G{\"{a}}her, Sammler, Jung, Krebbers, and Dreyer}}}
+\bibcite{cruxmir2024}{{21}{2024}{{Galois, Inc.\ Crux Team}}{{}}}
+\bibcite{aeneas2022}{{22}{2022}{{Ho and Protzenko}}{{}}}
+\bibcite{hoare1969axiomatic}{{23}{1969}{{Hoare}}{{}}}
+\bibcite{jacobs2011verifast}{{24}{2011}{{Jacobs et~al.}}{{Jacobs, Smans, Philippaerts, Vogels, Penninckx, and Piessens}}}
+\bibcite{jourdan2015compcert}{{25}{2015}{{Jourdan et~al.}}{{Jourdan, Laporte, Blazy, Leroy, and Pichardie}}}
+\bibcite{jung2018rustbelt}{{26}{2018{a}}{{Jung et~al.}}{{Jung, Jourdan, Krebbers, and Dreyer}}}
+\bibcite{jung2018iris}{{27}{2018{b}}{{Jung et~al.}}{{Jung, Krebbers, Jourdan, Bizjak, Birkedal, and Dreyer}}}
+\bibcite{lattuada2023verus}{{28}{2023}{{Lattuada et~al.}}{{Lattuada, Hance, Cho, Brun, Subasinghe, Zhou, Howell, Parno, and Hawblitzel}}}
+\bibcite{flux2022}{{29}{2023}{{Lehmann et~al.}}{{Lehmann, Geller, Vazou, and Jhala}}}
+\bibcite{leroy2009compcert}{{30}{2009}{{Leroy}}{{}}}
+\bibcite{leroy2008memory}{{31}{2008}{{Leroy and Blazy}}{{}}}
+\bibcite{memarian2019cerberus}{{32}{2019}{{Memarian et~al.}}{{Memarian, Gomes, Davis, Kell, Richardson, Watson, and Sewell}}}
+\bibcite{ohearn2019separation}{{33}{2019}{{O'Hearn}}{{}}}
+\bibcite{reynolds2002separation}{{34}{2002}{{Reynolds}}{{}}}
+\bibcite{llvm-mm}{{35}{}{{The LLVM Project}}{{}}}
+\bibcite{mathlib2020}{{36}{2020}{{The mathlib Community}}{{}}}
+\bibcite{rust2023mir}{{37}{2023}{{The Rust Reference}}{{}}}
+\bibcite{gillianrust2025}{{38}{2025}{{Élie Ayoun et~al.}}{{Élie Ayoun, Maksimovi{\'{c}}, and Gardner}}}
 \@writefile{toc}{\contentsline {section}{\numberline {A}Reproducibility Appendix}{58}{}\protected@file@percent }
 \newlabel{appendix:repro}{{A}{58}{Reproducibility Appendix}{section.1}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {A.1}Artefact location, license, and identifier}{58}{}\protected@file@percent }

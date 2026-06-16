@@ -1,4 +1,4 @@
-\begin{thebibliography}{39}
+\begin{thebibliography}{38}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -77,21 +77,12 @@ Arthur Charguéraud, Adam Chlipala, Andres Erbsen, Samuel Gruetter, Andres
   ({TOPLAS})}, 45\penalty0 (1):\penalty0 1:1--1:43, 2023.
 \newblock \doi{10.1145/3561336}.
 
-\bibitem[Chong et~al.(2006)Chong, Myers, Foster, Zheng, Zdancewic, Pierce,
-  Clarkson, et~al.]{manifest-security}
-Stephen Chong, Andrew~C. Myers, Nate Foster, Lantian Zheng, Steve Zdancewic,
-  Benjamin~C. Pierce, Michael~R. Clarkson, et~al.
-\newblock Manifest security for distributed information.
-\newblock NSF proposal / position paper, 2006.
-\newblock Articulates the goal of making safety/security policies mechanically
-  verifiable down to executables.
-
 \bibitem[Coblenz et~al.(2020)Coblenz, Aldrich, Myers, and
   Sunshine]{obsidian2020}
 Michael Coblenz, Jonathan Aldrich, Brad~A. Myers, and Joshua Sunshine.
 \newblock {Obsidian}: Typestate and assets for safer blockchain programming.
-\newblock In \emph{{ACM} Transactions on Programming Languages and Systems
-  ({TOPLAS})}, 2020.
+\newblock \emph{{ACM} Transactions on Programming Languages and Systems
+  ({TOPLAS})}, 42\penalty0 (3):\penalty0 14:1--14:44, 2020.
 \newblock \doi{10.1145/3417516}.
 
 \bibitem[Cousot and Cousot(1977)]{cousot1977ai}
@@ -127,8 +118,8 @@ Markus de~Medeiros, Lars K{\"{o}}nig, and {iris-lean contributors}.
   separation logic framework.
 \newblock GitHub repository (in-progress port), 2025.
 \newblock URL \url{https://github.com/leanprover-community/iris-lean}.
-\newblock Non-archival; an active community port of the
-  Iris~\cite{jung2018iris} separation-logic framework from Coq to Lean~4.
+\newblock Non-archival; an active community port of the Iris separation-logic
+  framework from Coq to Lean~4.
 
 \bibitem[de~Moura and Ullrich(2021)]{moura2021lean4}
 Leonardo de~Moura and Sebastian Ullrich.
@@ -150,7 +141,8 @@ Xavier Denis, Jacques-Henri Jourdan, and Claude March{\'{e}}.
 \bibitem[Dijkstra(1975)]{dijkstra1975wp}
 Edsger~W. Dijkstra.
 \newblock Guarded commands, nondeterminacy and formal derivation of programs.
-\newblock volume~18, pages 453--457, 1975.
+\newblock \emph{Communications of the {ACM}}, 18\penalty0 (8):\penalty0
+  453--457, 1975.
 \newblock \doi{10.1145/360933.360975}.
 
 \bibitem[Erbsen et~al.(2021)Erbsen, Gruetter, Choi, Wood, and
@@ -214,9 +206,10 @@ Bart Jacobs, Jan Smans, Pieter Philippaerts, Fr{\'{e}}d{\'{e}}ric Vogels,
   41--55, 2011.
 \newblock \doi{10.1007/978-3-642-20398-5_3}.
 
-\bibitem[Jourdan et~al.(2015)Jourdan, Jourdan, Leroy, and
-  Logozzo]{jourdan2015compcert}
-Vincent Jourdan, Jan-Henri Jourdan, Xavier Leroy, and Francesco Logozzo.
+\bibitem[Jourdan et~al.(2015)Jourdan, Laporte, Blazy, Leroy, and
+  Pichardie]{jourdan2015compcert}
+Jacques-Henri Jourdan, Vincent Laporte, Sandrine Blazy, Xavier Leroy, and David
+  Pichardie.
 \newblock A formally-verified {C} static analyzer.
 \newblock In \emph{Proceedings of the 42nd Annual {ACM} Symposium on Principles
   of Programming Languages ({POPL})}, pages 247--259, 2015.
@@ -237,7 +230,8 @@ Ralf Jung, Robbert Krebbers, Jacques-Henri Jourdan, Aleš Bizjak, Lars
   Birkedal, and Derek Dreyer.
 \newblock {Iris} from the ground up: A modular foundation for higher-order
   concurrent separation logic.
-\newblock volume~28, page e20, 2018{\natexlab{b}}.
+\newblock \emph{Journal of Functional Programming}, 28:\penalty0 e20,
+  2018{\natexlab{b}}.
 \newblock \doi{10.1017/S0956796818000151}.
 
 \bibitem[Lattuada et~al.(2023)Lattuada, Hance, Cho, Brun, Subasinghe, Zhou,
@@ -258,8 +252,8 @@ Nico Lehmann, Adam Geller, Niki Vazou, and Ranjit Jhala.
 \bibitem[Leroy(2009)]{leroy2009compcert}
 Xavier Leroy.
 \newblock Formal verification of a realistic compiler.
-\newblock In \emph{Communications of the {ACM}}, volume~52, pages 107--115,
-  2009.
+\newblock \emph{Communications of the {ACM}}, 52\penalty0 (7):\penalty0
+  107--115, 2009.
 \newblock \doi{10.1145/1538788.1538814}.
 
 \bibitem[Leroy and Blazy(2008)]{leroy2008memory}
@@ -293,11 +287,12 @@ John~C. Reynolds.
   Computer Science ({LICS})}, pages 55--74, 2002.
 \newblock \doi{10.1109/LICS.2002.1029817}.
 
-\bibitem[{The LLVM Project}()]{llvm-mm}
+\bibitem[{The LLVM Project}(2024)]{llvm-mm}
 {The LLVM Project}.
 \newblock {LLVM} language reference: Memory model and metadata.
 \newblock
-  \url{https://llvm.org/docs/LangRef.html\#memory-model-for-concurrent-operations}.
+  \url{https://llvm.org/docs/LangRef.html\#memory-model-for-concurrent-operations},
+  2024.
 \newblock LLVM's memory model documentation covers TBAA, poison values, and
   concurrent-memory semantics.
 
@@ -324,7 +319,6 @@ Sacha Élie Ayoun, Petar Maksimovi{\'{c}}, and Philippa Gardner.
   ({Gillian-Rust}).
 \newblock In \emph{Proceedings of the 46th {ACM} {SIGPLAN} Conference on
   Programming Language Design and Implementation ({PLDI})}, 2025.
-\newblock Extends the Gillian symbolic-execution platform to unsafe Rust with
-  rich separation-logic reasoning at the safe/unsafe boundary.
+\newblock \doi{10.1145/3729282}.
 
 \end{thebibliography}

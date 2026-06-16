@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.5.17)  16 JUN 2026 11:21
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.5.17)  16 JUN 2026 15:18
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1293,11 +1293,11 @@ LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
  ) 
 Here is how much of TeX's memory you used:
- 21118 strings out of 467525
- 391298 string characters out of 5418982
- 1294929 words of memory out of 5000000
- 49249 multiletter control sequences out of 15000+600000
- 660989 words of font info for 317 fonts, out of 8000000 for 9000
+ 21117 strings out of 467525
+ 391241 string characters out of 5418982
+ 1294884 words of memory out of 5000000
+ 49246 multiletter control sequences out of 15000+600000
+ 661097 words of font info for 318 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  84i,15n,94p,1034b,2031s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb
@@ -1329,7 +1329,7 @@ mf-dist/fonts/type1/public/cm-super/sfrm0900.pfb></usr/local/texlive/2026/texmf
 -dist/fonts/type1/public/cm-super/sfrm1095.pfb></usr/local/texlive/2026/texmf-d
 ist/fonts/type1/public/cm-super/sfti1000.pfb></usr/local/texlive/2026/texmf-dis
 t/fonts/type1/public/cm-super/sftt1000.pfb>
-Output written on main.pdf (62 pages, 602340 bytes).
+Output written on main.pdf (62 pages, 601885 bytes).
 PDF statistics:
  355 PDF objects out of 1000 (max. 8388607)
  230 compressed objects within 3 object streams

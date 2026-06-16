@@ -14,7 +14,7 @@ on external solvers or tools.
 Table~\ref{tab:comparison-tools} contrasts these with the
 \emph{automated} verification tools that target similar unsafe-program
 fragments but rely on untrusted SMT back-ends.
-We highlight three axes that TOPLAS-level work is judged on:
+We highlight three axes that foundational journal work is judged on:
 \emph{layer composition} (does the framework expose how its components
 interconnect, with proofs?), an \emph{end-to-end safety theorem}
 (does ``analyser-says-safe'' formally imply ``no UB''?), and
@@ -217,13 +217,14 @@ directly with the surface language rather than requiring an
 external proof assistant.
 
 \paragraph{Manifest security.}
-A central goal in this line of work, articulated by Pierce and
-collaborators~\citep{manifest-security}, is \emph{manifest
-security}: the safety/security properties claimed by a program
-should be explicit and mechanically verifiable down to the
-executable.  LeanMVerify's contribution to this agenda is
-limited: it proves properties of an IR, not of compiled machine
-code, and the MIR connector covers only a forward-CFG fragment.
+A central goal in this line of work is \emph{manifest security}:
+the safety/security properties claimed by a program should be
+explicit and mechanically verifiable down to the executable,
+in the spirit of proof-carrying code~\citep{hoare1969axiomatic}
+and CompCert~\citep{leroy2009compcert}.
+LeanMVerify's contribution to this agenda is limited: it proves
+properties of an IR, not of compiled machine code, and the MIR
+connector covers only a forward-CFG fragment.
 Manifest security would require, additionally, a verified backend
 (in the CompCert sense) that transports our IR-level
 \texttt{MemorySafe} guarantee through compilation.
@@ -311,7 +312,7 @@ inclusion of a proof-producing abstract interpreter in LeanMVerify
 that has no analogue in Bedrock2.
 
 \paragraph{VST and Frama-C.}
-The Verified Software Toolchain (VST)~\citep{appel2014vst}) verifies C programs
+The Verified Software Toolchain (VST)~\citep{appel2014vst} verifies C programs
 in Coq using a separation logic built on top of CompCert's memory model.
 Frama-C~\citep{cuoq2012framac} provides a family of plug-ins for C analysis
 and verification.
@@ -337,10 +338,10 @@ paper describes the Lean~3 Mathlib, the Lean~4 port being a
 community-driven re-mechanisation) provides the mathematical
 foundation we use (\texttt{Nat.testBit}, \texttt{Finmap},
 arithmetic tactics).
-\emph{LNSym}~\citep{lnsym2024} (archival) verifies ARM instruction
+\emph{LNSym}~\citep{lnsym2024} (non-archival open-source release) verifies ARM instruction
 semantics in Lean~4 --- a different verification target but the same
 Lean-4-native methodology.
-\emph{Lean4Lean}~\citep{lean4lean2024} (archival) verifies a Lean~4
+\emph{Lean4Lean}~\citep{lean4lean2024} (preprint/project page) verifies a Lean~4
 kernel inside Lean~4 itself.  It is directly relevant to our trust-base
 claim: a future verified-kernel link would mean even our
 ``kernel-checked'' proofs are themselves backed by a machine-checked
@@ -368,6 +369,6 @@ interpreter, and a partial-correctness Hoare logic, with
 machine-checked bridges to a single named memory-safety target.
 This is a narrower and more defensible claim than ``the first
 framework to verify unsafe Rust/C in Lean'': the surrounding
-ecosystem (LeanCP, cLean, iris-lean, CSLib, VeriSoftBench) is
+ecosystem (cLean, iris-lean, and related projects) is
 growing rapidly, and LeanMVerify's specific contribution is the
 \emph{architectural integration} just described.

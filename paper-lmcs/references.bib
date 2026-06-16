@@ -14,10 +14,10 @@
   doi       = {10.1007/s10817-008-9099-0}
 }
 
-@inproceedings{leroy2009compcert,
+@article{leroy2009compcert,
   author    = {Xavier Leroy},
   title     = {Formal Verification of a Realistic Compiler},
-  booktitle = {Communications of the {ACM}},
+  journal   = {Communications of the {ACM}},
   volume    = {52},
   number    = {7},
   pages     = {107--115},
@@ -69,7 +69,7 @@
   doi       = {10.1145/363235.363259}
 }
 
-@inproceedings{dijkstra1975wp,
+@article{dijkstra1975wp,
   author    = {Edsger W. Dijkstra},
   title     = {Guarded Commands, Nondeterminacy and Formal Derivation of Programs},
   journal   = {Communications of the {ACM}},
@@ -106,7 +106,7 @@
                \texttt{leanprover-community} GitHub organisation.}
 }
 
-@inproceedings{jung2018iris,
+@article{jung2018iris,
   author    = {Ralf Jung and Robbert Krebbers and Jacques-Henri Jourdan and
                Aleš Bizjak and Lars Birkedal and Derek Dreyer},
   title     = {{Iris} from the Ground Up: A Modular Foundation for Higher-Order
@@ -200,8 +200,8 @@
 }
 
 @inproceedings{jourdan2015compcert,
-  author    = {Vincent Jourdan and Jan-Henri Jourdan and Xavier Leroy and
-               Francesco Logozzo},
+  author    = {Jacques-Henri Jourdan and Vincent Laporte and Sandrine Blazy
+               and Xavier Leroy and David Pichardie},
   title     = {A Formally-Verified {C} Static Analyzer},
   booktitle = {Proceedings of the 42nd Annual {ACM} Symposium on Principles
                of Programming Languages ({POPL})},
@@ -298,8 +298,7 @@
   howpublished = {GitHub repository (in-progress port)},
   url       = {https://github.com/leanprover-community/iris-lean},
   note      = {Non-archival; an active community port of the
-               Iris~\cite{jung2018iris} separation-logic framework from
-               Coq to Lean~4.}
+               Iris separation-logic framework from Coq to Lean~4.}
 }
 
 @inproceedings{aeneas2022,
@@ -381,6 +380,7 @@
 @misc{llvm-mm,
   author    = {{The LLVM Project}},
   title     = {{LLVM} Language Reference: Memory Model and Metadata},
+  year      = {2024},
   howpublished = {\url{https://llvm.org/docs/LangRef.html\#memory-model-for-concurrent-operations}},
   note      = {LLVM's memory model documentation covers TBAA, poison
                values, and concurrent-memory semantics.}
@@ -414,27 +414,20 @@
   doi       = {10.1145/2837022}
 }
 
-@inproceedings{obsidian2020,
+@article{obsidian2020,
   author    = {Michael Coblenz and Jonathan Aldrich and Brad A. Myers
                and Joshua Sunshine},
   title     = {{Obsidian}: Typestate and Assets for Safer Blockchain
                Programming},
-  booktitle = {{ACM} Transactions on Programming Languages and Systems
+  journal   = {{ACM} Transactions on Programming Languages and Systems
                ({TOPLAS})},
+  volume    = {42},
+  number    = {3},
+  pages     = {14:1--14:44},
   year      = {2020},
   doi       = {10.1145/3417516}
 }
 
-@misc{manifest-security,
-  author    = {Stephen Chong and Andrew C. Myers and Nate Foster and
-               Lantian Zheng and Steve Zdancewic and Benjamin C. Pierce
-               and Michael R. Clarkson and others},
-  title     = {Manifest Security for Distributed Information},
-  year      = {2006},
-  howpublished = {NSF proposal / position paper},
-  note      = {Articulates the goal of making safety/security
-               policies mechanically verifiable down to executables.}
-}
 
 @inproceedings{gillianrust2025,
   author    = {Sacha-Élie Ayoun and Petar Maksimovi{\'{c}} and
@@ -444,7 +437,5 @@
   booktitle = {Proceedings of the 46th {ACM} {SIGPLAN} Conference on
                Programming Language Design and Implementation ({PLDI})},
   year      = {2025},
-  note      = {Extends the Gillian symbolic-execution platform to
-               unsafe Rust with rich separation-logic reasoning at
-               the safe/unsafe boundary.}
+  doi       = {10.1145/3729282}
 }

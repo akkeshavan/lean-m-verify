@@ -1,17 +1,18 @@
 %% ============================================================
 %%  main.tex  —  TOPLAS (ACM Trans. Programming Languages & Systems) submission
-%%  LeanMVerify: A Layered Mechanized Approach to Verifying
+%%  LeanMVerify: A Lean 4 Foundation for Memory-Safe Reasoning over Unsafe Pointer IR
 %%  Unsafe Programs in Lean 4
 %%
 %%  Build:  tectonic main.tex
 %%  (or: pdflatex main && bibtex main && pdflatex main && pdflatex main)
 %% ============================================================
 
-\documentclass[manuscript,review,anonymous]{acmart}
+\documentclass[manuscript,review]{acmart}
 \acmJournal{TOPLAS}
 
 %% ---- packages -----------------------------------------------
 \usepackage{microtype}
+\emergencystretch=3em
 \usepackage{xcolor}
 \usepackage{listings}
 \usepackage{url}
@@ -173,16 +174,15 @@
 %% ============================================================
 
 \title{LeanMVerify: A Lean~4 Foundation for Memory-Safe Reasoning
-       about a Restricted Sequential Unsafe Pointer~IR}
+       over Unsafe Pointer~IR}
 
-\author{Anonymized for Double-Blind Peer Review}
+\author{Anand Kumar Keshavan}
 \affiliation{%
-  \institution{Anonymized for Double-Blind Peer Review}
-  \city{Anonymized}
-  \country{Anonymized}
+  \institution{Independent Researcher}
+  \country{India}
 }
-\email{anonymized@example.org}
-\renewcommand{\shortauthors}{Anonymous}
+\email{akkeshavan@gmail.com}
+\renewcommand{\shortauthors}{Keshavan}
 
 %% ---- CCS concepts -------------------------------------------
 \begin{CCSXML}
@@ -340,22 +340,15 @@ earn the ACM \textit{Artifacts Available} and
 badging is not part of the journal review path.
 
 \subsection{Artefact location, license, and identifier}
-For the double-blind review period, the source repository, commit
-hash, and archived snapshot URL have been redacted.  At
-\emph{submission time}, the artefact is checked in to the
-repository at a tagged release pointed to by the
-\texttt{TIER2\_PLAN.md} document; the artefact carries an
-\textbf{Apache License 2.0} (file \texttt{LICENSE} at the repo
-root).  Upon acceptance we will additionally publish:
+The artefact is publicly available at:
 \begin{itemize}\setlength{\itemsep}{0pt}
-  \item A public source repository (GitHub) with the
-        submission-time tagged release.
-  \item A frozen Zenodo (or equivalent long-lived archive) release
-        with a DOI.
-  \item A short \texttt{README.md} reproducing the contents of this
-        appendix, plus a \texttt{HOWTO-REPRODUCE.md} that walks
-        through every table and count claim in the paper.
+  \item \textbf{GitHub}: \url{https://github.com/akkeshavan/lean-m-verify}
+        (tag \texttt{v1.0-toplas})
+  \item \textbf{Zenodo} (permanent archive, DOI):
+        \url{https://doi.org/10.5281/zenodo.20555419}
 \end{itemize}
+The artefact carries an \textbf{Apache License 2.0} (file
+\texttt{LICENSE} at the repo root).
 The artefact is intended to support ACM \textit{Artifacts Available}
 and \textit{Artifacts Evaluated --- Functional} badges; the
 reproduction script \texttt{scripts/regenerate-counts.sh} regenerates

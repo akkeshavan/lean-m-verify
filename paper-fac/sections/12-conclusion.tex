@@ -71,13 +71,13 @@ list traversal, free-list allocator) are the natural follow-on.
     arm-list length; the proof pattern is identical to the
     single-arm case but the bookkeeping is heavier.
   \item \textbf{Automatic \texttt{PtrMem.sound} threading.}
-    Today the per-statement transfer-soundness theorems
-    (\texttt{transferStmtPtr\_sound\_assign}/\texttt{alloc}/
-    \texttt{store}/\texttt{free}/\texttt{seq}, \S\ref{sec:analyser}) are
-    proved, but the user still composes them by hand.  Adding a tactic
-    that closes the analyser/PtrDomain pipeline mechanically would
+    Five pointer-soundness lemmas
+    (\texttt{assign}/\allowbreak\texttt{alloc}/\allowbreak\texttt{store}/%
+    \allowbreak\texttt{free}/\allowbreak\texttt{seq};
+    \S\ref{sec:analyser}) are proved but must still be composed
+    by hand.  A tactic that chains them mechanically would
     eliminate routine boilerplate.
-  \item \textbf{Lifted \texttt{store\_spec} and \texttt{load\_spec}
+  \item \textbf{Lifted \texttt{store\_spec}/\texttt{load\_spec}
     in the SepLogic bridge.}
     The forward direction of the SepLogic--IR bridge.  With the
     typed-load round-trip now available, this becomes a routine

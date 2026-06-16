@@ -31,7 +31,7 @@ directly reusable).
   \S\ref{sec:related} below.}
 \label{tab:comparison-kernel}
 \centering
-\small
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{lcccccc}
 \toprule
 Property & \textbf{LeanMVerify} & CompCert & VST & \textsc{Iris} & RustBelt & Bedrock2 \\
@@ -48,7 +48,7 @@ Named end-to-end memory-safety target      & yes (\texttt{MemorySafe}) & compile
 Layer composition kernel-checked           & yes (precondition bridge; multi-direction is future) & yes (compile) & yes & yes & yes & yes \\
 Concurrency                                & no             & no            & partial        & yes            & yes                & partial \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
 \begin{table}[t]
@@ -61,7 +61,7 @@ Concurrency                                & no             & no            & pa
   own terms.}
 \label{tab:comparison-tools}
 \centering
-\small
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{lccccc}
 \toprule
 Property & LeanMVerify & VeriFast & Prusti & Creusot & Cerberus \\
@@ -72,7 +72,7 @@ Soundness of the logic itself & kernel-checked & emerging foundational back-end 
 Memory-model granularity & byte + provenance & byte + permissions & ownership & ownership & full ISO~C provenance \\
 Discharge style & interactive proof (with \texttt{simp}/\texttt{omega} automation) & SMT-orchestrated & SMT via Viper & SMT via Why3 & execution / model exploration \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
 \paragraph{What the tables show.}
@@ -120,14 +120,11 @@ Java based on separation logic.  It uses a dedicated assertion
 language and automated SMT-based proof search.  Historically,
 VeriFast's verifier was not itself formally proved correct; its
 soundness depended on trusting the SMT oracle and the verifier
-implementation.  Recent work on
-\emph{Foundational VeriFast}~\cite{foundationalverifast2024}
-explores emitting proof scripts to certify VeriFast results in Rocq,
-narrowing this trust-base gap.  LeanMVerify's positioning relative to
+implementation.  LeanMVerify's positioning relative to
 VeriFast is therefore not ``unverified vs.\ verified'' but rather
-``SMT-orchestrated verification with a developing foundational
-back-end'' (VeriFast) versus ``a Lean~4 library where every layer's
-soundness is kernel-checked from the outset'' (this work).  The
+``SMT-orchestrated verification'' (VeriFast) versus ``a Lean~4 library
+where every layer's soundness is kernel-checked from the outset''
+(this work).  The
 target language and ergonomics differ accordingly: VeriFast is a
 mature C/Java tool; LeanMVerify is a Lean-native foundation library.
 
@@ -260,18 +257,6 @@ Crux-MIR's realism-of-scale today substantially exceeds
 LeanMVerify's; our contribution is the foundational stack on which a
 competing Lean-native automation could be built.
 
-\paragraph{Mendel.}
-Mendel~\cite{mendel2024} verifies clients of safe-Rust standard-library
-abstractions involving interior mutability (e.g.\ \texttt{Cell},
-\texttt{RefCell}, \texttt{Mutex}), reporting low client-annotation
-burden for many practical programs.  Mendel is not aimed at raw
-pointers or manual memory management, but it sharpens the picture of
-modern Rust verification: it shows that significant chunks of
-Rust code can be verified with strong automation provided one stays
-within library-mediated interior-mutability patterns.  LeanMVerify's
-complementary niche is the precisely-unsafe layer beneath those
-abstractions, where library encapsulation has dissolved.
-
 \paragraph{Verus.}
 Verus~\cite{lattuada2023verus} is the closest competitor in the
 ``verify Rust with raw pointers and concurrency'' direction.  It
@@ -362,21 +347,6 @@ claim: a future verified-kernel link would mean even our
 kernel implementation.  LeanMVerify currently trusts the off-the-shelf
 Lean~4 kernel as a black box; Lean4Lean is the path to narrowing that
 trust assumption further.
-\emph{PBLean}~\cite{pblean2025} (in-progress) is a property-based
-testing and verification framework in Lean~4 that complements
-interactive-proof tools like ours by offering randomised input
-exploration.  It is orthogonal to LeanMVerify --- we provide deductive
-guarantees, PBLean provides empirical evidence --- and the two
-approaches are complementary on the verification/testing axis.
-
-\emph{LeanCP}~\cite{leancp2025} (in-progress, project page) pursues
-foundational C verification in Lean~4 with a C memory map and a
-verification-condition generator.  LeanMVerify is complementary: it
-chooses a Lean-native IR (IMP-with-pointers) and a CompCert-style
-provenance-tagged byte memory, plus an abstract interpreter and
-Hoare logic with kernel-checked layer bridges that LeanCP does not
-currently provide.
-
 \emph{cLean}~\cite{clean2024} (preprint) verifies a GPU kernel DSL in
 Lean~4.  Different problem domain (data-parallel kernel correctness),
 but evidence that domain-specific semantics with non-trivial
@@ -389,19 +359,6 @@ patterns we develop here (\texttt{HProp.lift},
 \texttt{validateAccess\_of\_pointsTo\_lift}) should transport.  We
 flag iris-lean as an opportunity rather than an existing competitor.
 
-\emph{CSLib}~\cite{cslib2026} (community effort) is building a
-broader Lean~4 computer-science library.  \emph{VeriSoftBench}
-~\cite{verisoftbench2026} (preprint) catalogues repository-scale
-Lean~4 verification benchmarks.  Both indicate that the Lean~4
-verification ecosystem is consolidating; neither supplants the
-specific stack LeanMVerify provides.
-
-\emph{Verus} and \emph{VerusBelt}~\cite{verus2026belt} (in-progress)
-extend Rust's type system for SMT-backed verification, with a
-companion foundational story in Iris.  We discuss the substantive
-Verus comparison above; the VerusBelt foundational work is a
-semantic basis we expect to reference more deeply once iris-lean
-matures.
 
 In summary: LeanMVerify is, to the best of our knowledge, the
 first publicly documented Lean~4 framework that combines a

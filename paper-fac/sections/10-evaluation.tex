@@ -473,9 +473,9 @@ The separation logic, IR interpreter, and \texttt{MemorySafety}
 layers each contain \textbf{zero admitted lemmas}.
 
 \paragraph{Read-back round-trip lemmas.}
-\texttt{loadBytes\_storeBytes\_same},
-\texttt{loadNat\_storeNat\_same}, and
-\texttt{loadPtr\_storePtr\_same} (\texttt{Memory/Lemmas.lean})
+\texttt{loadBytes\_\allowbreak{}storeBytes\_same},
+\texttt{loadNat\_\allowbreak{}storeNat\_same}, and
+\texttt{loadPtr\_\allowbreak{}storePtr\_same} (\texttt{Memory/Lemmas.lean})
 collectively give the program logic read-after-write reasoning over
 byte-, integer-, and pointer-typed values
 (see \S\ref{sec:read-back}).  Their proofs combine the previously
@@ -733,11 +733,8 @@ Three independent mitigations narrow this risk in practice:
         but removes the compiler from the trust path entirely.
 \end{enumerate}
 
-Independent kernel checkers (e.g.\ Lean4Lean~\cite{lean4lean2024} and
-Nanoda~\cite{nanoda2024}) would, when mature, further narrow this
-trust path: Lean4Lean by mechanising the kernel itself in Lean, and
-Nanoda by providing a cross-check from a separately-developed
-type-checker.
+Lean4Lean~\cite{lean4lean2024} would, when mature, further narrow this
+trust path by mechanising the Lean~4 kernel itself inside Lean.
 
 \subsection{Scope and Limitations}
 \label{sec:scope-limits}
@@ -853,8 +850,9 @@ operational conclusions from any single theorem in the paper.
   sprint per item.}
 \label{tab:false-assurance}
 \centering
+\resizebox{\textwidth}{!}{%
 \footnotesize
-\begin{tabular}{p{2.6cm}p{3.4cm}p{4.0cm}p{3.0cm}}
+\begin{tabular}{p{2.4cm}p{3.0cm}p{3.8cm}p{3.8cm}}
 \toprule
 Idealization              & Real-machine behaviour        & Verification gap & Closing path \\
 \midrule
@@ -923,7 +921,8 @@ No TBAA / type-based aliasing
   activate \texttt{aliasingViolation}.  ${\sim}$3 weeks.
 \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table}
 
 We emphasise three points about Table~\ref{tab:false-assurance}.

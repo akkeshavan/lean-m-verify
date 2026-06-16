@@ -5,7 +5,7 @@ title: "LeanMVerify: A Lean 4 Foundation for Memory-Safe Reasoning
   about a Restricted Sequential Unsafe Pointer IR"
 type: software
 authors:
-  - name: "Anonymized for Double-Blind Peer Review"
+  - name: "Anand Kumar Keshavan"
 abstract: >-
   LeanMVerify is an admit-free Lean 4 framework for proving
   memory-safety properties of a restricted sequential
@@ -35,7 +35,7 @@ preferred-citation:
   title: "LeanMVerify: A Lean 4 Foundation for Memory-Safe Reasoning
     about a Restricted Sequential Unsafe Pointer IR"
   authors:
-    - name: "Anonymized for Double-Blind Peer Review"
+    - name: "Anand Kumar Keshavan"
   journal: "ACM Transactions on Programming Languages and Systems
     (TOPLAS)"
   year: 2026

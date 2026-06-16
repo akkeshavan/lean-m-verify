@@ -138,15 +138,15 @@ Sound states agree on all defined locals and share the same heap.
 
 \begin{theorem}[\texttt{evalOperand\_correct}]
 If $\texttt{ms.Sound}\;s$ and
-$\texttt{evalOperand}\;\mathit{ms}\;\mathit{op} = \texttt{some}\;v$,
-then $\texttt{evalExpr}\;s.\mathit{env}\;(\texttt{translateOperand}\;\mathit{op}) = \texttt{ok}\;v$.
+$\texttt{evalOperand}\;\mathit{ms}\;\mathit{op} = \texttt{some}\;v$, then
+\[ \texttt{evalExpr}\;s.\mathit{env}\;(\texttt{translateOperand}\;\mathit{op}) = \texttt{ok}\;v. \]
 \end{theorem}
 
 \begin{theorem}[\texttt{evalRvalue\_correct}]
 \label{thm:evalRvalue-correct}
 If $\texttt{ms.Sound}\;s$ and
-$\texttt{evalRvalue}\;\mathit{ms}\;\mathit{rv} = \texttt{some}\;v$,
-then $\texttt{evalExpr}\;s.\mathit{env}\;(\texttt{translateRvalue}\;\mathit{rv}) = \texttt{ok}\;v$.
+$\texttt{evalRvalue}\;\mathit{ms}\;\mathit{rv} = \texttt{some}\;v$, then
+\[ \texttt{evalExpr}\;s.\mathit{env}\;(\texttt{translateRvalue}\;\mathit{rv}) = \texttt{ok}\;v. \]
 \end{theorem}
 
 Proved for every rvalue constructor.  For binary operators, the

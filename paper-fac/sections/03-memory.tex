@@ -117,7 +117,7 @@ positions it against three reference points.
   cited model.}
 \label{tab:mm-compare}
 \centering
-\small
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{lcccc}
 \toprule
 Dimension                          & \textbf{LeanMVerify} & CompCert / CompCertS & VIP & LLVM \\
@@ -130,7 +130,8 @@ Allocation can fail                & no                   & yes (CompCertS)     
 Alignment metadata                 & no (constructor exists, inactive) & yes & yes & yes \\
 TBAA / type-based aliasing UB      & no (constructor exists, inactive) & no (CompCert is lax) & no & yes (TBAA metadata) \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table}
 
 In short: LeanMVerify shares CompCert's block-structured

@@ -40,14 +40,14 @@ stores $n+1$, and reads back the result using \texttt{setVar\_get\_same}.
 The swap program $t := x;\;x := y;\;y := t$ is verified via direct execution unfolding.
 
 \begin{theorem}[\texttt{swap\_correct}]
-\[
+\begin{align*}
 \texttt{IRTriple}\;
-(\lambda s.\;s.\mathit{env}.\texttt{get}\;\text{``x''} = \texttt{some}\;(\texttt{int}\;a) \wedge
-           s.\mathit{env}.\texttt{get}\;\text{``y''} = \texttt{some}\;(\texttt{int}\;b))
-\;\texttt{swapStmt}\;
-(\lambda s.\;s.\mathit{env}.\texttt{get}\;\text{``x''} = \texttt{some}\;(\texttt{int}\;b) \wedge
-           s.\mathit{env}.\texttt{get}\;\text{``y''} = \texttt{some}\;(\texttt{int}\;a)).
-\]
+  &(\lambda s.\;s.\mathit{env}.\texttt{get}\;\text{``x''} = \texttt{some}\;(\texttt{int}\;a)\\
+  &\phantom{(}\wedge\;s.\mathit{env}.\texttt{get}\;\text{``y''} = \texttt{some}\;(\texttt{int}\;b))\;
+   \texttt{swapStmt}\\
+  &(\lambda s.\;s.\mathit{env}.\texttt{get}\;\text{``x''} = \texttt{some}\;(\texttt{int}\;b)\\
+  &\phantom{(}\wedge\;s.\mathit{env}.\texttt{get}\;\text{``y''} = \texttt{some}\;(\texttt{int}\;a)).
+\end{align*}
 \end{theorem}
 
 The 20-line proof steps through the three assignments using
@@ -220,14 +220,14 @@ null next-pointer), writes \texttt{42} at the base, and writes
 
 \begin{theorem}[\texttt{linked\_list\_node\_correct}]
 \label{thm:llnode}
-\[
+\begin{align*}
 \texttt{IRTriple}\;
-  (\lambda s.\; s = \texttt{State.init})\;
-  \texttt{linkedListNodeProg}\;
-  (\lambda s.\; \exists\, p : \texttt{Ptr},\;
-    s.\mathit{env}.\texttt{get}\;\text{``node''} = \texttt{some}\;(\texttt{ptr}\;p)
-    \wedge p.\mathit{block} \neq 0 \wedge p.\mathit{offset} = 0).
-\]
+  &(\lambda s.\; s = \texttt{State.init})\;
+   \texttt{linkedListNodeProg}\\
+  &(\lambda s.\; \exists\, p : \texttt{Ptr},\;
+    s.\mathit{env}.\texttt{get}\;\text{``node''} = \texttt{some}\;(\texttt{ptr}\;p)\\
+  &\phantom{(\lambda s.\;}\wedge\; p.\mathit{block} \neq 0 \;\wedge\; p.\mathit{offset} = 0).
+\end{align*}
 \end{theorem}
 
 \noindent
@@ -260,17 +260,19 @@ allocations can alias.
 
 \begin{theorem}[\texttt{two\_alloc\_no\_alias}]
 \label{thm:noalias}
-\[
+\begin{align*}
 \texttt{IRTriple}\;
-  (\lambda s.\; s = \texttt{State.init})\;
-  \texttt{twoAllocProg}\;
-  (\lambda s.\; \exists\, p_1\, p_2 : \texttt{Ptr},\;
-    s.\mathit{env}.\texttt{get}\;\text{``p1''} = \texttt{some}\;(\texttt{ptr}\;p_1) \;\wedge
-    s.\mathit{env}.\texttt{get}\;\text{``p2''} = \texttt{some}\;(\texttt{ptr}\;p_2) \;\wedge
-    p_1.\mathit{block} \neq p_2.\mathit{block} \;\wedge
-    p_1.\mathit{block} \neq 0 \;\wedge\;
-    p_2.\mathit{block} \neq 0).
-\]
+  &(\lambda s.\; s = \texttt{State.init})\;
+   \texttt{twoAllocProg}\\
+  &(\lambda s.\; \exists\, p_1\, p_2 : \texttt{Ptr},\;
+    s.\mathit{env}.\texttt{get}\;\text{``p1''} = \texttt{some}\;(\texttt{ptr}\;p_1)\\
+  &\phantom{(\lambda s.\;}\wedge\;
+    s.\mathit{env}.\texttt{get}\;\text{``p2''} = \texttt{some}\;(\texttt{ptr}\;p_2)\\
+  &\phantom{(\lambda s.\;}\wedge\;
+    p_1.\mathit{block} \neq p_2.\mathit{block}
+    \;\wedge\; p_1.\mathit{block} \neq 0
+    \;\wedge\; p_2.\mathit{block} \neq 0).
+\end{align*}
 \end{theorem}
 
 \noindent
@@ -387,17 +389,17 @@ next-pointer into each via \texttt{ptrAdd}.
 
 \begin{theorem}[\texttt{two\_node\_list\_correct}]
 \label{thm:twonode}
-\[
+\begin{align*}
 \texttt{IRTriple}\;
-  (\lambda s.\; s = \texttt{State.init})\;
-  \texttt{twoNodeListProg}\;
-  (\lambda s.\; \exists\, p_1\, p_2 : \texttt{Ptr},\;
-    s.\mathit{env}.\texttt{get}\;\text{``n1''} = \texttt{some}\;(\texttt{ptr}\;p_1) \;\wedge
-    s.\mathit{env}.\texttt{get}\;\text{``n2''} = \texttt{some}\;(\texttt{ptr}\;p_2) \;\wedge
-    p_1.\mathit{block} \neq p_2.\mathit{block} \;\wedge
+  &(\lambda s.\; s = \texttt{State.init})\;
+  \texttt{twoNodeListProg}\\
+  &(\lambda s.\; \exists\, p_1\, p_2 : \texttt{Ptr},\\
+  &\quad s.\mathit{env}.\texttt{get}\;\text{``n1''} = \texttt{some}\;(\texttt{ptr}\;p_1) \;\wedge\\
+  &\quad s.\mathit{env}.\texttt{get}\;\text{``n2''} = \texttt{some}\;(\texttt{ptr}\;p_2) \;\wedge\\
+  &\quad p_1.\mathit{block} \neq p_2.\mathit{block} \;\wedge\;
     p_1.\mathit{block} \neq 0 \;\wedge\;
     p_2.\mathit{block} \neq 0).
-\]
+\end{align*}
 \end{theorem}
 
 \noindent
@@ -916,7 +918,6 @@ The examples exercise the full layer stack:
     most substantial heap example: two allocations, four stores, pointer arithmetic,
     and a simultaneous non-aliasing assertion across both nodes.
 \end{itemize}
-All seventeen case-study proofs are closed without \texttt{sorry} and are
-kernel-checked by
-\texttt{lake build LeanMVerify.TheoremProver.Examples} and
-\texttt{lake build LeanMVerify.SepLogic.Examples}.
+All seventeen case-study proofs are closed without \texttt{sorry};
+each is kernel-checked via \texttt{lake build} on the
+\texttt{TheoremProver.Examples} and \texttt{SepLogic.Examples} targets.

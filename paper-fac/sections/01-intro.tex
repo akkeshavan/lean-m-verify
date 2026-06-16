@@ -215,10 +215,8 @@ collectively inhabit).  We make the following contributions.
 
   \item \textbf{A precondition-only SepLogic--IR Hoare bridge}
         (\S\ref{sec:sep-ir-bridge}).
-        The five lemmas \texttt{Heap.ofMemory\_some\_structural},
-        \texttt{Heap.ofMemory\_some\_implies\_validateAccess},
-        \texttt{pointsTo\_lift\_iff}, \texttt{pointsTo\_lift\_at}, and
-        \texttt{validateAccess\_of\_pointsTo\_lift} together establish
+        The five bridge lemmas in \texttt{SepLogic/Bridge.lean}
+        together establish
         that a SepLogic \texttt{p\,$\mapsto$\,b} precondition (lifted
         through \texttt{HProp.lift}) directly discharges the IR-level
         access-validity proof obligation required for
@@ -253,7 +251,8 @@ collectively inhabit).  We make the following contributions.
         studies (BST, DLL) are accompanied by their equivalent unsafe-C
         and unsafe-Rust source --- the IR encoding is shown to map
         line-by-line.  Two read-back case studies
-        (\texttt{store\_load\_correct}, \texttt{store\_load\_offset\_correct})
+        (\texttt{store\_load\_correct},
+        \texttt{store\_load\_\allowbreak{}offset\_correct})
         exercise the typed-load round-trip end-to-end.  The capstone
         \emph{bump allocator} (\S\ref{sec:bump-allocator}, five
         sorry-free theorems including a two-allocation compositional
@@ -332,7 +331,8 @@ reasoning itself.
 
 Second, the typed-load round-trip is in place
 (\S\ref{sec:read-back}); two new case studies
-(\texttt{store\_load\_correct}, \texttt{store\_load\_offset\_correct})
+(\texttt{store\_load\_correct},
+        \texttt{store\_load\_\allowbreak{}offset\_correct})
 already exercise it end-to-end, and the bump-allocator capstone
 (\S\ref{sec:bump-allocator}) is a more substantial stateful
 demonstration.  Earlier case studies (BST, DLL) were authored before
@@ -376,9 +376,10 @@ solver is trusted.
 
 \subsection{Artifact Availability}
 
-The complete source will be made publicly available upon
-acceptance.  For the double-blind review period, the repository URL,
-commit hash, and an archived Zenodo snapshot have been redacted.
+The complete source is publicly available on GitHub at
+\url{https://github.com/akkeshavan/lean-m-verify} (tag \texttt{v1.0-toplas})
+and permanently archived on Zenodo at
+\url{https://doi.org/10.5281/zenodo.20555419}.
 The single command \texttt{lake build LeanMVerify} kernel-checks all results.
 
 \subsection{Paper Organisation}

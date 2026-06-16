@@ -2,7 +2,7 @@
 %%% Do NOT edit. File created by BibTeX with style
 %%% ACM-Reference-Format-Journals [18-Jan-2012].
 
-\begin{thebibliography}{20}
+\begin{thebibliography}{39}
 
 %%% ====================================================================
 %%% NOTE TO THE USER: you can override these defaults by providing
@@ -36,6 +36,18 @@
 \providecommand\natexlab[1]{#1}
 \providecommand\showeprint[2][]{arXiv:#2}
 
+\bibitem[Ahuja(2024)]%
+        {clean2024}
+\bibfield{author}{\bibinfo{person}{Riyaz Ahuja}.}
+  \bibinfo{year}{2024}\natexlab{}.
+\newblock \bibinfo{title}{{cLean}: A Verified Domain-Specific Language for
+  {GPU} Kernel Programming in {Lean}~4}.
+\newblock \bibinfo{howpublished}{Technical report (non-archival)}.
+\newblock
+\newblock
+\shownote{Non-archival; cited for ecosystem context.}.
+
+
 \bibitem[Appel(2014)]%
         {appel2014vst}
 \bibfield{author}{\bibinfo{person}{Andrew~W. Appel}.}
@@ -64,11 +76,103 @@
 \bibfield{author}{\bibinfo{person}{{AWS}}.} \bibinfo{year}{2024}\natexlab{}.
 \newblock \bibinfo{title}{{LNSym}: A Lean~4 Framework for Symbolic Simulation
   of {ARM} Programs}.
+\newblock \bibinfo{howpublished}{Open-source project}.
 \newblock
 \urldef\tempurl%
 \url{https://github.com/leanprover/LNSym}
 \showURL{%
 \tempurl}
+\newblock
+\shownote{Public source code release; no archival publication.}.
+
+
+\bibitem[Balabonski et~al\mbox{.}(2016)]%
+        {mezzo2016}
+\bibfield{author}{\bibinfo{person}{Thibaut Balabonski},
+  \bibinfo{person}{François Pottier}, {and} \bibinfo{person}{Jonathan
+  Protzenko}.} \bibinfo{year}{2016}\natexlab{}.
+\newblock \showarticletitle{The Design and Formalization of {Mezzo}, a
+  Permission-Based Programming Language}.
+\newblock \bibinfo{journal}{\emph{{ACM} Transactions on Programming Languages
+  and Systems ({TOPLAS})}} \bibinfo{volume}{38}, \bibinfo{number}{4}
+  (\bibinfo{year}{2016}), \bibinfo{pages}{14:1--14:94}.
+\newblock
+\href{https://doi.org/10.1145/2837022}{doi:\nolinkurl{10.1145/2837022}}
+
+
+\bibitem[Besson et~al\mbox{.}(2015)]%
+        {compcerts2015}
+\bibfield{author}{\bibinfo{person}{Frédéric Besson},
+  \bibinfo{person}{Sandrine Blazy}, {and} \bibinfo{person}{Pierre Wilke}.}
+  \bibinfo{year}{2015}\natexlab{}.
+\newblock \showarticletitle{{CompCertS}: A Memory-Aware Verified {C} Compiler
+  Using a Pointer as Integer Semantics}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the 6th International Conference on
+  Interactive Theorem Proving (ITP)}}.
+\newblock
+
+
+\bibitem[Carneiro and {Lean4Lean Contributors}(2024)]%
+        {lean4lean2024}
+\bibfield{author}{\bibinfo{person}{Mario Carneiro} {and}
+  \bibinfo{person}{{Lean4Lean Contributors}}.} \bibinfo{year}{2024}\natexlab{}.
+\newblock \bibinfo{title}{{Lean4Lean}: A Verified {Lean~4} Kernel in {Lean~4}}.
+\newblock \bibinfo{howpublished}{Preprint / project page}.
+\newblock
+\newblock
+\shownote{Mechanizes a Lean~4 type-checking kernel inside Lean~4. Relevant to
+  narrowing the trusted base of kernel-checked proofs from a black-box Lean~4
+  kernel to a mechanically verified one.}.
+
+
+\bibitem[Chaieb(2006)]%
+        {chaieb2006proof}
+\bibfield{author}{\bibinfo{person}{Amine Chaieb}.}
+  \bibinfo{year}{2006}\natexlab{}.
+\newblock \showarticletitle{Proof-Producing Program Analysis}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the 3rd International Colloquium on
+  Theoretical Aspects of Computing ({ICTAC})}}. \bibinfo{pages}{287--301}.
+\newblock
+\href{https://doi.org/10.1007/11921240\_20}{doi:\nolinkurl{10.1007/11921240\_20}}
+
+
+\bibitem[Charguéraud et~al\mbox{.}(2023)]%
+        {omnisemantics2023}
+\bibfield{author}{\bibinfo{person}{Arthur Charguéraud}, \bibinfo{person}{Adam
+  Chlipala}, \bibinfo{person}{Andres Erbsen}, \bibinfo{person}{Samuel
+  Gruetter}, \bibinfo{person}{Andres Joaquin}, {and} \bibinfo{person}{François
+  Pottier}.} \bibinfo{year}{2023}\natexlab{}.
+\newblock \showarticletitle{Omnisemantics: Smooth Handling of Nondeterminism}.
+\newblock \bibinfo{journal}{\emph{{ACM} Transactions on Programming Languages
+  and Systems ({TOPLAS})}} (\bibinfo{year}{2023}).
+\newblock
+
+
+\bibitem[Chong et~al\mbox{.}(2006)]%
+        {manifest-security}
+\bibfield{author}{\bibinfo{person}{Stephen Chong}, \bibinfo{person}{Andrew~C.
+  Myers}, \bibinfo{person}{Nate Foster}, \bibinfo{person}{Lantian Zheng},
+  \bibinfo{person}{Steve Zdancewic}, \bibinfo{person}{Benjamin~C. Pierce},
+  \bibinfo{person}{Michael~R. Clarkson}, {et~al\mbox{.}}}
+  \bibinfo{year}{2006}\natexlab{}.
+\newblock \bibinfo{title}{Manifest Security for Distributed Information}.
+\newblock \bibinfo{howpublished}{NSF proposal / position paper}.
+\newblock
+\newblock
+\shownote{Articulates the goal of making safety/security policies mechanically
+  verifiable down to executables.}.
+
+
+\bibitem[Coblenz et~al\mbox{.}(2020)]%
+        {obsidian2020}
+\bibfield{author}{\bibinfo{person}{Michael Coblenz}, \bibinfo{person}{Jonathan
+  Aldrich}, \bibinfo{person}{Brad~A. Myers}, {and} \bibinfo{person}{Joshua
+  Sunshine}.} \bibinfo{year}{2020}\natexlab{}.
+\newblock \showarticletitle{{Obsidian}: Typestate and Assets for Safer
+  Blockchain Programming}. In \bibinfo{booktitle}{\emph{{ACM} Transactions on
+  Programming Languages and Systems ({TOPLAS})}}.
+\newblock
+\href{https://doi.org/10.1145/3417516}{doi:\nolinkurl{10.1145/3417516}}
 
 
 \bibitem[Cousot and Cousot(1977)]%
@@ -97,6 +201,36 @@
   Vol.~\bibinfo{volume}{7504})}. \bibinfo{pages}{233--247}.
 \newblock
 \href{https://doi.org/10.1007/978-3-642-33826-7_16}{doi:\nolinkurl{10.1007/978-3-642-33826-7_16}}
+
+
+\bibitem[de~Amorim et~al\mbox{.}(2018)]%
+        {deamorim2018memory}
+\bibfield{author}{\bibinfo{person}{Arthur~Azevedo de Amorim},
+  \bibinfo{person}{Cătălin Hriţcu}, {and} \bibinfo{person}{Benjamin~C.
+  Pierce}.} \bibinfo{year}{2018}\natexlab{}.
+\newblock \showarticletitle{The Meaning of Memory Safety}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the 7th International Conference on
+  Principles of Security and Trust ({POST})}}. \bibinfo{pages}{79--105}.
+\newblock
+\href{https://doi.org/10.1007/978-3-319-89722-6\_4}{doi:\nolinkurl{10.1007/978-3-319-89722-6\_4}}
+
+
+\bibitem[de~Medeiros et~al\mbox{.}(2025)]%
+        {irislean2025}
+\bibfield{author}{\bibinfo{person}{Markus de Medeiros}, \bibinfo{person}{Lars
+  K{\"{o}}nig}, {and} \bibinfo{person}{{iris-lean contributors}}.}
+  \bibinfo{year}{2025}\natexlab{}.
+\newblock \bibinfo{title}{{iris-lean}: A {Lean}~4 Port of {Iris}, a
+  Higher-Order Concurrent Separation Logic Framework}.
+\newblock \bibinfo{howpublished}{GitHub repository (in-progress port)}.
+\newblock
+\urldef\tempurl%
+\url{https://github.com/leanprover-community/iris-lean}
+\showURL{%
+\tempurl}
+\newblock
+\shownote{Non-archival; an active community port of the
+  Iris~\cite{jung2018iris} separation-logic framework from Coq to Lean~4.}.
 
 
 \bibitem[de~Moura and Ullrich(2021)]%
@@ -138,6 +272,31 @@
 \href{https://doi.org/10.1145/360933.360975}{doi:\nolinkurl{10.1145/360933.360975}}
 
 
+\bibitem[Erbsen et~al\mbox{.}(2021)]%
+        {erbsen2021bedrock2}
+\bibfield{author}{\bibinfo{person}{Andres Erbsen}, \bibinfo{person}{Samuel
+  Gruetter}, \bibinfo{person}{Joonwon Choi}, \bibinfo{person}{Clark Wood},
+  {and} \bibinfo{person}{Adam Chlipala}.} \bibinfo{year}{2021}\natexlab{}.
+\newblock \showarticletitle{Integration Verification across Software and
+  Hardware for a Simple Embedded System}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the 42nd {ACM} {SIGPLAN} Conference
+  on Programming Language Design and Implementation ({PLDI})}}.
+  \bibinfo{pages}{604--619}.
+\newblock
+\href{https://doi.org/10.1145/3453483.3454065}{doi:\nolinkurl{10.1145/3453483.3454065}}
+
+
+\bibitem[Ferraiuolo et~al\mbox{.}(2022)]%
+        {vip2022}
+\bibfield{author}{\bibinfo{person}{Andrew Ferraiuolo},
+  \bibinfo{person}{Stephen~N. Freund}, {and} \bibinfo{person}{Stephen
+  Brookes}.} \bibinfo{year}{2022}\natexlab{}.
+\newblock \showarticletitle{{VIP}: Verifying Real-World C Idioms with
+  Integer-Pointer Casts}. In \bibinfo{booktitle}{\emph{Proceedings of the {ACM}
+  on Programming Languages (POPL)}}.
+\newblock
+
+
 \bibitem[G{\"{a}}her et~al\mbox{.}(2024)]%
         {gaeher2024refinedrust}
 \bibfield{author}{\bibinfo{person}{Lennard G{\"{a}}her},
@@ -150,6 +309,31 @@
   \bibinfo{pages}{1115--1139}.
 \newblock
 \href{https://doi.org/10.1145/3656422}{doi:\nolinkurl{10.1145/3656422}}
+
+
+\bibitem[{Galois, Inc.\ Crux Team}(2024)]%
+        {cruxmir2024}
+\bibfield{author}{\bibinfo{person}{{Galois, Inc.\ Crux Team}}.}
+  \bibinfo{year}{2024}\natexlab{}.
+\newblock \bibinfo{title}{{Crux-MIR}: Symbolic Execution and Verification for
+  Safe and Unsafe {Rust}}.
+\newblock \bibinfo{howpublished}{Project page and technical reports; archival
+  publications cited at \url{https://github.com/GaloisInc/crucible}}.
+\newblock
+\newblock
+\shownote{Used to verify components of the Ring cryptographic library,
+  including SHA-1 and SHA-2 implementations.}.
+
+
+\bibitem[Ho and Protzenko(2022)]%
+        {aeneas2022}
+\bibfield{author}{\bibinfo{person}{Son Ho} {and} \bibinfo{person}{Jonathan
+  Protzenko}.} \bibinfo{year}{2022}\natexlab{}.
+\newblock \showarticletitle{{Aeneas}: {Rust} Verification by Functional
+  Translation}. In \bibinfo{booktitle}{\emph{Proc.\ ACM Program.\ Lang.\
+  (ICFP)}}. \bibinfo{pages}{116:1--116:31}.
+\newblock
+\href{https://doi.org/10.1145/3547647}{doi:\nolinkurl{10.1145/3547647}}
 
 
 \bibitem[Hoare(1969)]%
@@ -190,18 +374,57 @@
 \href{https://doi.org/10.1145/2676726.2676749}{doi:\nolinkurl{10.1145/2676726.2676749}}
 
 
-\bibitem[Jung et~al\mbox{.}(2018)]%
+\bibitem[Jung et~al\mbox{.}(2018a)]%
+        {jung2018rustbelt}
+\bibfield{author}{\bibinfo{person}{Ralf Jung}, \bibinfo{person}{Jacques-Henri
+  Jourdan}, \bibinfo{person}{Robbert Krebbers}, {and} \bibinfo{person}{Derek
+  Dreyer}.} \bibinfo{year}{2018}\natexlab{a}.
+\newblock \showarticletitle{{RustBelt}: Securing the Foundations of the {Rust}
+  Programming Language}.
+\newblock \bibinfo{journal}{\emph{Proc. {ACM} Program. Lang.}}
+  \bibinfo{volume}{2}, \bibinfo{number}{{POPL}} (\bibinfo{year}{2018}),
+  \bibinfo{pages}{66:1--66:34}.
+\newblock
+\href{https://doi.org/10.1145/3158154}{doi:\nolinkurl{10.1145/3158154}}
+
+
+\bibitem[Jung et~al\mbox{.}(2018b)]%
         {jung2018iris}
 \bibfield{author}{\bibinfo{person}{Ralf Jung}, \bibinfo{person}{Robbert
   Krebbers}, \bibinfo{person}{Jacques-Henri Jourdan}, \bibinfo{person}{Aleš
   Bizjak}, \bibinfo{person}{Lars Birkedal}, {and} \bibinfo{person}{Derek
-  Dreyer}.} \bibinfo{year}{2018}\natexlab{}.
+  Dreyer}.} \bibinfo{year}{2018}\natexlab{b}.
 \newblock \showarticletitle{{Iris} from the Ground Up: A Modular Foundation for
   Higher-Order Concurrent Separation Logic}.
 \newblock \bibinfo{journal}{\emph{Journal of Functional Programming}}
   \bibinfo{volume}{28}, \bibinfo{pages}{e20}.
 \newblock
 \href{https://doi.org/10.1017/S0956796818000151}{doi:\nolinkurl{10.1017/S0956796818000151}}
+
+
+\bibitem[Lattuada et~al\mbox{.}(2023)]%
+        {lattuada2023verus}
+\bibfield{author}{\bibinfo{person}{Andrea Lattuada}, \bibinfo{person}{Travis
+  Hance}, \bibinfo{person}{Chanhee Cho}, \bibinfo{person}{Matthias Brun},
+  \bibinfo{person}{Isitha Subasinghe}, \bibinfo{person}{Yi Zhou},
+  \bibinfo{person}{Jon Howell}, \bibinfo{person}{Bryan Parno}, {and}
+  \bibinfo{person}{Chris Hawblitzel}.} \bibinfo{year}{2023}\natexlab{}.
+\newblock \showarticletitle{{Verus}: Verifying {Rust} Programs Using Linear
+  Ghost Types}. In \bibinfo{booktitle}{\emph{Proc.\ ACM Program.\ Lang.\
+  (OOPSLA)}}.
+\newblock
+\href{https://doi.org/10.1145/3586037}{doi:\nolinkurl{10.1145/3586037}}
+
+
+\bibitem[Lehmann et~al\mbox{.}(2023)]%
+        {flux2022}
+\bibfield{author}{\bibinfo{person}{Nico Lehmann}, \bibinfo{person}{Adam
+  Geller}, \bibinfo{person}{Niki Vazou}, {and} \bibinfo{person}{Ranjit Jhala}.}
+  \bibinfo{year}{2023}\natexlab{}.
+\newblock \showarticletitle{{Flux}: Liquid Types for {Rust}}. In
+  \bibinfo{booktitle}{\emph{Proc.\ ACM Program.\ Lang.\ (PLDI)}}.
+  \bibinfo{pages}{169:1--169:25}.
+\newblock
 
 
 \bibitem[Leroy(2009)]%
@@ -266,16 +489,34 @@
 \href{https://doi.org/10.1109/LICS.2002.1029817}{doi:\nolinkurl{10.1109/LICS.2002.1029817}}
 
 
-\bibitem[{The Mathlib Community}(2020)]%
+\bibitem[{The LLVM Project}({[n.\,d.]})]%
+        {llvm-mm}
+\bibfield{author}{\bibinfo{person}{{The LLVM Project}}.}
+  \bibinfo{year}{[n.\,d.]}\natexlab{}.
+\newblock \bibinfo{title}{{LLVM} Language Reference: Memory Model and
+  Metadata}.
+\newblock
+  \bibinfo{howpublished}{\url{https://llvm.org/docs/LangRef.html\#memory-model-for-concurrent-operations}}.
+\newblock
+\newblock
+\shownote{LLVM's memory model documentation covers TBAA, poison values, and
+  concurrent-memory semantics.}.
+
+
+\bibitem[{The mathlib Community}(2020)]%
         {mathlib2020}
-\bibfield{author}{\bibinfo{person}{{The Mathlib Community}}.}
+\bibfield{author}{\bibinfo{person}{{The mathlib Community}}.}
   \bibinfo{year}{2020}\natexlab{}.
-\newblock \showarticletitle{The {Lean~4} Mathematical Library}.
-\newblock \bibinfo{journal}{\emph{Proceedings of the 9th {ACM} {SIGPLAN}
-  International Conference on Certified Programs and Proofs ({CPP})}}
-  (\bibinfo{year}{2020}), \bibinfo{pages}{367--381}.
+\newblock \showarticletitle{The {Lean} Mathematical Library}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the 9th {ACM} {SIGPLAN}
+  International Conference on Certified Programs and Proofs ({CPP} 2020)}}.
+  \bibinfo{pages}{367--381}.
 \newblock
 \href{https://doi.org/10.1145/3372885.3373824}{doi:\nolinkurl{10.1145/3372885.3373824}}
+\newblock
+\shownote{Original publication describes the Lean~3 mathlib; the Lean~4 port
+  (\texttt{mathlib4}) is a community-driven re-mechanisation tracked on the
+  \texttt{leanprover-community} GitHub organisation.}.
 
 
 \bibitem[{The Rust Reference}(2023)]%
@@ -288,6 +529,21 @@
 \url{https://rustc-dev-guide.rust-lang.org/mir/}
 \showURL{%
 \tempurl}
+
+
+\bibitem[Élie Ayoun et~al\mbox{.}(2025)]%
+        {gillianrust2025}
+\bibfield{author}{\bibinfo{person}{Sacha Élie Ayoun}, \bibinfo{person}{Petar
+  Maksimovi{\'{c}}}, {and} \bibinfo{person}{Philippa Gardner}.}
+  \bibinfo{year}{2025}\natexlab{}.
+\newblock \showarticletitle{A Hybrid Approach to Semi-Automated {Rust}
+  Verification ({Gillian-Rust})}. In \bibinfo{booktitle}{\emph{Proceedings of
+  the 46th {ACM} {SIGPLAN} Conference on Programming Language Design and
+  Implementation ({PLDI})}}.
+\newblock
+\newblock
+\shownote{Extends the Gillian symbolic-execution platform to unsafe Rust with
+  rich separation-logic reasoning at the safe/unsafe boundary.}.
 
 
 \end{thebibliography}

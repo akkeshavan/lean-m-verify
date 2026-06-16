@@ -82,14 +82,14 @@ Each memory rule is stated in WP form:
 the precondition existentially witnesses the pointer, value, and resulting
 memory state.
 For example, \texttt{load\_spec}:
-\[
+\begin{align*}
 \texttt{IRTriple}
-  \;(\lambda s.\;\exists p\;\hat{v},\;
-    \texttt{evalExpr}\;s.\mathit{env}\;\mathit{ptrExpr} = \texttt{ok}\;(\texttt{ptr}\;p)
-    \wedge \texttt{loadNat}\;s.\mathit{mem}\;p\;n = \texttt{ok}\;\hat{v}
-    \wedge Q\;(s.\texttt{setVar}\;x\;(\texttt{int}\;\hat{v})))
-  \;(\texttt{load}\;x\;\mathit{ptrExpr}\;n)\;Q.
-\]
+  &\;(\lambda s.\;\exists p\;\hat{v},\\
+  &\quad \texttt{evalExpr}\;s.\mathit{env}\;\mathit{ptrExpr} = \texttt{ok}\;(\texttt{ptr}\;p)
+    \;\wedge \texttt{loadNat}\;s.\mathit{mem}\;p\;n = \texttt{ok}\;\hat{v}\\
+  &\quad \wedge\; Q\;(s.\texttt{setVar}\;x\;(\texttt{int}\;\hat{v})))\\
+  &\;(\texttt{load}\;x\;\mathit{ptrExpr}\;n)\;Q.
+\end{align*}
 \end{theorem}
 
 \subsection{Weakest Precondition Transformer}

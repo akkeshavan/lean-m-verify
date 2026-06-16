@@ -9,7 +9,8 @@
 Riyaz Ahuja.
 \newblock {cLean}: A verified domain-specific language for {GPU} kernel
   programming in {Lean}~4.
-\newblock Technical report (non-archival), 2024.
+\newblock Undergraduate research writeup (CMU SURF programme), 2024.
+\newblock URL \url{https://riyazahuja.com/assets/clean_writeup.pdf}.
 \newblock Non-archival; cited for ecosystem context.
 
 \bibitem[Appel(2014)]{appel2014vst}
@@ -52,11 +53,11 @@ Frédéric Besson, Sandrine Blazy, and Pierre Wilke.
   Computer Science}, pages 85--101, 2015.
 \newblock \doi{10.1007/978-3-319-22102-1_6}.
 
-\bibitem[Carneiro and {Lean4Lean Contributors}(2024)]{lean4lean2024}
-Mario Carneiro and {Lean4Lean Contributors}.
-\newblock {Lean4Lean}: A verified {Lean~4} kernel in {Lean~4}.
-\newblock Preprint / project page, 2024.
-\newblock URL \url{https://github.com/digama0/lean4lean}.
+\bibitem[Carneiro(2024)]{lean4lean2024}
+Mario Carneiro.
+\newblock {Lean4Lean}: Verifying a typechecker for {Lean}, in {Lean}.
+\newblock arXiv preprint, 2024.
+\newblock URL \url{https://arxiv.org/abs/2403.14064}.
 \newblock Mechanizes a Lean~4 type-checking kernel inside Lean~4. Relevant to
   narrowing the trusted base of kernel-checked proofs from a black-box Lean~4
   kernel to a mechanically verified one.
@@ -77,12 +78,13 @@ Arthur Charguéraud, Adam Chlipala, Andres Erbsen, Samuel Gruetter, Andres
   ({TOPLAS})}, 45\penalty0 (1):\penalty0 1:1--1:43, 2023.
 \newblock \doi{10.1145/3561336}.
 
-\bibitem[Coblenz et~al.(2020)Coblenz, Aldrich, Myers, and
-  Sunshine]{obsidian2020}
-Michael Coblenz, Jonathan Aldrich, Brad~A. Myers, and Joshua Sunshine.
+\bibitem[Coblenz et~al.(2020)Coblenz, Oei, Etzel, Koronkevich, Baker, Bloem,
+  Myers, Sunshine, and Aldrich]{obsidian2020}
+Michael Coblenz, Reed Oei, Tyler Etzel, Paulette Koronkevich, Miles Baker,
+  Yannick Bloem, Brad~A. Myers, Joshua Sunshine, and Jonathan Aldrich.
 \newblock {Obsidian}: Typestate and assets for safer blockchain programming.
 \newblock \emph{{ACM} Transactions on Programming Languages and Systems
-  ({TOPLAS})}, 42\penalty0 (3):\penalty0 14:1--14:44, 2020.
+  ({TOPLAS})}, 42\penalty0 (3):\penalty0 14:1--14:82, 2020.
 \newblock \doi{10.1145/3417516}.
 
 \bibitem[Cousot and Cousot(1977)]{cousot1977ai}
@@ -161,8 +163,8 @@ Lennard G{\"{a}}her, Michael Sammler, Ralf Jung, Robbert Krebbers, and Derek
   Dreyer.
 \newblock {RefinedRust}: A type system for high-assurance verification of
   {Rust} programs.
-\newblock In \emph{Proceedings of the {ACM} on Programming Languages ({PLDI})},
-  volume~8, pages 1115--1139, 2024.
+\newblock \emph{Proceedings of the {ACM} on Programming Languages}, 8\penalty0
+  ({PLDI}):\penalty0 192:1--192:25, 2024.
 \newblock \doi{10.1145/3656422}.
 
 \bibitem[{Galois, Inc.\ Crux Team}(2024)]{cruxmir2024}
@@ -314,13 +316,13 @@ John~C. Reynolds.
 \newblock The {MIR} ({Mid-level Intermediate Representation}), 2023.
 \newblock URL \url{https://rustc-dev-guide.rust-lang.org/mir/}.
 
-\bibitem[Élie Ayoun et~al.(2025)Élie Ayoun, Maksimovi{\'{c}}, and
+\bibitem[Élie Ayoun et~al.(2025)Élie Ayoun, Denis, Maksimovi{\'{c}}, and
   Gardner]{gillianrust2025}
-Sacha Élie Ayoun, Petar Maksimovi{\'{c}}, and Philippa Gardner.
+Sacha Élie Ayoun, Xavier Denis, Petar Maksimovi{\'{c}}, and Philippa Gardner.
 \newblock A hybrid approach to semi-automated {Rust} verification
   ({Gillian-Rust}).
-\newblock In \emph{Proceedings of the 46th {ACM} {SIGPLAN} Conference on
-  Programming Language Design and Implementation ({PLDI})}, 2025.
-\newblock \doi{10.1145/3729282}.
+\newblock \emph{Proceedings of the {ACM} on Programming Languages}, 9\penalty0
+  ({PLDI}):\penalty0 970--992, 2025.
+\newblock \doi{10.1145/3729289}.
 
 \end{thebibliography}

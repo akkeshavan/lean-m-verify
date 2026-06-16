@@ -155,13 +155,6 @@ Andres Erbsen, Samuel Gruetter, Joonwon Choi, Clark Wood, and Adam Chlipala.
   2021.
 \newblock \doi{10.1145/3453483.3454065}.
 
-\bibitem[Ferraiuolo et~al.(2022)Ferraiuolo, Freund, and Brookes]{vip2022}
-Andrew Ferraiuolo, Stephen~N. Freund, and Stephen Brookes.
-\newblock {VIP}: Verifying real-world c idioms with integer-pointer casts.
-\newblock In \emph{Proceedings of the {ACM} on Programming Languages (POPL)},
-  2022.
-\newblock \doi{10.1145/3498672}.
-
 \bibitem[G{\"{a}}her et~al.(2024)G{\"{a}}her, Sammler, Jung, Krebbers, and
   Dreyer]{gaeher2024refinedrust}
 Lennard G{\"{a}}her, Michael Sammler, Ralf Jung, Robbert Krebbers, and Derek
@@ -248,6 +241,15 @@ Nico Lehmann, Adam Geller, Niki Vazou, and Ranjit Jhala.
 \newblock In \emph{Proc.\ ACM Program.\ Lang.\ (PLDI)}, pages 169:1--169:25,
   2023.
 \newblock \doi{10.1145/3591283}.
+
+\bibitem[Lepigre et~al.(2022)Lepigre, Sammler, Memarian, Krebbers, Dreyer, and
+  Sewell]{vip2022}
+Rodolphe Lepigre, Michael Sammler, Kayvan Memarian, Robbert Krebbers, Derek
+  Dreyer, and Peter Sewell.
+\newblock {VIP}: Verifying real-world {C} idioms with integer-pointer casts.
+\newblock \emph{Proceedings of the {ACM} on Programming Languages}, 6\penalty0
+  ({POPL}), 2022.
+\newblock \doi{10.1145/3498681}.
 
 \bibitem[Leroy(2009)]{leroy2009compcert}
 Xavier Leroy.

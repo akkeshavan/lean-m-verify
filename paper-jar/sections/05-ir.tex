@@ -113,10 +113,13 @@ The following \texttt{@[simp]} lemmas fully characterize non-looping
 execution:
 
 \begin{align*}
-&\texttt{exec\_skip}:    && \texttt{exec}\;f\;s\;\texttt{skip} = \texttt{ok}\;s \\
-&\texttt{exec\_assign}:  && \texttt{exec}\;f\;s\;(x := e) = \texttt{liftMR}\;(\texttt{evalExpr}\;s.\mathit{env}\;e)\;(\lambda v \Rightarrow \texttt{ok}\;(s.\texttt{setVar}\;x\;v)) \\
-&\texttt{exec\_seq}:     && \texttt{exec}\;f\;s\;(s_1;s_2) = \texttt{match}\;\texttt{exec}\;f\;s\;s_1\;\texttt{with}\;\texttt{ok}\;s' \Rightarrow \texttt{exec}\;f\;s'\;s_2\;\ldots \\
-&\texttt{exec\_ite\_true}: && \texttt{evalExpr}\;s.\mathit{env}\;e = \texttt{ok}\;(\texttt{bool}\;\mathbf{true}) \Rightarrow \texttt{exec}\;f\;s\;(\texttt{ite}\;e\;t\;f') = \texttt{exec}\;f\;s\;t
+&\texttt{exec\_skip}:      && \texttt{exec}\;f\;s\;\texttt{skip} = \texttt{ok}\;s \\[2pt]
+&\texttt{exec\_assign}:    && \texttt{exec}\;f\;s\;(x := e) = \\
+& && \quad\texttt{liftMR}\;(\texttt{evalExpr}\;s.\mathit{env}\;e)\;(\lambda v \Rightarrow \texttt{ok}\;(s.\texttt{setVar}\;x\;v)) \\[2pt]
+&\texttt{exec\_seq}:       && \texttt{exec}\;f\;s\;(s_1;s_2) = \\
+& && \quad\texttt{match}\;\texttt{exec}\;f\;s\;s_1\;\texttt{with}\;\texttt{ok}\;s' \Rightarrow \texttt{exec}\;f\;s'\;s_2\;\ldots \\[2pt]
+&\texttt{exec\_ite\_true}: && \texttt{evalExpr}\;s.\mathit{env}\;e = \texttt{ok}\;(\texttt{bool}\;\mathbf{true}) \\
+& && \quad\Rightarrow \texttt{exec}\;f\;s\;(\texttt{ite}\;e\;t\;f') = \texttt{exec}\;f\;s\;t
 \end{align*}
 
 These lemmas are proved by \texttt{simp [exec]}, which unfolds the pattern-matching

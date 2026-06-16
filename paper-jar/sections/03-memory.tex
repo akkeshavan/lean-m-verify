@@ -118,17 +118,17 @@ positions it against three reference points.
 \label{tab:mm-compare}
 \centering
 \footnotesize
-\begin{tabular}{lcccc}
+\begin{tabular}{p{2.2cm}p{2.5cm}p{2.4cm}p{1.1cm}p{2.3cm}}
 \toprule
-Dimension                          & \textbf{LeanMVerify} & CompCert / CompCertS & VIP & LLVM \\
+Dimension                    & \textbf{LeanMVerify} & CompCert/CC-S & VIP & LLVM \\
 \midrule
-Block-structured provenance        & yes                  & yes                  & yes & partial (with bit-precise undef) \\
-Byte-granular bytes                & yes                  & yes                  & yes & yes \\
-Provenance in individual bytes     & yes (\texttt{ptrByte}) & yes (CompCert ``Fragment'') & yes & no \\
-Fixed-width integers / overflow    & no (math $\mathbb{Z}$) & yes                  & yes & yes (\texttt{poison}) \\
-Allocation can fail                & no                   & yes (CompCertS)       & yes & yes (out-of-memory) \\
-Alignment metadata                 & no (constructor exists, inactive) & yes & yes & yes \\
-TBAA / type-based aliasing UB      & no (constructor exists, inactive) & no (CompCert is lax) & no & yes (TBAA metadata) \\
+Block provenance             & yes                  & yes           & yes & partial (bit-precise) \\
+Byte-granular                & yes                  & yes           & yes & yes \\
+Provenance per byte          & yes (\texttt{ptrByte}) & yes (CC ``Fragment'') & yes & no \\
+Fixed-width int / overflow   & no (math $\mathbb{Z}$) & yes         & yes & yes (\texttt{poison}) \\
+Alloc can fail               & no                   & yes (CC-S)    & yes & yes (OOM) \\
+Alignment metadata           & no (inactive)        & yes           & yes & yes \\
+TBAA aliasing UB             & no (inactive)        & no (CC lax)   & no  & yes (TBAA) \\
 \bottomrule
 \end{tabular}
 \end{table}

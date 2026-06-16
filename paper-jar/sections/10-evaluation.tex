@@ -72,18 +72,18 @@ separate Lake targets to keep the core build fast.
 \label{tab:devstats}
 \centering
 \footnotesize
-\begin{tabular}{lrrrr}
+\begin{tabular}{p{7.5cm}rrrr}
 \toprule
-Layer & Files & LOC & Theorems & Admitted \\
+Layer & Files & LOC & Thms & Adm. \\
 \midrule
-Memory (Basic, Operations, Encoding, Lemmas)       & 4 & $\approx$1\,400 & 33 & 0 \\
-SepLogic (Heap, Connectives, Properties, Triple, Examples, Bridge) & 6 & 1\,050 & 60 & 0 \\
-IR (Syntax, Semantics)                             & 2 & 550    & 9  & 0 \\
-Analyser (Domain, Semantics, Soundness, PtrDomain) & 4 & 2\,250 & 30 & 0 \\
-TheoremProver (IRHoare, WP, SafetyVerifier, Examples) & 4 & 1\,650 & 40 & 0 \\
-MIR Connector (Syntax, Semantics, Translator, Correctness, Examples) & 5 & 1\,300 & 14 & 0 \\
-MemorySafety + Bump allocator + Memcpy + LinkedList & 5 & 850    & 21 & 0 \\
-Top-level glue (re-exports, root file)             & 7 & 365     & 0  & 0 \\
+Memory (Basic, Operations, Encoding, Lemmas)                          & 4 & $\approx$1\,400 & 33 & 0 \\
+SepLogic (Heap, Connectives, Properties, Triple, Examples, Bridge)    & 6 & 1\,050 & 60 & 0 \\
+IR (Syntax, Semantics)                                                & 2 & 550    & 9  & 0 \\
+Analyser (Domain, Semantics, Soundness, PtrDomain)                    & 4 & 2\,250 & 30 & 0 \\
+TheoremProver (IRHoare, WP, SafetyVerifier, Examples)                 & 4 & 1\,650 & 40 & 0 \\
+MIR Connector (Syntax, Semantics, Translator, Correctness, Examples)  & 5 & 1\,300 & 14 & 0 \\
+MemorySafety + Bump allocator + Memcpy + LinkedList                   & 5 & 850    & 21 & 0 \\
+Top-level glue (re-exports, root file)                                & 7 & 365    & 0  & 0 \\
 \midrule
 \textbf{Total} & \textbf{37} & \textbf{9\,432} & \textbf{207} & \textbf{0} \\
 \bottomrule
@@ -158,9 +158,9 @@ elaboration, which is independent of \texttt{native\_decide}.
 \label{tab:programs}
 \centering
 \footnotesize
-\begin{tabular}{lllll}
+\begin{tabular}{p{6.9cm}rp{1.6cm}p{1.2cm}r}
 \toprule
-Program & LOC (IR) & Correctness & Safety & Ann. \\
+Program & LOC & Correct. & Safety & Ann. \\
 \midrule
 Integer increment ($x := x+1$) & 1 & \checkmark & \checkmark & 0 \\
 Variable swap ($t{:=}x;\;x{:=}y;\;y{:=}t$) & 3 & \checkmark & \checkmark & 0 \\
@@ -171,11 +171,11 @@ Countdown loop ($\texttt{while}\ 0{<}n\ \texttt{do}\ n{:=}n{-}1$) & 2 & \checkma
 Alloc + store (alloc 1 byte; write 42) & 2 & \checkmark & n/a & 0 \\
 Linked-list node (alloc 8; store val; store null-next via ptrAdd) & 3 & \checkmark & n/a & 0 \\
 Non-aliasing (alloc p1; alloc p2; $p_1.\mathit{block} \neq p_2.\mathit{block}$) & 2 & \checkmark & n/a & 0 \\
-Two-node list (alloc n1; alloc n2; 4 stores; $p_1.\mathit{block} \neq p_2.\mathit{block}$) & 6 & \checkmark & n/a & 0 \\
-Three-node doubly-linked list (3 allocs; 9 stores; pairwise non-aliasing) & 12 & \checkmark & n/a & 0 \\
-Seven-node balanced BST (7 allocs; 21 stores; pairwise non-aliasing) & 28 & \checkmark & n/a & 0 \\
-Store + load round-trip ($x:=42; v:=x.\!*$) & 3 & \checkmark & n/a & 0 \\
-Store + load at offset ($\mathit{ptr\,+\,4}$ round-trip) & 3 & \checkmark & n/a & 0 \\
+Two-node list (alloc n1, n2; 4 stores; $p_1.\mathit{block} \neq p_2.\mathit{block}$) & 6 & \checkmark & n/a & 0 \\
+Three-node doubly-linked list (3 allocs; 9 stores; pairwise non-alias.) & 12 & \checkmark & n/a & 0 \\
+Seven-node balanced BST (7 allocs; 21 stores; pairwise non-alias.) & 28 & \checkmark & n/a & 0 \\
+Store + load round-trip ($x{:=}42;\; v{:=}x.\!*$) & 3 & \checkmark & n/a & 0 \\
+Store + load at offset ($\mathit{ptr{+}4}$ round-trip) & 3 & \checkmark & n/a & 0 \\
 Write with frame ($\texttt{writeCmd}\ p\ b$, SepLogic) & --- & \checkmark & n/a & 0 \\
 \addlinespace
 Bump allocator: init + first alloc (\S\ref{sec:bump-allocator}) & 6 & \checkmark & n/a & 0 \\
@@ -500,7 +500,7 @@ multi-byte case.
 \label{tab:effort}
 \centering
 \small
-\begin{tabular}{lrl}
+\begin{tabular}{p{6.0cm}rp{3.8cm}}
 \toprule
 Program / theorem & Proof LOC & User annotations \\
 \midrule
@@ -522,7 +522,7 @@ Program / theorem & Proof LOC & User annotations \\
 \addlinespace
 \multicolumn{3}{l}{\emph{Bump-allocator capstone (\S\ref{sec:bump-allocator}):}} \\
 \texttt{bumpInit\_post}                           &  45  & none \\
-\texttt{bumpAlloc\_step}                          &  85  & current-offset bound $cur+n.\texttt{toNat} < 2^{32}$ \\
+\texttt{bumpAlloc\_step}                          &  85  & cur.-offset bound $cur+n.\mathtt{toNat} < 2^{32}$ \\
 \texttt{bump\_first\_alloc\_correct}              &  25  & none \\
 \texttt{bump\_two\_alloc\_distinct}               &  40  & none \\
 \midrule
@@ -852,30 +852,29 @@ operational conclusions from any single theorem in the paper.
 \label{tab:false-assurance}
 \centering
 \footnotesize
-\begin{tabular}{p{2.4cm}p{3.0cm}p{3.8cm}p{3.8cm}}
+\begin{tabular}{p{2.0cm}p{2.5cm}p{3.3cm}p{3.3cm}}
 \toprule
 Idealization              & Real-machine behaviour        & Verification gap & Closing path \\
 \midrule
-Mathematical $\mathbb{Z}$ integer arithmetic
+Math $\mathbb{Z}$ arithmetic
 & Fixed-width wrapping (\texttt{u32}, \texttt{i64}, \dots) with
   signed/unsigned overflow
 & Undetected pointer-arithmetic wrap; buffer overflows from
   wrapped offsets pass our checks
 & Replace \texttt{.int : Int} with a parameterised
   fixed-width type; activate \texttt{integerOverflow}; extend
-  \texttt{IntAbs} with overflow bounds.  ${\sim}$3--4 weeks.
+  \texttt{IntAbs} with overflow bounds.  ${\sim}$3--4~wk.
 \\
 \addlinespace
 Total \texttt{Memory.alloc}
 & Allocators fail under memory pressure
   (e.g.\ \texttt{malloc} returns \texttt{NULL})
-& OOM-handling branches in the program receive no
-  verification; null-pointer dereferences on the failure path
-  are not analysed
-& Re-type \texttt{Memory.alloc} as
-  $\texttt{Memory} \to \texttt{Nat} \to \texttt{MemResult (Option Ptr)}$;
-  thread failure through the IR \texttt{.alloc} semantics.
-  ${\sim}$2--3 weeks.
+& OOM-handling branches receive no verification;
+  null-ptr dereferences on the failure path are not analysed
+& Re-type \texttt{alloc} to return
+  \texttt{MemResult (Option Ptr)};
+  thread failure through the IR semantics.
+  ${\sim}$2--3~wk.
 \\
 \addlinespace
 Back edges $\mapsto$ \texttt{Stmt.skip}

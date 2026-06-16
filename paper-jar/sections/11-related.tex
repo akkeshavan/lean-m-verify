@@ -30,23 +30,24 @@ directly reusable).
   program verifier).  Every row is justified in the body text of
   \S\ref{sec:related} below.}
 \label{tab:comparison-kernel}
+\setlength{\tabcolsep}{3pt}
 \centering
 \footnotesize
-\begin{tabular}{lcccccc}
+\begin{tabular}{p{2.1cm}p{2.0cm}p{1.3cm}p{1.3cm}p{1.3cm}p{1.45cm}p{1.45cm}}
 \toprule
 Property & \textbf{LeanMVerify} & CompCert & VST & \textsc{Iris} & RustBelt & Bedrock2 \\
 \midrule
-Proof assistant                            & Lean~4         & Coq           & Coq            & Coq            & Coq                & Coq \\
-Byte-level provenance memory model         & yes            & yes           & via CompCert   & abstract heap  & via Iris           & yes \\
-Shallow separation logic                   & yes            & --            & yes            & yes (higher order) & yes (Iris-based) & yes \\
-Hoare logic for source/IR                  & yes            & --            & yes            & yes            & yes ($\lambda_{\mathrm{Rust}}$)        & yes \\
-Proof-producing abstract interpreter       & yes            & via Verasco   & --             & --             & --                 & -- \\
-AI certificate $\to$ Hoare-level no-UB     & yes            & via Verasco   & --             & --             & --                 & -- \\
-Source-language front-end                  & MIR (forward CFG fragment) & C & C & ---       & Rust ($\lambda_{\mathrm{Rust}}$)       & C-like (Bedrock2) \\
-Unsafe-pointer reasoning                   & yes            & memory only   & yes            & yes            & yes (escape hatch) & yes \\
-Named end-to-end memory-safety target      & yes (\texttt{MemorySafe}) & compiler correctness & functional correctness & framework target & type-system soundness & compilation soundness \\
-Layer composition kernel-checked           & yes (precondition bridge; multi-direction is future) & yes (compile) & yes & yes & yes & yes \\
-Concurrency                                & no             & no            & partial        & yes            & yes                & partial \\
+Proof assistant              & Lean~4        & Coq          & Coq          & Coq          & Coq              & Coq \\
+Provenance memory            & yes           & yes          & via CC       & abstract heap & via Iris        & yes \\
+Separation logic             & yes           & --           & yes          & yes (HO)     & yes (Iris-based) & yes \\
+Hoare logic                  & yes           & --           & yes          & yes          & yes ($\lambda_R$) & yes \\
+Proof-producing AI           & yes           & via Verasco  & --           & --           & --               & -- \\
+AI cert $\to$ no-UB          & yes           & via Verasco  & --           & --           & --               & -- \\
+Source front-end             & MIR (fwd CFG) & C            & C            & ---          & Rust ($\lambda_R$) & C-like \\
+Unsafe-ptr reasoning         & yes           & mem.\ only   & yes          & yes          & yes (esc.)       & yes \\
+Named safety target          & \texttt{MemorySafe} & comp.\ correct. & func.\ correct. & framework & type soundness & comp.\ sound. \\
+Layer composition checked    & yes (precond.\ bridge) & yes (compile) & yes & yes    & yes              & yes \\
+Concurrency                  & no            & no           & partial      & yes          & yes              & partial \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -60,17 +61,18 @@ Concurrency                                & no             & no            & pa
   language and proof obligation; each cell describes the system in its
   own terms.}
 \label{tab:comparison-tools}
+\setlength{\tabcolsep}{3pt}
 \centering
 \footnotesize
-\begin{tabular}{lccccc}
+\begin{tabular}{p{2.3cm}p{1.85cm}p{1.85cm}p{1.85cm}p{1.85cm}p{1.85cm}}
 \toprule
 Property & LeanMVerify & VeriFast & Prusti & Creusot & Cerberus \\
 \midrule
-Trust base & Lean kernel & VeriFast + SMT & Rust + Viper + SMT & Rust + Why3 + SMT & operational semantics \\
-Unsafe raw pointers & yes & yes & limited (via \texttt{unsafe} ghost code) & limited & yes (semantics, no proof) \\
-Soundness of the logic itself & kernel-checked & emerging foundational back-end (\S\ref{sec:related}) & not mechanically proved & not mechanically proved & --- (not a logic) \\
-Memory-model granularity & byte + provenance & byte + permissions & ownership & ownership & full ISO~C provenance \\
-Discharge style & interactive proof (with \texttt{simp}/\texttt{omega} automation) & SMT-orchestrated & SMT via Viper & SMT via Why3 & execution / model exploration \\
+Trust base       & Lean kernel & VeriFast + SMT & Rust + Viper + SMT & Rust + Why3 + SMT & oper.\ semantics \\
+Unsafe raw ptrs  & yes         & yes & limited (ghost code) & limited & yes (no proof) \\
+Logic soundness  & kernel-checked & emerging (see \S\ref{sec:related}) & not mech.\ proved & not mech.\ proved & n/a (not a logic) \\
+Memory model     & byte + provenance & byte + permissions & ownership & ownership & full ISO~C \\
+Discharge style  & interactive (\texttt{simp}/\texttt{omega}) & SMT-orch. & SMT via Viper & SMT via Why3 & execution \& exploration \\
 \bottomrule
 \end{tabular}
 \end{table}

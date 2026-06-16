@@ -1,0 +1,176 @@
+%% ============================================================
+%%  §7  Hoare Logic and WP
+%% ============================================================
+
+\section{Hoare Logic and Weakest Preconditions}
+\label{sec:hoare}
+
+The Hoare logic layer (\texttt{LeanMVerify/TheoremProver/}) provides
+a compositional proof calculus for IR program correctness.
+Files: \texttt{IRHoare.lean}, \texttt{WP.lean}, \texttt{SafetyVerifier.lean}.
+
+\subsection{State Predicates and Triples}
+
+\begin{definition}[SProp]
+$\texttt{SProp} = \texttt{State} \to \texttt{Prop}$.
+State predicates are propositions about IR execution states.
+\end{definition}
+
+\begin{definition}[IRTriple]
+$\texttt{IRTriple}\;P\;\mathit{stmt}\;Q \;\triangleq\;
+\forall\;\mathit{fuel}\;s\;s',\;
+P\;s \;\to\;
+\texttt{exec}\;\mathit{fuel}\;s\;\mathit{stmt} = \texttt{ok}\;s'
+\;\to\; Q\;s'$.
+\end{definition}
+
+This is a \emph{partial-correctness} triple: only normally terminating
+executions are constrained.
+Diverging, UB-producing, and error-producing executions are unconstrained.
+
+\subsection{Structural Proof Rules}
+
+All of the following rules are \textbf{fully machine-checked} (zero \texttt{sorry}):
+
+\begin{theorem}[\texttt{skip\_spec}]
+$\texttt{IRTriple}\;P\;\texttt{skip}\;P$.
+\end{theorem}
+
+\begin{theorem}[\texttt{consequence}]
+If $\forall s,\;P\;s \to P'\;s$
+and $\texttt{IRTriple}\;P'\;\mathit{stmt}\;Q'$
+and $\forall s,\;Q'\;s \to Q\;s$,
+then $\texttt{IRTriple}\;P\;\mathit{stmt}\;Q$.
+\end{theorem}
+
+\begin{theorem}[\texttt{seq\_spec}]
+If $\texttt{IRTriple}\;P\;s_1\;R$ and $\texttt{IRTriple}\;R\;s_2\;Q$,
+then $\texttt{IRTriple}\;P\;(s_1;s_2)\;Q$.
+\end{theorem}
+
+\begin{theorem}[\texttt{assign\_spec}]
+$\texttt{IRTriple}
+  \;(\lambda s.\;\exists v,\;\texttt{evalExpr}\;s.\mathit{env}\;e = \texttt{ok}\;v \wedge Q\;(s.\texttt{setVar}\;x\;v))
+  \;(x := e)\;Q$.
+\end{theorem}
+
+\begin{theorem}[\texttt{ite\_spec}]
+If $\texttt{IRTriple}\;(P \wedge \mathit{cond}=\mathbf{true})\;t\;Q$
+and $\texttt{IRTriple}\;(P \wedge \mathit{cond}=\mathbf{false})\;f\;Q$,
+then $\texttt{IRTriple}\;(P \wedge \exists b,\;\mathit{cond} = b)\;(\texttt{if}\;\mathit{cond}\;\texttt{then}\;t\;\texttt{else}\;f)\;Q$.
+\end{theorem}
+
+\begin{theorem}[\texttt{while\_spec} — fully proved by fuel induction]
+\label{thm:while-spec}
+{\setlength{\hfuzz}{45pt}%
+\[
+\resizebox{\textwidth}{!}{$\displaystyle
+\frac{
+  \texttt{IRTriple}\;(I \wedge \mathit{cond}=\mathbf{true})\;\mathit{body}\;I
+}{
+  \texttt{IRTriple}\;(I \wedge \exists b,\;\mathit{cond}=b)\;
+  (\texttt{while}\;\mathit{cond}\;\mathit{body})\;
+  (I \wedge \mathit{cond}=\mathbf{false})
+}
+$}
+\]}
+Proved by induction on fuel: the base case (fuel~$=0$) is vacuous
+(exec returns \texttt{timeout}); the step case splits on the condition
+value, applies \texttt{hbody} to preserve $I$ across one iteration,
+then applies the inductive hypothesis.
+\end{theorem}
+
+\begin{theorem}[\texttt{load\_spec}, \texttt{store\_spec}, \texttt{alloc\_spec}, \texttt{free\_spec}]
+Each memory rule is stated in WP form:
+the precondition existentially witnesses the pointer, value, and resulting
+memory state.
+For example, \texttt{load\_spec}:
+\begin{align*}
+\texttt{IRTriple}
+  &\;(\lambda s.\;\exists p\;\hat{v},\\
+  &\quad \texttt{evalExpr}\;s.\mathit{env}\;\mathit{ptrExpr} = \texttt{ok}\;(\texttt{ptr}\;p)
+    \;\wedge \texttt{loadNat}\;s.\mathit{mem}\;p\;n = \texttt{ok}\;\hat{v}\\
+  &\quad \wedge\; Q\;(s.\texttt{setVar}\;x\;(\texttt{int}\;\hat{v})))\\
+  &\;(\texttt{load}\;x\;\mathit{ptrExpr}\;n)\;Q.
+\end{align*}
+\end{theorem}
+
+\subsection{Weakest Precondition Transformer}
+
+\begin{definition}[\texttt{wp}]
+The weakest precondition transformer $\texttt{wp} : \texttt{Stmt} \to \texttt{SProp} \to \texttt{SProp}$
+is defined by structural recursion on the statement:
+\end{definition}
+
+\begin{center}
+\resizebox{\textwidth}{!}{\small
+\begin{tabular}{ll}
+\toprule
+Statement & $\texttt{wp}\;\mathit{stmt}\;Q\;s$ \\
+\midrule
+\texttt{skip}            & $Q\;s$ \\
+$x := e$                 & $\exists v,\;\texttt{evalExpr}\;s.\mathit{env}\;e = \texttt{ok}\;v \wedge Q\;(s.\texttt{setVar}\;x\;v)$ \\
+$s_1;s_2$                & $\texttt{wp}\;s_1\;(\texttt{wp}\;s_2\;Q)\;s$ \\
+\texttt{assert\_}\;c     & $\texttt{evalExpr}\;s.\mathit{env}\;c = \texttt{ok}\;(\texttt{bool}\;\mathbf{true}) \wedge Q\;s$ \\
+\texttt{if}\;c\;\texttt{then}\;t\;\texttt{else}\;f & $(\exists b,\;c=b) \wedge (c=\mathbf{true}\to\texttt{wp}\;t\;Q\;s) \wedge (c=\mathbf{false}\to\texttt{wp}\;f\;Q\;s)$ \\
+\texttt{load}\;x\;p\;n   & $\exists\;\hat{p}\;\hat{v},\;\ldots \wedge Q\;(s.\texttt{setVar}\;x\;(\texttt{int}\;\hat{v}))$ \\
+\texttt{while\_}\;c\;b   & $\exists I,\;I\;s \wedge (\exists b',\;c=b') \wedge \texttt{IRTriple}(I \wedge c=\mathbf{true})\;b\;I \wedge \forall s',\;I\;s' \to c=\mathbf{false} \to Q\;s'$ \\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+The WP for \texttt{while\_} is \emph{invariant-based}: the caller supplies
+a loop invariant $I$, the body preserves $I$ (as an \texttt{IRTriple}),
+and the postcondition $Q$ follows from $I$ at loop exit.
+This is the standard Dijkstra-style annotated WP for loops.
+
+\begin{theorem}[\texttt{wp\_sound} — fully proved]
+\label{thm:wp-sound}
+For all statements $\mathit{stmt}$ and postconditions $Q$:
+$\texttt{IRTriple}\;(\texttt{wp}\;\mathit{stmt}\;Q)\;\mathit{stmt}\;Q$.
+\end{theorem}
+
+The proof is by structural induction on \texttt{stmt}.
+The \texttt{while\_} case unpacks the invariant witness from the WP
+precondition and applies \texttt{while\_spec} (Theorem~\ref{thm:while-spec})
+followed by the consequence rule.
+All cases including \texttt{while\_} are \textbf{fully proved with zero \texttt{sorry}}.
+
+\begin{theorem}[\texttt{wp\_mono} — fully proved]
+If $\forall s,\;Q\;s \to Q'\;s$, then
+$\forall s,\;\texttt{wp}\;\mathit{stmt}\;Q\;s \to \texttt{wp}\;\mathit{stmt}\;Q'\;s$.
+\end{theorem}
+
+\subsection{Abstract-Interpreter Safety Certificate}
+
+\begin{definition}[\texttt{stmtSafe\_no\_ub}]
+If $\texttt{stmtSafe}\;\hat{e}\;\mathit{stmt} = \mathbf{true}$
+and $\texttt{AbsEnv.sound}\;s.\mathit{env}\;\hat{e}$,
+then for all \texttt{fuel} and $k$,
+$\texttt{exec}\;\mathit{fuel}\;s\;\mathit{stmt} \neq \texttt{ub}\;k$.
+\end{definition}
+
+This theorem links the abstract interpreter (Layer~4) to the Hoare logic
+(Layer~5): running the abstract interpreter produces a certificate that
+can be directly used in Hoare proofs.
+
+\begin{remark}[SepLogic and IRTriple are not yet composed]
+\texttt{IRTriple} pre/postconditions are propositions over IR \texttt{State}
+records.
+The SepLogic connectives ($p \mapsto b$, $P \ast Q$) from Layer~2 are
+embedded into \texttt{IRTriple} preconditions via the bridge
+(\S\ref{sec:sep-ir-bridge}) — the \texttt{HProp.lift} lifting plus the
+points-to extraction lemmas suffice to discharge IR-level access
+validity from a SepLogic precondition.  Full bidirectional
+integration --- lifted \texttt{load\_spec} and \texttt{store\_spec}
+rules stated in the $\mapsto$ / $\ast$ vocabulary --- is out of scope
+here.
+\end{remark}
+The certificate currently covers \emph{expression-level} UB ---
+specifically \texttt{ub~.divisionByZero}.  Arithmetic type mismatches
+are classified as \texttt{err}, not \texttt{ub}, by the IR semantics
+and are therefore outside the scope of this no-UB guarantee.
+Memory-access UB (out-of-bounds, use-after-free) requires pointer-bounds
+tracking in the abstract domain, which is out of scope here.
+The proof uses \texttt{Theorem~\ref{thm:abs-sound}} (\texttt{evalAbsExpr\_sound})
+together with the \texttt{stmtSafe} predicate's construction.

@@ -1,0 +1,103 @@
+%% ============================================================
+%%  §12  Conclusion
+%% ============================================================
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+\paragraph{What is now validated.}
+LeanMVerify is a Lean~4 \emph{theorem infrastructure} for low-level
+safety reasoning.  Concretely, the artefact delivers (i) a
+provenance-aware byte-level memory model with a named UB taxonomy and
+seven operationally-active UBKind constructors
+(\S\ref{sec:ub-taxonomy}); (ii) typed-load round-trip lemmas
+(\texttt{loadNat\_storeNat\_same}, \texttt{loadPtr\_storePtr\_same})
+that close the read-after-write gap (\S\ref{sec:read-back});
+(iii) a partial-correctness Hoare logic with kernel-checked WP
+soundness and \texttt{while\_spec}; (iv) a proof-producing abstract
+interpreter whose \texttt{stmtSafe} certificate is connected to a
+no-UB theorem at the Hoare level for division-by-zero, together with
+a modular \texttt{PtrDomain} extension that certifies tracked stores
+and frees (now with full transfer-function soundness for
+assign/alloc/store/free/seq, \S\ref{sec:analyser});
+(v) a precondition-only SepLogic--IR bridge that lifts
+\texttt{p\,$\mapsto$\,b} predicates into IR-level access-validity
+obligations; (vi) a MIR connector with a proved forward-CFG
+simulation theorem covering \texttt{return\_}, \texttt{unreachable},
+forward \texttt{goto}, \texttt{assert\_}, \texttt{call}, and
+single-arm \texttt{switchInt}; (vii) a named end property
+\texttt{MemorySafe} with sound-by-construction bridges from each
+certification mechanism; and (viii) a Tier-1 source-language POC
+(\S\ref{sec:tier1-pipeline}, \texttt{examples/}) with fourteen real
+Rust/C files mapped line-by-line to the verified IR theorems, plus
+a checked-in 14-week pipeline roadmap (\texttt{TIER2\_PLAN.md}).
+The artefact is admit-free: 37 files, 9{,}489 lines, 207 named
+theorems / lemmas, every result kernel-checked
+(\texttt{scripts/regenerate-counts.sh}).
+
+\paragraph{What is not yet validated.}
+The contribution is foundational, not a production verifier.
+Concretely: allocation failure is not modelled; \texttt{integerOverflow}
+is defined but inactive; the SepLogic--IR bridge is one-directional
+and preconditions-only; general multi-arm \texttt{switchInt} and full
+back-edge MIR loops remain out of scope; and concurrency, traits,
+generics, and closures are outside the model entirely.  The bump
+allocator capstone (\S\ref{sec:bump-allocator}) demonstrates stateful
+read-back at a small scale; larger systems case studies (singly-linked
+list traversal, free-list allocator) are the natural follow-on.
+
+\paragraph{Open follow-on work, in priority order.}
+\begin{enumerate}
+  \item \textbf{Capstone case studies exercising read-back.}
+    With the typed-load round-trip lemmas now proved
+    (\texttt{loadBytes\_storeBytes\_same},
+    \texttt{loadNat\_storeNat\_same}, \texttt{loadPtr\_storePtr\_same};
+    \S\ref{sec:read-back}), the architectural blockers to verifying
+    stateful unsafe systems code are removed.  A first capstone
+    --- a bump allocator with init, two consecutive stateful
+    allocations, and full kernel-checked correctness --- is now in
+    the artefact (\S\ref{sec:bump-allocator}).  The natural next
+    capstones are a singly-linked list library
+    (insert/traverse/length) and a bump allocator with
+    allocation-failure semantics (which requires extending the
+    memory model with a may-fail \texttt{alloc}).
+  \item \textbf{Multi-arm \texttt{switchInt}.}
+    \texttt{translateFrom\_correct} now handles
+    \texttt{return\_}/\allowbreak\texttt{unreachable}/\allowbreak\texttt{goto~$t$}/%
+    \allowbreak\texttt{assert\_}/\allowbreak\texttt{call}/\allowbreak single-arm
+    \texttt{switchInt} (all with $t > bb$) under
+    \texttt{Body.\allowbreak{}SimpleForwardCFG}.
+    Extending to general multi-arm \texttt{switchInt} requires
+    discriminant-equality case analysis over an arbitrary
+    arm-list length; the proof pattern is identical to the
+    single-arm case but the bookkeeping is heavier.
+  \item \textbf{Automatic \texttt{PtrMem.sound} threading.}
+    Five pointer-soundness lemmas
+    (\texttt{assign}/\allowbreak\texttt{alloc}/\allowbreak\texttt{store}/%
+    \allowbreak\texttt{free}/\allowbreak\texttt{seq};
+    \S\ref{sec:analyser}) are proved but must still be composed
+    by hand.  A tactic that chains them mechanically would
+    eliminate routine boilerplate.
+  \item \textbf{Lifted \texttt{store\_spec}/\texttt{load\_spec}
+    in the SepLogic bridge.}
+    The forward direction of the SepLogic--IR bridge.  With the
+    typed-load round-trip now available, this becomes a routine
+    composition: lift the post-state heap predicate $p \mapsto b'$
+    after a store of $b'$ at $p$.
+  \item \textbf{Concurrency.}
+    Extending the memory model with a memory consistency model
+    (SC or TSO) and the Hoare logic with rely-guarantee or concurrent
+    separation logic.
+  \item \textbf{Rustc plugin.}
+    A build hook that extracts MIR from \texttt{rustc} and feeds it
+    through \texttt{translateBody} would yield an end-to-end
+    Rust-source-to-IR-proof workflow.
+\end{enumerate}
+
+\noindent
+The core result is a \emph{Lean-native theorem infrastructure for
+low-level safety reasoning}, with explicit, kernel-checked bridges
+between memory, separation logic, IR, abstract interpretation, and
+Hoare reasoning, gathered around a single named safety target.
+This is a foundation on which substantive unsafe-systems verification
+work --- starting with a verified bump allocator --- can now be built.

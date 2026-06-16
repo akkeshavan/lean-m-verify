@@ -1,0 +1,341 @@
+%% ============================================================
+%%  main.tex  —  Journal of Automated Reasoning (Springer) submission
+%%  LeanMVerify: A Lean 4 Foundation for Memory-Safe Reasoning
+%%               over Unsafe Pointer IR
+%%
+%%  Build:  pdflatex main && bibtex main && pdflatex main && pdflatex main
+%%
+%%  Template: Springer Nature sn-jnl.cls (sn-mathphys author-year style)
+%%  sn-jnl.cls and sn-mathphys.bst must be present in this directory.
+%% ============================================================
+
+%% Author-year citations (compatible with existing \citep/\citet commands).
+%% To switch to numbered citations add the Numbered option:
+%%   \documentclass[sn-mathphys,Numbered]{sn-jnl}
+\documentclass[sn-mathphys,pdflatex]{sn-jnl}
+
+%% ---- packages -----------------------------------------------
+%% sn-jnl.cls loads: setspace, cuted, rotating, threeparttable, appendix, natbib.
+%% Everything else must be loaded explicitly.
+%% Note: inputenc is NOT loaded — TeX Live 2026 uses UTF-8 by default, and
+%% explicit inputenc[utf8] conflicts with listings' literate= Unicode handling.
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{amsthm}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{listings}
+%% manyfoot: set up footnote layer A (preamble-only commands) here, not in sn-jnl.cls
+\usepackage{manyfoot}
+\SetFootnoteHook{\hspace*{-8pt}}
+\DeclareNewFootnote{A}[gobble]
+\usepackage{microtype}
+\usepackage{url}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc}
+%% natbib is loaded by sn-jnl.cls (authoryear for sn-mathphys)
+
+%% ---- Lean 4 listing style -----------------------------------
+\definecolor{lean-keyword}{rgb}{0.10, 0.10, 0.55}
+\definecolor{lean-comment}{rgb}{0.30, 0.50, 0.30}
+\definecolor{lean-string}{rgb}{0.55, 0.10, 0.10}
+\definecolor{lean-type}{rgb}{0.05, 0.35, 0.55}
+\definecolor{lean-tactic}{rgb}{0.50, 0.10, 0.50}
+\definecolor{codebg}{rgb}{0.97, 0.97, 0.97}
+
+\lstdefinelanguage{Lean4}{
+  morekeywords={def,theorem,lemma,example,let,have,show,by,where,import,
+    namespace,end,open,section,variable,instance,class,structure,inductive,
+    match,with,fun,if,then,else,return,do,for,while,in,at,and,or,not,
+    intro,exact,apply,simp,rfl,omega,linarith,norm_num,ring,tauto,
+    decide,native_decide,refine,rw,rewrite,cases,induction,contradiction,
+    assumption,trivial,constructor,ext,calc,conv,suffices,obtain,
+    private,protected,noncomputable,abbrev,attribute,set,unfold,
+    push_neg,by_cases,simp_all,omega},
+  sensitive=true,
+  morecomment=[l]{--},
+  morecomment=[s]{/-}{-/},
+  morestring=[b]",
+  keywordstyle=\color{lean-keyword}\bfseries,
+  commentstyle=\color{lean-comment}\itshape,
+  stringstyle=\color{lean-string},
+  basicstyle=\ttfamily\small,
+  backgroundcolor=\color{codebg},
+  frame=single,
+  framerule=0.4pt,
+  rulecolor=\color{gray!50},
+  xleftmargin=6pt,
+  xrightmargin=6pt,
+  breaklines=true,
+  showstringspaces=false,
+  tabsize=2,
+  captionpos=b,
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  numbersep=5pt,
+  literate=
+    {<=}{{\ensuremath{\leq}}}1
+    {>=}{{\ensuremath{\geq}}}1
+    {/=}{{\ensuremath{\neq}}}1
+    {->}{{\ensuremath{\rightarrow}}}2
+    {<-}{{\ensuremath{\leftarrow}}}2
+    {:=}{{\ensuremath{:=}}}2
+    {|=}{{\ensuremath{\models}}}2
+    {≤}{{\ensuremath{\leq}}}1
+    {≥}{{\ensuremath{\geq}}}1
+    {≠}{{\ensuremath{\neq}}}1
+    {←}{{\ensuremath{\leftarrow}}}1
+    {→}{{\ensuremath{\rightarrow}}}1
+    {∧}{{\ensuremath{\wedge}}}1
+    {∨}{{\ensuremath{\vee}}}1
+    {∀}{{\ensuremath{\forall}}}1
+    {∃}{{\ensuremath{\exists}}}1
+    {α}{{\ensuremath{\alpha}}}1
+    {β}{{\ensuremath{\beta}}}1
+    {σ}{{\ensuremath{\sigma}}}1
+    {⟨}{{\ensuremath{\langle}}}1
+    {⟩}{{\ensuremath{\rangle}}}1
+    {·}{{\ensuremath{\cdot}}}1
+    {↦}{{\ensuremath{\mapsto}}}1
+    {⊢}{{\ensuremath{\vdash}}}1
+    {∈}{{\ensuremath{\in}}}1
+    {ℕ}{{\ensuremath{\mathbb{N}}}}1
+    {¬}{{\ensuremath{\neg}}}1
+    {×}{{\ensuremath{\times}}}1
+    {∗}{{\ensuremath{\ast}}}1
+    {∪ₕ}{{\ensuremath{\cup_h}}}2
+    {⊑}{{\ensuremath{\sqsubseteq}}}1
+    {⊓}{{\ensuremath{\sqcap}}}1
+    {⊔}{{\ensuremath{\sqcup}}}1
+    {↔}{{\ensuremath{\leftrightarrow}}}1
+    {—}{{---}}1,
+}
+
+\lstset{language=Lean4}
+
+%% ---- C listing style ---------------------------------------
+\lstdefinelanguage{Cunsafe}{
+  morekeywords={int,unsigned,void,struct,typedef,if,else,while,for,return,
+    sizeof,malloc,NULL,size_t,uint32_t,char,const,static},
+  sensitive=true,
+  morecomment=[l]{//},
+  morecomment=[s]{/*}{*/},
+  morestring=[b]",
+  keywordstyle=\color{lean-keyword}\bfseries,
+  commentstyle=\color{lean-comment}\itshape,
+  stringstyle=\color{lean-string},
+  basicstyle=\ttfamily\small,
+  backgroundcolor=\color{codebg},
+  frame=single,
+  framerule=0.4pt,
+  rulecolor=\color{gray!50},
+  xleftmargin=6pt,
+  xrightmargin=6pt,
+  breaklines=true,
+  showstringspaces=false,
+  tabsize=2,
+  captionpos=b,
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  numbersep=5pt,
+}
+
+%% ---- Rust listing style ------------------------------------
+\lstdefinelanguage{RustUnsafe}{
+  morekeywords={fn,let,mut,unsafe,if,else,while,for,return,as,struct,
+    impl,pub,use,std,alloc,ptr,write,read,null_mut,size_of,u32,usize,
+    Box,Vec,Some,None,Result,Ok,Err,match,raw,const},
+  sensitive=true,
+  morecomment=[l]{//},
+  morecomment=[s]{/*}{*/},
+  morestring=[b]",
+  keywordstyle=\color{lean-keyword}\bfseries,
+  commentstyle=\color{lean-comment}\itshape,
+  stringstyle=\color{lean-string},
+  basicstyle=\ttfamily\small,
+  backgroundcolor=\color{codebg},
+  frame=single,
+  framerule=0.4pt,
+  rulecolor=\color{gray!50},
+  xleftmargin=6pt,
+  xrightmargin=6pt,
+  breaklines=true,
+  showstringspaces=false,
+  tabsize=2,
+  captionpos=b,
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  numbersep=5pt,
+}
+
+%% ---- Theorem environments ----------------------------------
+%% Use standard amsthm styles (sn-jnl's thmstyleone etc. require amsthm
+%% to be loaded before the class, which is not possible with \documentclass).
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+%% \Description{} is an accessibility alt-text macro from lmcs.cls; no-op here.
+\providecommand{\Description}[1]{}
+
+\raggedbottom
+
+%% ============================================================
+\begin{document}
+
+%% ---- Paper metadata (must be inside \begin{document} in sn-jnl) ----
+
+\title[LeanMVerify]{LeanMVerify: A Lean~4 Foundation for
+       Memory-Safe Reasoning over Unsafe Pointer~IR}
+
+%% Single corresponding author; \author* marks the corresponding author.
+\author*[1]{\fnm{Anand Kumar} \sur{Keshavan}}\email{akkeshavan@gmail.com}
+
+\affil*[1]{\orgname{Independent Researcher},
+           \orgaddress{\country{India}}}
+
+\keywords{formal verification, Lean 4, memory safety, separation logic,
+          abstract interpretation, Hoare logic, weakest precondition,
+          memory model, CompCert, interval analysis, MIR, mechanized proof,
+          unsafe Rust, pointer IR}
+
+%% MSC 2020 subject classification
+\pacs[MSC Classification]{68N30, 68Q60, 03B70}
+
+\maketitle
+
+%% \abstract{} in sn-jnl is a command (not environment), called after \maketitle
+\abstract{We present LeanMVerify, an admit-free Lean~4 framework for proving
+memory-safety properties of a restricted sequential
+pointer-manipulating IR with explicit byte-level provenance.  The
+framework combines, in one Lean development, a CompCert-style
+provenance-tagged byte memory model, a shallow separation logic, an
+IMP-with-pointers IR and fuelled operational semantics, a partial-
+correctness Hoare logic, and a proof-producing abstract interpreter
+whose current certified fragment covers expression-level undefined
+behaviour (\texttt{ub.divisionByZero}); a modular pointer domain
+additionally certifies selected \texttt{store} and \texttt{free}
+operations.  The framework's distinguishing contribution is
+\emph{theorem-level integration}: every cross-layer dependency is a
+Lean proof obligation, kernel-checked from end to end.  We define a
+named end property, \texttt{MemorySafe}, and prove explicit bridges
+from analyser certificates, pointer-domain certificates, and Hoare
+proofs to that target, following \citet{deamorim2018memory}.
+
+The artefact is admit-free and comprises 37 Lean source files,
+9{,}489 lines, and 207 named theorems / lemmas, all kernel-checked
+(figures regenerated by \texttt{scripts/regenerate-counts.sh}).  It
+includes the typed-load round-trip lemmas
+\texttt{loadNat\_storeNat\_same} and \texttt{loadPtr\_storePtr\_same}
+(\S\ref{sec:read-back}), which enable read-after-write reasoning for
+integers and typed pointers; a MIR connector with a proved forward-CFG
+simulation theorem covering \texttt{return\_}, \texttt{unreachable},
+forward \texttt{goto}, \texttt{assert\_}, \texttt{call}, and
+single-arm \texttt{switchInt} terminators; a capstone \emph{bump
+allocator} (\S\ref{sec:bump-allocator}) that maintains its bump
+offset in a memory cell and reads it back across two consecutive
+allocation requests through the typed-load round-trip; and a
+\emph{Tier-1 source-language proof-of-concept}
+(\S\ref{sec:tier1-pipeline}) of fourteen real Rust and C source files
+that map line-by-line to the verified IR theorems.
+
+The current scope is intentionally limited: source-language coverage
+is indirect (a custom IR rather than a verified compiler from C or
+Rust); allocation is total (no allocation-failure model); arithmetic
+uses mathematical $\mathbb{Z}$ rather than fixed-width integers (so
+\texttt{integerOverflow} is defined but inactive); the SepLogic--Hoare
+bridge is preconditions-only; and larger systems case studies
+(singly-linked list traversal, free-list allocator) remain future
+work (\S\ref{sec:conclusion}).  We position the work as a Lean-native
+foundation for mechanized unsafe-program verification, not as a
+production verifier.  The artefact builds under a single
+\texttt{lake build LeanMVerify} invocation (${\approx}$3~min clean core).}
+
+\paragraph{Scope of guarantees.}
+The theorems in this paper establish memory-class UB-freedom for
+programs in the modelled IR fragment described in
+\S\ref{sec:ir}--\S\ref{sec:scope-limits}.  They do \emph{not}
+constitute end-to-end guarantees about arbitrary Rust or C source
+code: the source-language connection is currently indirect (a
+Tier-1 hand-translation, \S\ref{sec:tier1-pipeline}) and the MIR
+connector is restricted to a forward-CFG fragment
+(\S\ref{sec:mir-limitations}).
+
+\input{sections/01-intro}
+\input{sections/02-background}
+\input{sections/03-memory}
+\input{sections/04-seplogic}
+\input{sections/05-ir}
+\input{sections/06-analyser}
+\input{sections/07-hoare}
+\input{sections/08-mir}
+\input{sections/09-examples}
+\input{sections/10-evaluation}
+\input{sections/11-related}
+\input{sections/12-conclusion}
+
+\section*{Acknowledgements}
+All scientific contributions---research design, theorem statements,
+proof strategies, architectural decisions, and conclusions---are the
+author's own.  An AI coding tool assisted with Lean~4 proof script
+development; all technical results were independently verified by the
+Lean~4 kernel (\texttt{lake build LeanMVerify}).  The author
+independently validated every technical claim, every cited reference,
+and every theorem statement.
+
+%% \bibliographystyle is set automatically by sn-jnl.cls (sn-mathphys style).
+\bibliography{references}
+
+\appendix
+
+\section{Reproducibility Appendix}
+\label{appendix:repro}
+
+This appendix documents how to reproduce every theorem and table in
+the paper.
+
+\subsection{Artefact location, license, and identifier}
+The artefact is publicly available at:
+\begin{itemize}\setlength{\itemsep}{0pt}
+  \item \textbf{GitHub}: \url{https://github.com/akkeshavan/lean-m-verify}
+        (tag \texttt{v1.0-toplas})
+  \item \textbf{Zenodo} (permanent archive, DOI):
+        \url{https://doi.org/10.5281/zenodo.20555419}
+\end{itemize}
+The artefact carries an \textbf{Apache License 2.0}.
+
+\subsection{Build environment}
+\begin{itemize}\setlength{\itemsep}{0pt}
+  \item \textbf{Lean}: 4.30.0, installed via \texttt{elan}.
+  \item \textbf{Lake}: 5.0.0, bundled with the Lean toolchain.
+  \item \textbf{Mathlib}: pinned via Lake; see \texttt{lakefile.toml}.
+  \item \textbf{OS}: macOS (Apple Silicon, arm64).
+  \item \textbf{Hardware}: MacBook Air M2, 16~GB RAM.
+\end{itemize}
+
+\subsection{Reproduction}
+After cloning and installing the Lean toolchain via \texttt{elan}:
+\begin{center}
+  \texttt{lake build LeanMVerify}
+\end{center}
+This kernel-checks all theorems in the core layers.  Upper-phase
+targets (Analyser, TheoremProver, MIR, MemorySafety, BumpAllocator)
+are built individually; see the repository \texttt{README.md}.
+
+\subsection{Expected output}
+A clean build on a MacBook Air M2 completes in ${\approx}$3~minutes.
+Zero \texttt{sorry} is verified by
+\texttt{scripts/regenerate-counts.sh}.
+
+\end{document}

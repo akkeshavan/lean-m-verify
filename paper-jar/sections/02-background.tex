@@ -1,0 +1,77 @@
+%% ============================================================
+%%  §2  Background
+%% ============================================================
+
+\section{Background}
+\label{sec:background}
+
+\subsection{Memory Models for Verified Systems Software}
+
+The foundational reference for the present work is the CompCert memory
+model of Leroy and Blazy~\citep{leroy2008memory}.
+In that model, memory is a finite partial map from \emph{(block, offset)}
+pairs to values, where each block is a contiguous region allocated by
+the program. Pointers carry a block identifier, preventing the fabrication
+of valid pointers from integers (the \emph{provenance} discipline).
+The model defines a three-valued semantics: each memory operation either
+succeeds with a value, fails with undefined behaviour, or raises a
+well-typed error.
+
+LeanMVerify adopts this design directly, embedding it in Lean~4.
+The key additions over the CompCert model are:
+(a)~a typed byte representation that tracks uninitialised and
+pointer bytes at byte granularity, enabling precise round-trip
+theorems for pointer-width loads and stores; and
+(b)~a Lean monad (\texttt{MemResult}) that allows memory operations
+to be composed using ordinary monadic bind, giving ergonomic proofs.
+
+\subsection{Separation Logic}
+
+Separation logic~\citep{reynolds2002separation,ohearn2019separation}
+extends Hoare logic with the separating conjunction $P \ast Q$,
+which asserts that the heap splits into disjoint parts satisfying $P$
+and $Q$ respectively.
+The logic enables \emph{local} reasoning: a proof about a memory
+operation need only mention the memory cells it actually touches.
+
+We use a \emph{shallow} embedding of separation logic, following
+the style of \textsc{Iris}~\citep{jung2018iris} and
+HeapLang~\citep{jung2018iris}: heap predicates are defined as Lean
+propositions $\texttt{Heap} \to \texttt{Prop}$, so the full power of
+Lean's type theory is available for free.
+The tradeoff is that we cannot run decision procedures on heap
+predicates; all reasoning is manual.
+
+\subsection{Abstract Interpretation}
+
+Abstract interpretation~\citep{cousot1977ai} provides a systematic framework
+for sound over-approximation of program behaviors.
+The classical interval domain~\citep{cousot1977ai} abstracts integers as
+bounded intervals $[l, h] \cup \{\bot, \top\}$ and computes transfer
+functions for arithmetic operations.
+LeanMVerify's abstract interpreter follows this approach, extending
+the interval domain with Boolean and pointer-presence abstractions
+and formally proving soundness in Lean~4.
+
+\subsection{Hoare Logic and Weakest Preconditions}
+
+Hoare logic~\citep{hoare1969axiomatic} provides a compositional proof
+calculus for program correctness. A \emph{partial-correctness} triple
+$\{P\}\; c\; \{Q\}$ asserts that if $P$ holds before $c$ and $c$
+terminates, then $Q$ holds after.
+The weakest precondition transformer $\mathsf{wp}(c, Q)$~\citep{dijkstra1975wp}
+characterises the largest set of states from which $c$ is guaranteed to
+establish $Q$; soundness ($\{\mathsf{wp}(c,Q)\}\; c\; \{Q\}$) is a
+theorem, not an axiom.
+LeanMVerify proves both the structural Hoare rules and WP soundness in Lean~4.
+
+\subsection{Lean~4 and Mathlib}
+
+Lean~4~\citep{moura2021lean4} is a dependently typed proof assistant and
+programming language. Its type theory is based on the Calculus of
+Inductive Constructions (CIC) with universe polymorphism and quotient
+types. Lean~4's kernel is significantly smaller than that of Lean~3,
+and the language supports efficient metaprogramming and tactic DSLs.
+LeanMVerify is built on Lean~4.30 and uses the Mathlib4
+library~\citep{mathlib2020} for finite maps (\texttt{Finmap}),
+order theory, and arithmetic.

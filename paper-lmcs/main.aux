@@ -1,0 +1,401 @@
+\relax 
+\bibstyle{plainnat}
+\citation{deamorim2018memory}
+\citation{leroy2009compcert}
+\citation{jacobs2011verifast}
+\citation{jung2018iris}
+\citation{astrauskas2019prusti}
+\citation{creusot2022}
+\@writefile{toc}{\contentsline {paragraph}{Scope of guarantees.}{1}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{1}{}\protected@file@percent }
+\newlabel{sec:intro}{{1}{1}{Introduction}{section.1}{}}
+\citation{leroy2008memory}
+\@writefile{toc}{\contentsline {paragraph}{Scope of this work.}{2}{}\protected@file@percent }
+\newlabel{sec:scope}{{1}{2}{Scope of this work.}{section.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {1.1}Design Philosophy}{2}{}\protected@file@percent }
+\citation{deamorim2018memory}
+\citation{chaieb2006proof}
+\@writefile{toc}{\contentsline {subsection}{\numberline {1.2}Contributions}{3}{}\protected@file@percent }
+\newlabel{sec:contributions}{{1.2}{3}{Contributions}{subsection.1.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {1.3}Read-Back Reasoning: The Round-Trip Lemmas}{4}{}\protected@file@percent }
+\newlabel{sec:read-back}{{1.3}{4}{Read-Back Reasoning: The Round-Trip Lemmas}{subsection.1.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {1.4}What This Work Is Not}{4}{}\protected@file@percent }
+\citation{leroy2008memory}
+\@writefile{toc}{\contentsline {subsection}{\numberline {1.5}The Master Theorem, Up Front}{5}{}\protected@file@percent }
+\newlabel{sec:master-theorem-preview}{{1.5}{5}{The Master Theorem, Up Front}{subsection.1.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {1.6}Artifact Availability}{5}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {1.7}Paper Organisation}{5}{}\protected@file@percent }
+\citation{reynolds2002separation,ohearn2019separation}
+\citation{jung2018iris}
+\citation{jung2018iris}
+\citation{cousot1977ai}
+\citation{cousot1977ai}
+\citation{hoare1969axiomatic}
+\citation{dijkstra1975wp}
+\citation{moura2021lean4}
+\citation{mathlib2020}
+\@writefile{toc}{\contentsline {section}{\numberline {2}Background}{6}{}\protected@file@percent }
+\newlabel{sec:background}{{2}{6}{Background}{section.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.1}Memory Models for Verified Systems Software}{6}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.2}Separation Logic}{6}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.3}Abstract Interpretation}{6}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.4}Hoare Logic and Weakest Preconditions}{6}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.5}Lean~4 and Mathlib}{7}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {3}The Memory Model}{7}{}\protected@file@percent }
+\newlabel{sec:memory}{{3}{7}{The Memory Model}{section.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Core Types}{7}{}\protected@file@percent }
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {1}Pointer and typed byte.}{7}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Undefined Behaviour Taxonomy}{7}{}\protected@file@percent }
+\newlabel{sec:ub-taxonomy}{{3.2}{7}{Undefined Behaviour Taxonomy}{subsection.3.2}{}}
+\citation{compcerts2015}
+\citation{vip2022}
+\citation{llvm-mm}
+\@writefile{toc}{\contentsline {paragraph}{Operational status of each UB constructor.}{8}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Comparison with CompCert-family memory models.}{8}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Memory-model comparison. ``yes'' / ``no'' / ``partial'' refer to whether the dimension is operationally active in the cited model.}}{8}{}\protected@file@percent }
+\newlabel{tab:mm-compare}{{1}{8}{Comparison with CompCert-family memory models.}{table.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}The MemResult Monad}{9}{}\protected@file@percent }
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {2}Sequential composition short-circuits UB.}{9}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.4}Memory State and Allocator}{9}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.5}Primitive Operations}{9}{}\protected@file@percent }
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {3}Access validation and byte-level load.}{9}{}\protected@file@percent }
+\citation{jung2018iris}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.6}Key Lemmas}{10}{}\protected@file@percent }
+\newlabel{thm:slsame}{{3.6}{10}{Key Lemmas}{theorem.3.6}{}}
+\newlabel{thm:sldiff}{{3.7}{10}{Key Lemmas}{theorem.3.7}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {4}Separation Logic}{10}{}\protected@file@percent }
+\newlabel{sec:seplogic}{{4}{10}{Separation Logic}{section.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Heap Model}{10}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Heap Predicates and Connectives}{11}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Design: Shallow Embedding}{11}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}Algebraic Laws}{11}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.5}Hoare Triples over Heaps}{12}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.6}A First Bridge to IRTriple: Preconditions Only}{12}{}\protected@file@percent }
+\newlabel{sec:sep-ir-bridge}{{4.6}{12}{A First Bridge to IRTriple: Preconditions Only}{subsection.4.6}{}}
+\newlabel{thm:bridge-basics}{{4.12}{12}{A First Bridge to IRTriple: Preconditions Only}{theorem.4.12}{}}
+\@writefile{toc}{\contentsline {paragraph}{Beyond the structural lemma.}{12}{}\protected@file@percent }
+\newlabel{rem:sep-ir-interface}{{4.13}{13}{Beyond the structural lemma.}{theorem.4.13}{}}
+\@writefile{toc}{\contentsline {paragraph}{Theoretical hurdles to the forward bridge.}{13}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {5}The IR and Fuelled Interpreter}{13}{}\protected@file@percent }
+\newlabel{sec:ir}{{5}{13}{The IR and Fuelled Interpreter}{section.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Values and Expressions}{13}{}\protected@file@percent }
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {4}IR expression syntax.}{14}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Statement Syntax}{14}{}\protected@file@percent }
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {5}IR statement syntax.}{14}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}Execution Outcome}{14}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.4}Fuelled Interpreter}{14}{}\protected@file@percent }
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {6}Selected cases of the fuelled interpreter.}{14}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.5}Big-Step Relation}{15}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.6}Structural Lemmas}{15}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.7}Fuel Monotonicity}{15}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {6}The Abstract Interpreter}{15}{}\protected@file@percent }
+\newlabel{sec:analyser}{{6}{15}{The Abstract Interpreter}{section.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.1}Abstract Domains}{16}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Integer interval domain.}{16}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Boolean domain.}{16}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Pointer domain.}{16}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Combined abstract value.}{16}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.2}Abstract Environment}{16}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.3}Transfer Functions}{17}{}\protected@file@percent }
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {7}Abstract evaluation of integer addition (excerpt from \texttt  {Analyser/Semantics.lean}).}{17}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.4}Safety Predicate}{17}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.5}Soundness Theorem}{17}{}\protected@file@percent }
+\newlabel{thm:abs-sound}{{6.6}{17}{Soundness Theorem}{theorem.6.6}{}}
+\@writefile{toc}{\contentsline {paragraph}{Precision implications of the conservative \texttt  {while\_} rule.}{17}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.6}Scope and Roadmap}{18}{}\protected@file@percent }
+\newlabel{sec:ai-scope}{{6.6}{18}{Scope and Roadmap}{subsection.6.6}{}}
+\@writefile{toc}{\contentsline {paragraph}{What a pointer-bounds extension would require.}{18}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {7}Hoare Logic and Weakest Preconditions}{18}{}\protected@file@percent }
+\newlabel{sec:hoare}{{7}{18}{Hoare Logic and Weakest Preconditions}{section.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.1}State Predicates and Triples}{18}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.2}Structural Proof Rules}{19}{}\protected@file@percent }
+\newlabel{thm:while-spec}{{7.8}{19}{Structural Proof Rules}{theorem.7.8}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.3}Weakest Precondition Transformer}{19}{}\protected@file@percent }
+\citation{rust2023mir}
+\newlabel{thm:wp-sound}{{7.11}{20}{Weakest Precondition Transformer}{theorem.7.11}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.4}Abstract-Interpreter Safety Certificate}{20}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {8}The MIR Connector (Forward-CFG Fragment)}{20}{}\protected@file@percent }
+\newlabel{sec:mir}{{8}{20}{The MIR Connector (Forward-CFG Fragment)}{section.8}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.1}MIR Syntax}{20}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.2}MIR Semantics}{21}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.3}Translation}{21}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Variable naming.}{21}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Operands and rvalues.}{21}{}\protected@file@percent }
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {8}Binary operator translation (full text from \texttt  {MIR/Translator.lean}).}{21}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Operator scope.}{21}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Statements.}{22}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{CFG linearisation.}{22}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.4}Simulation Relation and Correctness (Forward-CFG)}{22}{}\protected@file@percent }
+\newlabel{sec:mir-sim}{{8.4}{22}{Simulation Relation and Correctness (Forward-CFG)}{subsection.8.4}{}}
+\newlabel{thm:evalRvalue-correct}{{8.3}{22}{Simulation Relation and Correctness (Forward-CFG)}{theorem.8.3}{}}
+\newlabel{thm:translateFrom-correct}{{8.6}{22}{Simulation Relation and Correctness (Forward-CFG)}{theorem.8.6}{}}
+\newlabel{thm:translateBody-correct}{{8.7}{23}{Simulation Relation and Correctness (Forward-CFG)}{theorem.8.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.5}Limitations of the MIR Translation}{23}{}\protected@file@percent }
+\newlabel{sec:mir-limitations}{{8.5}{23}{Limitations of the MIR Translation}{subsection.8.5}{}}
+\@writefile{toc}{\contentsline {paragraph}{Back edges become \texttt  {Stmt.skip}.}{23}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Unmodelled binary operators map to \texttt  {.lit 0}.}{23}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Terminator scope.}{23}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Explicit non-goals.}{24}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Scope-vs.-feature table.}{24}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces MIR translator scope. ``proved'' = covered by Theorem~\ref {thm:translateFrom-correct}; ``modelled'' = present in the translator and reference semantics, but not yet inside the proved fragment; ``out of scope'' = not modelled.}}{24}{}\protected@file@percent }
+\newlabel{tab:mir-scope}{{2}{24}{Scope-vs.-feature table.}{table.2}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {9}Case Studies}{24}{}\protected@file@percent }
+\newlabel{sec:examples}{{9}{24}{Case Studies}{section.9}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {9.1}Integer Increment}{24}{}\protected@file@percent }
+\newlabel{lst:incr}{{9}{24}{Integer Increment}{lstlisting.9}{}}
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {9}Increment correctness.}{24}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {9.2}Variable Swap}{25}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {9.3}Abstract Safety for Swap}{25}{}\protected@file@percent }
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {10}Swap UB safety via abstract interpreter.}{25}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {9.4}Heap Allocation: Pointer Non-Nullity}{25}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {9.5}Division Safety and Detection}{26}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Safe division.}{26}{}\protected@file@percent }
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {11}Safe division: abstract certificate and UB-freedom theorem.}{26}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Unsafe division detection.}{26}{}\protected@file@percent }
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {12}Unsafe division: abstract interpreter declines to certify.}{26}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {9.6}Separation Logic: Byte Write with Frame Rule}{26}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{The write command.}{26}{}\protected@file@percent }
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {13}Abstract byte-write command.}{26}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Precise specification.}{27}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Frame rule instance.}{27}{}\protected@file@percent }
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {14}Frame-rule proof for writeCmd.}{27}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {9.7}Linked-List Node Creation}{28}{}\protected@file@percent }
+\newlabel{sec:llnode}{{9.7}{28}{Linked-List Node Creation}{subsection.9.7}{}}
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {15}Linked-list node creation.}{28}{}\protected@file@percent }
+\newlabel{thm:llnode}{{9.5}{28}{Linked-List Node Creation}{theorem.9.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {9.8}Provenance-Based Non-Aliasing}{28}{}\protected@file@percent }
+\newlabel{thm:noalias}{{9.6}{28}{Provenance-Based Non-Aliasing}{theorem.9.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {9.9}While-Loop Case Study: Countdown}{29}{}\protected@file@percent }
+\newlabel{thm:countdown}{{9.7}{29}{While-Loop Case Study: Countdown}{theorem.9.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {9.10}Heap Memory Case Study: Alloc + Store}{29}{}\protected@file@percent }
+\newlabel{thm:allocstore}{{9.8}{29}{Heap Memory Case Study: Alloc + Store}{theorem.9.8}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {9.11}Two-Node Singly-Linked List}{29}{}\protected@file@percent }
+\newlabel{sec:twonode}{{9.11}{29}{Two-Node Singly-Linked List}{subsection.9.11}{}}
+\newlabel{lst:twonode}{{16}{29}{Two-Node Singly-Linked List}{lstlisting.16}{}}
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {16}Two-node linked list construction.}{29}{}\protected@file@percent }
+\newlabel{thm:twonode}{{9.9}{30}{Two-Node Singly-Linked List}{theorem.9.9}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {9.12}Three-Node Doubly-Linked List}{30}{}\protected@file@percent }
+\newlabel{sec:doublylinked}{{9.12}{30}{Three-Node Doubly-Linked List}{subsection.9.12}{}}
+\@writefile{toc}{\contentsline {paragraph}{Unsafe C source.}{30}{}\protected@file@percent }
+\newlabel{lst:dll-c}{{17}{30}{Unsafe C source.}{lstlisting.17}{}}
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {17}Three-node doubly-linked list construction in unsafe C.}{30}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Equivalent unsafe Rust source.}{31}{}\protected@file@percent }
+\newlabel{lst:dll-rust}{{18}{31}{Equivalent unsafe Rust source.}{lstlisting.18}{}}
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {18}Three-node doubly-linked list construction in unsafe Rust.}{31}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Lean~4 IR encoding (verified).}{31}{}\protected@file@percent }
+\newlabel{lst:doublylinked}{{19}{31}{Lean~4 IR encoding (verified).}{lstlisting.19}{}}
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {19}Three-node doubly-linked list construction (12 IR statements).}{31}{}\protected@file@percent }
+\newlabel{thm:doublylinked}{{9.10}{31}{Lean~4 IR encoding (verified).}{theorem.9.10}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {9.13}Seven-Node Balanced Binary Search Tree}{32}{}\protected@file@percent }
+\newlabel{sec:bst}{{9.13}{32}{Seven-Node Balanced Binary Search Tree}{subsection.9.13}{}}
+\@writefile{toc}{\contentsline {paragraph}{Tree shape.}{32}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Unsafe C source.}{32}{}\protected@file@percent }
+\newlabel{lst:bst-c}{{20}{32}{Unsafe C source.}{lstlisting.20}{}}
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {20}Seven-node BST construction in unsafe C.}{32}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Equivalent unsafe Rust source.}{33}{}\protected@file@percent }
+\newlabel{lst:bst-rust}{{21}{33}{Equivalent unsafe Rust source.}{lstlisting.21}{}}
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {21}Seven-node BST construction in unsafe Rust.}{33}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Lean~4 IR encoding (verified).}{33}{}\protected@file@percent }
+\newlabel{lst:bst-ir}{{22}{33}{Lean~4 IR encoding (verified).}{lstlisting.22}{}}
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {22}Seven-node BST in IR (excerpt; full text in \texttt  {TheoremProver/Examples.lean}).}{33}{}\protected@file@percent }
+\newlabel{thm:bst}{{9.11}{34}{Lean~4 IR encoding (verified).}{theorem.9.11}{}}
+\@writefile{toc}{\contentsline {paragraph}{What this example shows.}{34}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {9.14}Capstone: A Verified Bump Allocator}{34}{}\protected@file@percent }
+\newlabel{sec:bump-allocator}{{9.14}{34}{Capstone: A Verified Bump Allocator}{subsection.9.14}{}}
+\@writefile{toc}{\contentsline {paragraph}{Design.}{34}{}\protected@file@percent }
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {23}Bump allocator IR programs.}{35}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Theorems proved (sorry-free).}{35}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Why this case study matters.}{35}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Scope.}{35}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {9.15}Capstones for Byte-Level Bulk Transfer and Multi-Block Read-Back}{36}{}\protected@file@percent }
+\newlabel{sec:capstones-bulk-multiblock}{{9.15}{36}{Capstones for Byte-Level Bulk Transfer and Multi-Block Read-Back}{subsection.9.15}{}}
+\@writefile{toc}{\contentsline {paragraph}{Verified \texttt  {memcpy} (\texttt  {LeanMVerify/Memcpy.lean}).}{36}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Verified two-cell multi-block read-back (\texttt  {LeanMVerify/LinkedList.lean}).}{36}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Pointer-chasing extension (deferred).}{36}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {9.16}Source-Language Traceability: Tier-1 POC of a Practical Pipeline}{36}{}\protected@file@percent }
+\newlabel{sec:tier1-pipeline}{{9.16}{36}{Source-Language Traceability: Tier-1 POC of a Practical Pipeline}{subsection.9.16}{}}
+\@writefile{toc}{\contentsline {paragraph}{Tier-1 status.}{36}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Tier-1 source-language traceability. Each pair of Rust and C files in \texttt  {examples/} is hand-translated to the cited Lean IR theorem. All ten source files compile under stable \texttt  {rustc --edition=2021} and \texttt  {clang -std=c11}; the smoke test is \texttt  {examples/build-demos.sh}.}}{37}{}\protected@file@percent }
+\newlabel{tab:traceability}{{3}{37}{Source-Language Traceability: Tier-1 POC of a Practical Pipeline}{table.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {9.17}Discussion}{37}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {10}Evaluation}{38}{}\protected@file@percent }
+\newlabel{sec:evaluation}{{10}{38}{Evaluation}{section.10}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {10.1}Evaluation Inventory}{38}{}\protected@file@percent }
+\newlabel{sec:eval-inventory}{{10.1}{38}{Evaluation Inventory}{subsection.10.1}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Consolidated inventory of verified artefacts. ``Stateful'' = the case study exercises a read after a prior write to the same address (i.e.\ uses the typed-load round-trip lemma). ``Source-traced'' = the case study has a matching \texttt  {.rs} and \texttt  {.c} file in \texttt  {examples/} with a comment-annotated IR encoding.}}{38}{}\protected@file@percent }
+\newlabel{tab:inventory}{{4}{38}{Evaluation Inventory}{table.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {10.2}Development Statistics}{38}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{The role of \texttt  {native\_decide}.}{38}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces LeanMVerify development statistics by layer (TOPLAS submission state). Theorem counts include all named \texttt  {theorem} and \texttt  {lemma} declarations (public and \texttt  {private}). Admit count is zero: every theorem is kernel-checked.}}{39}{}\protected@file@percent }
+\newlabel{tab:devstats}{{5}{39}{Development Statistics}{table.5}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Build-time and automation metrics (MacBook Air M2, Lean 4.30.0 / Lake 5.0.0). ``Cached incremental rebuild'' is from a no-change re-run; full builds amortise the Mathlib dependency cost on first checkout. \texttt  {native\_decide} is the only proof-checking tactic that runs outside the Lean kernel; each invocation is on a closed Boolean computation over the abstract interpreter.}}{39}{}\protected@file@percent }
+\newlabel{tab:buildmetrics}{{6}{39}{Development Statistics}{table.6}{}}
+\citation{deamorim2018memory}
+\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces End-to-end verified programs. ``Correctness'' = functional Hoare triple; ``Safety'' = no-UB certificate from abstract interpreter. ``Ann.'' = user-supplied annotations (loop invariants, abstract environments).}}{40}{}\protected@file@percent }
+\newlabel{tab:programs}{{7}{40}{Verified Programs}{table.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {10.3}Verified Programs}{40}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {10.4}Coverage Matrix}{40}{}\protected@file@percent }
+\newlabel{sec:coverage-matrix}{{10.4}{40}{Coverage Matrix}{subsection.10.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {10.5}The \texttt  {MemorySafe} Predicate and the End-to-End Theorem}{40}{}\protected@file@percent }
+\newlabel{sec:memory-safety}{{10.5}{40}{The \texttt  {MemorySafe} Predicate and the End-to-End Theorem}{subsection.10.5}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces Coverage matrix. ``$\bullet $'' = case study exercises the mechanism. ``--'' = mechanism not applicable.}}{41}{}\protected@file@percent }
+\newlabel{tab:coverage}{{8}{41}{Coverage Matrix}{table.8}{}}
+\newlabel{thm:e2e-master}{{10.1}{41}{The \texttt  {MemorySafe} Predicate and the End-to-End Theorem}{theorem.10.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {10.6}Build Reproducibility}{42}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {10.7}Sorry Audit}{42}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Proof structure of the formerly admitted \texttt  {decodeNat\_encodeNat}.}{42}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {9}{\ignorespaces Sorry-audit history. All eleven originally admitted lemmas are now proved; the artefact is admit-free.}}{43}{}\protected@file@percent }
+\newlabel{tab:sorry}{{9}{43}{Sorry Audit}{table.9}{}}
+\@writefile{toc}{\contentsline {paragraph}{Three distinct notions of ``load-after-store''.}{43}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Status of the foundational claims.}{43}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {10}{\ignorespaces Proof effort per verified program. ``Proof LOC'' is the number of source lines between the \texttt  {theorem} header and its next \texttt  {theorem}/\texttt  {end} sibling in the relevant Lean file (counted by \texttt  {awk}; no tactic-step estimates). ``User annotations'' = loop invariants, abstract environments, or explicit witnesses that must be supplied by the verifier; ``none'' means the proof closes from the statement alone modulo our standard tactic library.}}{44}{}\protected@file@percent }
+\newlabel{tab:effort}{{10}{44}{Proof Effort and Annotation Burden}{table.10}{}}
+\@writefile{toc}{\contentsline {paragraph}{Read-back round-trip lemmas.}{44}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {10.8}Proof Effort and Annotation Burden}{44}{}\protected@file@percent }
+\newlabel{sec:effort}{{10.8}{44}{Proof Effort and Annotation Burden}{subsection.10.8}{}}
+\citation{appel2014vst}
+\citation{jacobs2011verifast}
+\@writefile{toc}{\contentsline {paragraph}{What the integration buys.}{45}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Comparison with VST and VeriFast.}{45}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {10.9}Lessons Learned from Lean~4.30}{45}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Nested struct literals in \texttt  {have} annotations.}{45}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{\texttt  {simp} and struct field access.}{45}{}\protected@file@percent }
+\citation{lean4lean2024}
+\@writefile{toc}{\contentsline {paragraph}{\texttt  {unfold} vs \texttt  {simp} for match reduction.}{46}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Reversed \texttt  {Membership} class.}{46}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {10.10}Threats to Validity}{46}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Scalability.}{46}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Annotation burden.}{46}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Abstract interpreter completeness.}{46}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Lean version stability.}{46}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {10.11}Trust Base}{46}{}\protected@file@percent }
+\newlabel{sec:trust-base}{{10.11}{46}{Trust Base}{subsection.10.11}{}}
+\@writefile{toc}{\contentsline {paragraph}{Proof checker (kernel).}{46}{}\protected@file@percent }
+\citation{lean4lean2024}
+\@writefile{toc}{\contentsline {paragraph}{Certificate-production path.}{47}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Mitigations.}{47}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {10.12}Scope and Limitations}{47}{}\protected@file@percent }
+\newlabel{sec:scope-limits}{{10.12}{47}{Scope and Limitations}{subsection.10.12}{}}
+\@writefile{toc}{\contentsline {paragraph}{Read-after-write.}{47}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Layer integration.}{48}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Abstract-interpreter coverage.}{48}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Evaluation scale.}{48}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Integer-to-pointer casts are intentionally out of scope.}{48}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Novelty.}{48}{}\protected@file@percent }
+\citation{jourdan2015compcert}
+\@writefile{toc}{\contentsline {paragraph}{Admit-free status.}{49}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {10.13}Threats to Validity and the False-Assurance Risk}{49}{}\protected@file@percent }
+\newlabel{sec:false-assurance}{{10.13}{49}{Threats to Validity and the False-Assurance Risk}{subsection.10.13}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {11}Related Work}{49}{}\protected@file@percent }
+\newlabel{sec:related}{{11}{49}{Related Work}{section.11}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {11.1}Feature Comparison}{49}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{What the tables show.}{49}{}\protected@file@percent }
+\citation{leroy2009compcert}
+\citation{leroy2008memory}
+\citation{jung2018iris}
+\citation{jacobs2011verifast}
+\citation{astrauskas2019prusti}
+\citation{creusot2022}
+\citation{aeneas2022}
+\citation{flux2022}
+\@writefile{toc}{\contentsline {subsection}{\numberline {11.2}Related Systems}{50}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{CompCert.}{50}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Iris and HeapLang.}{50}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{VeriFast and Foundational VeriFast.}{50}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Prusti and Creusot.}{50}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Aeneas.}{50}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Flux.}{50}{}\protected@file@percent }
+\citation{omnisemantics2023}
+\citation{mezzo2016}
+\citation{obsidian2020}
+\citation{manifest-security}
+\citation{gillianrust2025}
+\@writefile{toc}{\contentsline {paragraph}{Omnisemantics.}{51}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Mezzo.}{51}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Obsidian.}{51}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Manifest security.}{51}{}\protected@file@percent }
+\citation{cruxmir2024}
+\citation{lattuada2023verus}
+\citation{memarian2019cerberus}
+\citation{jung2018rustbelt}
+\citation{gaeher2024refinedrust}
+\citation{erbsen2021bedrock2}
+\@writefile{toc}{\contentsline {paragraph}{Gillian-Rust.}{52}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Crux-MIR.}{52}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Verus.}{52}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Cerberus.}{52}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{RustBelt.}{52}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{RefinedRust.}{52}{}\protected@file@percent }
+\citation{appel2014vst}
+\citation{cuoq2012framac}
+\citation{jourdan2015compcert}
+\citation{mathlib2020}
+\citation{lnsym2024}
+\citation{lean4lean2024}
+\citation{clean2024}
+\citation{irislean2025}
+\@writefile{toc}{\contentsline {paragraph}{Bedrock2.}{53}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{VST and Frama-C.}{53}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Abstract interpretation in proof assistants.}{53}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{The emerging Lean~4 systems-verification ecosystem.}{53}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {12}Conclusion}{54}{}\protected@file@percent }
+\newlabel{sec:conclusion}{{12}{54}{Conclusion}{section.12}{}}
+\@writefile{toc}{\contentsline {paragraph}{What is now validated.}{54}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{What is not yet validated.}{54}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Open follow-on work, in priority order.}{54}{}\protected@file@percent }
+\bibdata{references}
+\bibcite{clean2024}{{1}{2024}{{Ahuja}}{{}}}
+\bibcite{appel2014vst}{{2}{2014}{{Appel}}{{}}}
+\bibcite{astrauskas2019prusti}{{3}{2019}{{Astrauskas et~al.}}{{Astrauskas, M{\"{u}}ller, Poli, and Summers}}}
+\bibcite{lnsym2024}{{4}{2024}{{AWS}}{{}}}
+\bibcite{mezzo2016}{{5}{2016}{{Balabonski et~al.}}{{Balabonski, Pottier, and Protzenko}}}
+\bibcite{compcerts2015}{{6}{2015}{{Besson et~al.}}{{Besson, Blazy, and Wilke}}}
+\bibcite{lean4lean2024}{{7}{2024}{{Carneiro and {Lean4Lean Contributors}}}{{}}}
+\bibcite{chaieb2006proof}{{8}{2006}{{Chaieb}}{{}}}
+\bibcite{omnisemantics2023}{{9}{2023}{{Charguéraud et~al.}}{{Charguéraud, Chlipala, Erbsen, Gruetter, Joaquin, and Pottier}}}
+\bibcite{manifest-security}{{10}{2006}{{Chong et~al.}}{{Chong, Myers, Foster, Zheng, Zdancewic, Pierce, Clarkson, et~al.}}}
+\bibcite{obsidian2020}{{11}{2020}{{Coblenz et~al.}}{{Coblenz, Aldrich, Myers, and Sunshine}}}
+\bibcite{cousot1977ai}{{12}{1977}{{Cousot and Cousot}}{{}}}
+\bibcite{cuoq2012framac}{{13}{2012}{{Cuoq et~al.}}{{Cuoq, Kirchner, Kosmatov, Prevosto, Signoles, and Yakobowski}}}
+\bibcite{deamorim2018memory}{{14}{2018}{{de~Amorim et~al.}}{{de~Amorim, Hriţcu, and Pierce}}}
+\bibcite{irislean2025}{{15}{2025}{{de~Medeiros et~al.}}{{de~Medeiros, K{\"{o}}nig, and {iris-lean contributors}}}}
+\citation{jung2018iris}
+\bibcite{moura2021lean4}{{16}{2021}{{de~Moura and Ullrich}}{{}}}
+\bibcite{creusot2022}{{17}{2022}{{Denis et~al.}}{{Denis, Jourdan, and March{\'{e}}}}}
+\bibcite{dijkstra1975wp}{{18}{1975}{{Dijkstra}}{{}}}
+\bibcite{erbsen2021bedrock2}{{19}{2021}{{Erbsen et~al.}}{{Erbsen, Gruetter, Choi, Wood, and Chlipala}}}
+\bibcite{vip2022}{{20}{2022}{{Ferraiuolo et~al.}}{{Ferraiuolo, Freund, and Brookes}}}
+\bibcite{gaeher2024refinedrust}{{21}{2024}{{G{\"{a}}her et~al.}}{{G{\"{a}}her, Sammler, Jung, Krebbers, and Dreyer}}}
+\bibcite{cruxmir2024}{{22}{2024}{{Galois, Inc.\ Crux Team}}{{}}}
+\bibcite{aeneas2022}{{23}{2022}{{Ho and Protzenko}}{{}}}
+\bibcite{hoare1969axiomatic}{{24}{1969}{{Hoare}}{{}}}
+\bibcite{jacobs2011verifast}{{25}{2011}{{Jacobs et~al.}}{{Jacobs, Smans, Philippaerts, Vogels, Penninckx, and Piessens}}}
+\bibcite{jourdan2015compcert}{{26}{2015}{{Jourdan et~al.}}{{Jourdan, Jourdan, Leroy, and Logozzo}}}
+\bibcite{jung2018rustbelt}{{27}{2018{a}}{{Jung et~al.}}{{Jung, Jourdan, Krebbers, and Dreyer}}}
+\bibcite{jung2018iris}{{28}{2018{b}}{{Jung et~al.}}{{Jung, Krebbers, Jourdan, Bizjak, Birkedal, and Dreyer}}}
+\bibcite{lattuada2023verus}{{29}{2023}{{Lattuada et~al.}}{{Lattuada, Hance, Cho, Brun, Subasinghe, Zhou, Howell, Parno, and Hawblitzel}}}
+\bibcite{flux2022}{{30}{2023}{{Lehmann et~al.}}{{Lehmann, Geller, Vazou, and Jhala}}}
+\bibcite{leroy2009compcert}{{31}{2009}{{Leroy}}{{}}}
+\bibcite{leroy2008memory}{{32}{2008}{{Leroy and Blazy}}{{}}}
+\bibcite{memarian2019cerberus}{{33}{2019}{{Memarian et~al.}}{{Memarian, Gomes, Davis, Kell, Richardson, Watson, and Sewell}}}
+\bibcite{ohearn2019separation}{{34}{2019}{{O'Hearn}}{{}}}
+\bibcite{reynolds2002separation}{{35}{2002}{{Reynolds}}{{}}}
+\bibcite{llvm-mm}{{36}{}{{The LLVM Project}}{{}}}
+\bibcite{mathlib2020}{{37}{2020}{{The mathlib Community}}{{}}}
+\bibcite{rust2023mir}{{38}{2023}{{The Rust Reference}}{{}}}
+\bibcite{gillianrust2025}{{39}{2025}{{Élie Ayoun et~al.}}{{Élie Ayoun, Maksimovi{\'{c}}, and Gardner}}}
+\@writefile{toc}{\contentsline {section}{\numberline {A}Reproducibility Appendix}{58}{}\protected@file@percent }
+\newlabel{appendix:repro}{{A}{58}{Reproducibility Appendix}{section.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {A.1}Artefact location, license, and identifier}{58}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {A.2}Build environment}{58}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {A.3}Reproduction}{59}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {A.4}Expected output}{59}{}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces LeanMVerify layer architecture and integration overview. Solid arrows show import / builds-on dependencies between the five core layers (bottom to top: Memory, SepLogic, IR, Analyser, TheoremProver). \emph  {Dashed} arrows show cross-layer \emph  {bridges}: \texttt  {HProp.lift} embeds SepLogic predicates into IR \texttt  {State} preconditions, allowing \texttt  {IRTriple}-flavoured proofs to consume SepLogic points-to assertions. The two \emph  {dashed-outline} boxes (top and bottom) are the integration components added on top of the five core layers: the \texttt  {MemorySafe} predicate (end-to-end safety target) and the SepLogic--IR bridge. The MIR connector (\S  \ref {sec:mir}) bridges Layer~3 and an external Rust front-end (omitted for clarity). Visual meaning here does not depend on colour alone: every distinction is also encoded by line style (solid vs.\ dashed) and box position.}}{60}{}\protected@file@percent }
+\newlabel{fig:architecture}{{1}{60}{Design Philosophy}{figure.1}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {11}{\ignorespaces Idealizations in the LeanMVerify formal model and the verification gaps they leave open. ``Closing path'' names a concrete extension; estimated effort assumes one focused proof sprint per item.}}{61}{}\protected@file@percent }
+\newlabel{tab:false-assurance}{{11}{61}{Threats to Validity and the False-Assurance Risk}{table.11}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {12}{\ignorespaces Comparison with kernel-checked foundational frameworks. Entries name the property's status in each system, not a value judgement. ``--'' means the dimension does not apply to that system (e.g.\ CompCert has no Hoare logic because it is a compiler, not a program verifier). Every row is justified in the body text of \S  \ref {sec:related} below.}}{62}{}\protected@file@percent }
+\newlabel{tab:comparison-kernel}{{12}{62}{Feature Comparison}{table.12}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {13}{\ignorespaces Comparison with automated verification tools targeting similar fragments. ``Trust base'' lists the components a deployment must trust for soundness; ``Discharge style'' is the principal proof-checking mechanism. We intentionally avoid \text  {$\mathsurround \z@ \mathchar "458$}/$\times $ scoring on capability rows because the systems differ in target language and proof obligation; each cell describes the system in its own terms.}}{62}{}\protected@file@percent }
+\newlabel{tab:comparison-tools}{{13}{62}{Feature Comparison}{table.13}{}}
+\gdef \@abspage@last{62}

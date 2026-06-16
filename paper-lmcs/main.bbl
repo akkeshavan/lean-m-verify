@@ -1,0 +1,330 @@
+\begin{thebibliography}{39}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Ahuja(2024)]{clean2024}
+Riyaz Ahuja.
+\newblock {cLean}: A verified domain-specific language for {GPU} kernel
+  programming in {Lean}~4.
+\newblock Technical report (non-archival), 2024.
+\newblock Non-archival; cited for ecosystem context.
+
+\bibitem[Appel(2014)]{appel2014vst}
+Andrew~W. Appel.
+\newblock \emph{Program Logics for Certified Compilers}.
+\newblock Cambridge University Press, 2014.
+\newblock \doi{10.1017/CBO9781107256552}.
+
+\bibitem[Astrauskas et~al.(2019)Astrauskas, M{\"{u}}ller, Poli, and
+  Summers]{astrauskas2019prusti}
+Vytautas Astrauskas, Peter M{\"{u}}ller, Federico Poli, and Alexander~J.
+  Summers.
+\newblock Leveraging {Rust} types for modular specification and verification.
+\newblock In \emph{Proceedings of the {ACM} on Programming Languages
+  ({OOPSLA})}, volume~3, pages 147:1--147:30, 2019.
+\newblock \doi{10.1145/3360573}.
+
+\bibitem[{AWS}(2024)]{lnsym2024}
+{AWS}.
+\newblock {LNSym}: A lean~4 framework for symbolic simulation of {ARM}
+  programs.
+\newblock Open-source project, 2024.
+\newblock URL \url{https://github.com/leanprover/LNSym}.
+\newblock Public source code release; no archival publication.
+
+\bibitem[Balabonski et~al.(2016)Balabonski, Pottier, and Protzenko]{mezzo2016}
+Thibaut Balabonski, François Pottier, and Jonathan Protzenko.
+\newblock The design and formalization of {Mezzo}, a permission-based
+  programming language.
+\newblock \emph{{ACM} Transactions on Programming Languages and Systems
+  ({TOPLAS})}, 38\penalty0 (4):\penalty0 14:1--14:94, 2016.
+\newblock \doi{10.1145/2837022}.
+
+\bibitem[Besson et~al.(2015)Besson, Blazy, and Wilke]{compcerts2015}
+Frédéric Besson, Sandrine Blazy, and Pierre Wilke.
+\newblock {CompCertS}: A memory-aware verified {C} compiler using a pointer as
+  integer semantics.
+\newblock In \emph{Proceedings of the 6th International Conference on
+  Interactive Theorem Proving (ITP)}, volume 9236 of \emph{Lecture Notes in
+  Computer Science}, pages 85--101, 2015.
+\newblock \doi{10.1007/978-3-319-22102-1_6}.
+
+\bibitem[Carneiro and {Lean4Lean Contributors}(2024)]{lean4lean2024}
+Mario Carneiro and {Lean4Lean Contributors}.
+\newblock {Lean4Lean}: A verified {Lean~4} kernel in {Lean~4}.
+\newblock Preprint / project page, 2024.
+\newblock URL \url{https://github.com/digama0/lean4lean}.
+\newblock Mechanizes a Lean~4 type-checking kernel inside Lean~4. Relevant to
+  narrowing the trusted base of kernel-checked proofs from a black-box Lean~4
+  kernel to a mechanically verified one.
+
+\bibitem[Chaieb(2006)]{chaieb2006proof}
+Amine Chaieb.
+\newblock Proof-producing program analysis.
+\newblock In \emph{Proceedings of the 3rd International Colloquium on
+  Theoretical Aspects of Computing ({ICTAC})}, pages 287--301, 2006.
+\newblock \doi{10.1007/11921240\_20}.
+
+\bibitem[Charguéraud et~al.(2023)Charguéraud, Chlipala, Erbsen, Gruetter,
+  Joaquin, and Pottier]{omnisemantics2023}
+Arthur Charguéraud, Adam Chlipala, Andres Erbsen, Samuel Gruetter, Andres
+  Joaquin, and François Pottier.
+\newblock Omnisemantics: Smooth handling of nondeterminism.
+\newblock \emph{{ACM} Transactions on Programming Languages and Systems
+  ({TOPLAS})}, 45\penalty0 (1):\penalty0 1:1--1:43, 2023.
+\newblock \doi{10.1145/3561336}.
+
+\bibitem[Chong et~al.(2006)Chong, Myers, Foster, Zheng, Zdancewic, Pierce,
+  Clarkson, et~al.]{manifest-security}
+Stephen Chong, Andrew~C. Myers, Nate Foster, Lantian Zheng, Steve Zdancewic,
+  Benjamin~C. Pierce, Michael~R. Clarkson, et~al.
+\newblock Manifest security for distributed information.
+\newblock NSF proposal / position paper, 2006.
+\newblock Articulates the goal of making safety/security policies mechanically
+  verifiable down to executables.
+
+\bibitem[Coblenz et~al.(2020)Coblenz, Aldrich, Myers, and
+  Sunshine]{obsidian2020}
+Michael Coblenz, Jonathan Aldrich, Brad~A. Myers, and Joshua Sunshine.
+\newblock {Obsidian}: Typestate and assets for safer blockchain programming.
+\newblock In \emph{{ACM} Transactions on Programming Languages and Systems
+  ({TOPLAS})}, 2020.
+\newblock \doi{10.1145/3417516}.
+
+\bibitem[Cousot and Cousot(1977)]{cousot1977ai}
+Patrick Cousot and Radhia Cousot.
+\newblock Abstract interpretation: A unified lattice model for static analysis
+  of programs by construction or approximation of fixpoints.
+\newblock In \emph{Proceedings of the 4th {ACM} Symposium on Principles of
+  Programming Languages ({POPL})}, pages 238--252, 1977.
+\newblock \doi{10.1145/512950.512973}.
+
+\bibitem[Cuoq et~al.(2012)Cuoq, Kirchner, Kosmatov, Prevosto, Signoles, and
+  Yakobowski]{cuoq2012framac}
+Pascal Cuoq, Florent Kirchner, Nikolai Kosmatov, Virgile Prevosto, Julien
+  Signoles, and Boris Yakobowski.
+\newblock {Frama-C}: A software analysis perspective.
+\newblock In \emph{Proceedings of the 10th International Conference on Software
+  Engineering and Formal Methods ({SEFM})}, volume 7504 of \emph{Lecture Notes
+  in Computer Science}, pages 233--247, 2012.
+\newblock \doi{10.1007/978-3-642-33826-7_16}.
+
+\bibitem[de~Amorim et~al.(2018)de~Amorim, Hriţcu, and
+  Pierce]{deamorim2018memory}
+Arthur~Azevedo de~Amorim, Cătălin Hriţcu, and Benjamin~C. Pierce.
+\newblock The meaning of memory safety.
+\newblock In \emph{Proceedings of the 7th International Conference on
+  Principles of Security and Trust ({POST})}, pages 79--105, 2018.
+\newblock \doi{10.1007/978-3-319-89722-6\_4}.
+
+\bibitem[de~Medeiros et~al.(2025)de~Medeiros, K{\"{o}}nig, and {iris-lean
+  contributors}]{irislean2025}
+Markus de~Medeiros, Lars K{\"{o}}nig, and {iris-lean contributors}.
+\newblock {iris-lean}: A {Lean}~4 port of {Iris}, a higher-order concurrent
+  separation logic framework.
+\newblock GitHub repository (in-progress port), 2025.
+\newblock URL \url{https://github.com/leanprover-community/iris-lean}.
+\newblock Non-archival; an active community port of the
+  Iris~\cite{jung2018iris} separation-logic framework from Coq to Lean~4.
+
+\bibitem[de~Moura and Ullrich(2021)]{moura2021lean4}
+Leonardo de~Moura and Sebastian Ullrich.
+\newblock The {Lean~4} theorem prover and programming language.
+\newblock In \emph{Proceedings of the 28th International Conference on
+  Automated Deduction ({CADE})}, volume 12699 of \emph{Lecture Notes in
+  Computer Science}, pages 625--635, 2021.
+\newblock \doi{10.1007/978-3-030-79876-5_37}.
+
+\bibitem[Denis et~al.(2022)Denis, Jourdan, and March{\'{e}}]{creusot2022}
+Xavier Denis, Jacques-Henri Jourdan, and Claude March{\'{e}}.
+\newblock Creusot: A foundational tool for the deductive verification of {Rust}
+  programs.
+\newblock In \emph{Proceedings of the 14th International Conference on Formal
+  Engineering Methods ({ICFEM})}, volume 13478 of \emph{Lecture Notes in
+  Computer Science}, pages 90--105, 2022.
+\newblock \doi{10.1007/978-3-031-17244-1_6}.
+
+\bibitem[Dijkstra(1975)]{dijkstra1975wp}
+Edsger~W. Dijkstra.
+\newblock Guarded commands, nondeterminacy and formal derivation of programs.
+\newblock volume~18, pages 453--457, 1975.
+\newblock \doi{10.1145/360933.360975}.
+
+\bibitem[Erbsen et~al.(2021)Erbsen, Gruetter, Choi, Wood, and
+  Chlipala]{erbsen2021bedrock2}
+Andres Erbsen, Samuel Gruetter, Joonwon Choi, Clark Wood, and Adam Chlipala.
+\newblock Integration verification across software and hardware for a simple
+  embedded system.
+\newblock In \emph{Proceedings of the 42nd {ACM} {SIGPLAN} Conference on
+  Programming Language Design and Implementation ({PLDI})}, pages 604--619,
+  2021.
+\newblock \doi{10.1145/3453483.3454065}.
+
+\bibitem[Ferraiuolo et~al.(2022)Ferraiuolo, Freund, and Brookes]{vip2022}
+Andrew Ferraiuolo, Stephen~N. Freund, and Stephen Brookes.
+\newblock {VIP}: Verifying real-world c idioms with integer-pointer casts.
+\newblock In \emph{Proceedings of the {ACM} on Programming Languages (POPL)},
+  2022.
+\newblock \doi{10.1145/3498672}.
+
+\bibitem[G{\"{a}}her et~al.(2024)G{\"{a}}her, Sammler, Jung, Krebbers, and
+  Dreyer]{gaeher2024refinedrust}
+Lennard G{\"{a}}her, Michael Sammler, Ralf Jung, Robbert Krebbers, and Derek
+  Dreyer.
+\newblock {RefinedRust}: A type system for high-assurance verification of
+  {Rust} programs.
+\newblock In \emph{Proceedings of the {ACM} on Programming Languages ({PLDI})},
+  volume~8, pages 1115--1139, 2024.
+\newblock \doi{10.1145/3656422}.
+
+\bibitem[{Galois, Inc.\ Crux Team}(2024)]{cruxmir2024}
+{Galois, Inc.\ Crux Team}.
+\newblock {Crux-MIR}: Symbolic execution and verification for safe and unsafe
+  {Rust}.
+\newblock Project page and technical reports; archival publications cited at
+  \url{https://github.com/GaloisInc/crucible}, 2024.
+\newblock Used to verify components of the Ring cryptographic library,
+  including SHA-1 and SHA-2 implementations.
+
+\bibitem[Ho and Protzenko(2022)]{aeneas2022}
+Son Ho and Jonathan Protzenko.
+\newblock {Aeneas}: {Rust} verification by functional translation.
+\newblock In \emph{Proc.\ ACM Program.\ Lang.\ (ICFP)}, pages 116:1--116:31,
+  2022.
+\newblock \doi{10.1145/3547647}.
+
+\bibitem[Hoare(1969)]{hoare1969axiomatic}
+C.~A.~R. Hoare.
+\newblock An axiomatic basis for computer programming.
+\newblock \emph{Communications of the {ACM}}, 12\penalty0 (10):\penalty0
+  576--580, 1969.
+\newblock \doi{10.1145/363235.363259}.
+
+\bibitem[Jacobs et~al.(2011)Jacobs, Smans, Philippaerts, Vogels, Penninckx, and
+  Piessens]{jacobs2011verifast}
+Bart Jacobs, Jan Smans, Pieter Philippaerts, Fr{\'{e}}d{\'{e}}ric Vogels,
+  Willem Penninckx, and Frank Piessens.
+\newblock {VeriFast}: A powerful, sound, predictable, fast verifier for {C} and
+  {Java}.
+\newblock In \emph{Proceedings of the 3rd {NASA} Formal Methods Symposium
+  ({NFM})}, volume 6617 of \emph{Lecture Notes in Computer Science}, pages
+  41--55, 2011.
+\newblock \doi{10.1007/978-3-642-20398-5_3}.
+
+\bibitem[Jourdan et~al.(2015)Jourdan, Jourdan, Leroy, and
+  Logozzo]{jourdan2015compcert}
+Vincent Jourdan, Jan-Henri Jourdan, Xavier Leroy, and Francesco Logozzo.
+\newblock A formally-verified {C} static analyzer.
+\newblock In \emph{Proceedings of the 42nd Annual {ACM} Symposium on Principles
+  of Programming Languages ({POPL})}, pages 247--259, 2015.
+\newblock \doi{10.1145/2676726.2676749}.
+
+\bibitem[Jung et~al.(2018{\natexlab{a}})Jung, Jourdan, Krebbers, and
+  Dreyer]{jung2018rustbelt}
+Ralf Jung, Jacques-Henri Jourdan, Robbert Krebbers, and Derek Dreyer.
+\newblock {RustBelt}: Securing the foundations of the {Rust} programming
+  language.
+\newblock \emph{Proc. {ACM} Program. Lang.}, 2\penalty0 ({POPL}):\penalty0
+  66:1--66:34, 2018{\natexlab{a}}.
+\newblock \doi{10.1145/3158154}.
+
+\bibitem[Jung et~al.(2018{\natexlab{b}})Jung, Krebbers, Jourdan, Bizjak,
+  Birkedal, and Dreyer]{jung2018iris}
+Ralf Jung, Robbert Krebbers, Jacques-Henri Jourdan, Aleš Bizjak, Lars
+  Birkedal, and Derek Dreyer.
+\newblock {Iris} from the ground up: A modular foundation for higher-order
+  concurrent separation logic.
+\newblock volume~28, page e20, 2018{\natexlab{b}}.
+\newblock \doi{10.1017/S0956796818000151}.
+
+\bibitem[Lattuada et~al.(2023)Lattuada, Hance, Cho, Brun, Subasinghe, Zhou,
+  Howell, Parno, and Hawblitzel]{lattuada2023verus}
+Andrea Lattuada, Travis Hance, Chanhee Cho, Matthias Brun, Isitha Subasinghe,
+  Yi~Zhou, Jon Howell, Bryan Parno, and Chris Hawblitzel.
+\newblock {Verus}: Verifying {Rust} programs using linear ghost types.
+\newblock In \emph{Proc.\ ACM Program.\ Lang.\ (OOPSLA)}, 2023.
+\newblock \doi{10.1145/3586037}.
+
+\bibitem[Lehmann et~al.(2023)Lehmann, Geller, Vazou, and Jhala]{flux2022}
+Nico Lehmann, Adam Geller, Niki Vazou, and Ranjit Jhala.
+\newblock {Flux}: Liquid types for {Rust}.
+\newblock In \emph{Proc.\ ACM Program.\ Lang.\ (PLDI)}, pages 169:1--169:25,
+  2023.
+\newblock \doi{10.1145/3591283}.
+
+\bibitem[Leroy(2009)]{leroy2009compcert}
+Xavier Leroy.
+\newblock Formal verification of a realistic compiler.
+\newblock In \emph{Communications of the {ACM}}, volume~52, pages 107--115,
+  2009.
+\newblock \doi{10.1145/1538788.1538814}.
+
+\bibitem[Leroy and Blazy(2008)]{leroy2008memory}
+Xavier Leroy and Sandrine Blazy.
+\newblock Formal verification of a {C}-like memory model and its uses for
+  verifying program transformations.
+\newblock \emph{Journal of Automated Reasoning}, 41\penalty0 (1):\penalty0
+  1--31, 2008.
+\newblock \doi{10.1007/s10817-008-9099-0}.
+
+\bibitem[Memarian et~al.(2019)Memarian, Gomes, Davis, Kell, Richardson, Watson,
+  and Sewell]{memarian2019cerberus}
+Kayvan Memarian, Victor B.~F. Gomes, Brooks Davis, Stephen Kell, Alexander
+  Richardson, Robert N.~M. Watson, and Peter Sewell.
+\newblock Exploring {C} semantics and pointer provenance.
+\newblock In \emph{Proceedings of the 46th Annual {ACM} Symposium on Principles
+  of Programming Languages ({POPL})}, volume~3, pages 67:1--67:32, 2019.
+\newblock \doi{10.1145/3290380}.
+
+\bibitem[O'Hearn(2019)]{ohearn2019separation}
+Peter~W. O'Hearn.
+\newblock Separation logic.
+\newblock \emph{Communications of the {ACM}}, 62\penalty0 (2):\penalty0 86--95,
+  2019.
+\newblock \doi{10.1145/3211968}.
+
+\bibitem[Reynolds(2002)]{reynolds2002separation}
+John~C. Reynolds.
+\newblock Separation logic: A logic for shared mutable data structures.
+\newblock In \emph{Proceedings of the 17th Annual {IEEE} Symposium on Logic in
+  Computer Science ({LICS})}, pages 55--74, 2002.
+\newblock \doi{10.1109/LICS.2002.1029817}.
+
+\bibitem[{The LLVM Project}()]{llvm-mm}
+{The LLVM Project}.
+\newblock {LLVM} language reference: Memory model and metadata.
+\newblock
+  \url{https://llvm.org/docs/LangRef.html\#memory-model-for-concurrent-operations}.
+\newblock LLVM's memory model documentation covers TBAA, poison values, and
+  concurrent-memory semantics.
+
+\bibitem[{The mathlib Community}(2020)]{mathlib2020}
+{The mathlib Community}.
+\newblock The {Lean} mathematical library.
+\newblock In \emph{Proceedings of the 9th {ACM} {SIGPLAN} International
+  Conference on Certified Programs and Proofs ({CPP} 2020)}, pages 367--381,
+  2020.
+\newblock \doi{10.1145/3372885.3373824}.
+\newblock Original publication describes the Lean~3 mathlib; the Lean~4 port
+  (\texttt{mathlib4}) is a community-driven re-mechanisation tracked on the
+  \texttt{leanprover-community} GitHub organisation.
+
+\bibitem[{The Rust Reference}(2023)]{rust2023mir}
+{The Rust Reference}.
+\newblock The {MIR} ({Mid-level Intermediate Representation}), 2023.
+\newblock URL \url{https://rustc-dev-guide.rust-lang.org/mir/}.
+
+\bibitem[Élie Ayoun et~al.(2025)Élie Ayoun, Maksimovi{\'{c}}, and
+  Gardner]{gillianrust2025}
+Sacha Élie Ayoun, Petar Maksimovi{\'{c}}, and Philippa Gardner.
+\newblock A hybrid approach to semi-automated {Rust} verification
+  ({Gillian-Rust}).
+\newblock In \emph{Proceedings of the 46th {ACM} {SIGPLAN} Conference on
+  Programming Language Design and Implementation ({PLDI})}, 2025.
+\newblock Extends the Gillian symbolic-execution platform to unsafe Rust with
+  rich separation-logic reasoning at the safe/unsafe boundary.
+
+\end{thebibliography}

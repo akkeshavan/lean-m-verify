@@ -1,0 +1,135 @@
+%% ============================================================
+%%  §5  IR and Interpreter
+%% ============================================================
+
+\section{The IR and Fuelled Interpreter}
+\label{sec:ir}
+
+The intermediate representation (IR) is defined in
+\texttt{LeanMVerify/IR/Syntax.lean} and \texttt{IR/Semantics.lean}.
+It is a minimal imperative language — ``IMP with pointers'' — that
+is rich enough to model the unsafe fragment of Rust and C.
+
+\subsection{Values and Expressions}
+
+\begin{definition}[Val]
+Runtime values have three forms: \texttt{int\;n} ($n : \mathbb{Z}$),
+\texttt{ptr\;p} ($p : \texttt{Ptr}$), and \texttt{bool\;b}.
+\end{definition}
+
+\begin{definition}[VarEnv]
+$\texttt{VarEnv} = \texttt{String} \to \texttt{Option}\;\texttt{Val}$.
+\end{definition}
+
+Expressions are pure (no memory side effects):
+
+\begin{lstlisting}[language=Lean4,caption={IR expression syntax.}]
+inductive Expr where
+  | lit (n : Int)        | blit (b : Bool)      | null
+  | var (x : String)
+  | add (e1 e2 : Expr)   | sub (e1 e2 : Expr)
+  | mul (e1 e2 : Expr)   | div (e1 e2 : Expr)
+  | eq (e1 e2 : Expr)    | lt (e1 e2 : Expr)
+  | not (e : Expr)       | and (e1 e2 : Expr)
+  | ptrAdd (p : Expr) (offset : Expr)
+  | intToPtr (e : Expr)  | ptrToInt (e : Expr)
+\end{lstlisting}
+
+Expression evaluation (\texttt{evalExpr}) returns \texttt{MemResult\;Val},
+propagating type errors (e.g., adding a pointer to a boolean) as
+\texttt{err} and division by zero as \texttt{ub\;.divisionByZero}.
+
+\subsection{Statement Syntax}
+
+\begin{lstlisting}[language=Lean4,caption={IR statement syntax.}]
+inductive Stmt where
+  | skip
+  | assign  (x : String) (e : Expr)
+  | load    (x : String) (ptr : Expr) (n : Nat)
+  | store   (ptr : Expr) (val : Expr) (n : Nat)
+  | alloc   (x : String) (n : Expr)
+  | free    (ptr : Expr)
+  | seq     (s1 s2 : Stmt)
+  | ite     (cond : Expr) (s1 s2 : Stmt)
+  | while_  (cond : Expr) (body : Stmt)
+  | assert_ (cond : Expr)
+\end{lstlisting}
+
+Load and store carry an explicit byte count $n$ so that typed accesses
+(e.g., 4-byte \texttt{u32} reads) are modelled directly without committing
+to a fixed word size.
+
+\subsection{Execution Outcome}
+
+\begin{definition}[Outcome]
+$\texttt{Outcome} ::= \texttt{ok}\;s \mid \texttt{ub}\;k \mid \texttt{err}\;\mathit{msg} \mid \texttt{timeout}$.
+\end{definition}
+
+The \texttt{timeout} constructor is needed because \texttt{while\_} loops
+may not terminate; fuel exhaustion produces \texttt{timeout} rather than
+a false termination result.
+
+\subsection{Fuelled Interpreter}
+
+\begin{lstlisting}[language=Lean4,caption={Selected cases of the fuelled interpreter.}]
+def exec : Nat → State → Stmt → Outcome
+  | _, s, .skip       => .ok s
+  | _, s, .assign x e =>
+      liftMR (evalExpr s.env e) fun v => .ok (s.setVar x v)
+  | fuel, s, .seq s1 s2 =>
+      match exec fuel s s1 with
+      | .ok s' => exec fuel s' s2
+      | other  => other
+  | 0,     _s, .while_ _cond _body => .timeout
+  | n + 1,  s, .while_ cond body  =>
+      liftMR (evalExpr s.env cond) fun vc =>
+      match vc with
+      | .bool false => .ok s
+      | .bool true  =>
+          match exec n s body with
+          | .ok s' => exec n s' (.while_ cond body)
+          | other  => other
+      | _ => .err "while: condition must be boolean"
+\end{lstlisting}
+
+The interpreter is structurally recursive on the \texttt{fuel} argument.
+Lean's termination checker accepts it because \texttt{while\_} uses
+\texttt{n} (strictly smaller than \texttt{n + 1}) for recursive calls.
+
+\subsection{Big-Step Relation}
+
+\begin{definition}[BigStep]
+$\texttt{BigStep}\;s\;\mathit{stmt}\;\mathit{out} = \exists\;\mathit{fuel},\;
+ \texttt{exec}\;\mathit{fuel}\;s\;\mathit{stmt} = \mathit{out}$.
+\end{definition}
+
+This existential formulation hides the specific fuel value from client proofs,
+providing the standard ``there exists sufficient fuel'' semantics familiar
+from denotational treatments of non-termination.
+
+\subsection{Structural Lemmas}
+
+The following \texttt{@[simp]} lemmas fully characterize non-looping
+execution:
+
+\begin{align*}
+&\texttt{exec\_skip}:    && \texttt{exec}\;f\;s\;\texttt{skip} = \texttt{ok}\;s \\
+&\texttt{exec\_assign}:  && \texttt{exec}\;f\;s\;(x := e) = \texttt{liftMR}\;(\texttt{evalExpr}\;s.\mathit{env}\;e)\;(\lambda v \Rightarrow \texttt{ok}\;(s.\texttt{setVar}\;x\;v)) \\
+&\texttt{exec\_seq}:     && \texttt{exec}\;f\;s\;(s_1;s_2) = \texttt{match}\;\texttt{exec}\;f\;s\;s_1\;\texttt{with}\;\texttt{ok}\;s' \Rightarrow \texttt{exec}\;f\;s'\;s_2\;\ldots \\
+&\texttt{exec\_ite\_true}: && \texttt{evalExpr}\;s.\mathit{env}\;e = \texttt{ok}\;(\texttt{bool}\;\mathbf{true}) \Rightarrow \texttt{exec}\;f\;s\;(\texttt{ite}\;e\;t\;f') = \texttt{exec}\;f\;s\;t
+\end{align*}
+
+These lemmas are proved by \texttt{simp [exec]}, which unfolds the pattern-matching
+definition and closes goals by reflexivity.
+
+\subsection{Fuel Monotonicity}
+
+\begin{theorem}[\texttt{exec\_mono\_fuel}]
+If $\texttt{exec}\;\mathit{fuel}\;s\;\mathit{stmt} = o$ and $o \neq \texttt{timeout}$,
+then for all $\mathit{fuel'} \geq \mathit{fuel}$,
+$\texttt{exec}\;\mathit{fuel'}\;s\;\mathit{stmt} = o$.
+\end{theorem}
+
+This theorem allows client proofs to use any sufficient fuel.
+The proof proceeds by simultaneous induction on fuel and statement structure,
+with a one-step strengthening lemma as the key auxiliary.

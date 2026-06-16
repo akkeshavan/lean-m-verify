@@ -241,7 +241,7 @@ provenance-tagged byte memory model, a shallow separation logic, an
 IMP-with-pointers IR and fuelled operational semantics, a partial-
 correctness Hoare logic, and a proof-producing abstract interpreter
 whose current certified fragment covers expression-level undefined
-behaviour (\texttt{ub~.divisionByZero}); a modular pointer domain
+behaviour (\texttt{ub.divisionByZero}); a modular pointer domain
 additionally certifies selected \texttt{store} and \texttt{free}
 operations.  The framework's distinguishing contribution is
 \emph{theorem-level integration}: every cross-layer dependency is a
@@ -287,15 +287,13 @@ production verifier.  The artefact builds under a single
 \maketitle
 
 \begin{acks}
-All scientific contributions --- research design, theorem statements,
-proof strategies, architectural decisions, and conclusions --- are the
-author's own.  An AI coding assistant (Claude Code, Anthropic) was used
-to generate and test Lean~4 proof scripts and to polish the prose of
-this paper, under the author's direction at every step.  The author
+All scientific contributions---research design, theorem statements,
+proof strategies, architectural decisions, and conclusions---are the
+author's own.  An AI coding tool assisted with Lean~4 proof script
+development; all technical results were independently verified by the
+Lean~4 kernel (\texttt{lake build LeanMVerify}).  The author
 independently validated every technical claim, every cited reference,
-every theorem statement, and the prose itself.  No theorem in this
-paper is claimed without independent Lean kernel verification:
-\texttt{lake build LeanMVerify} is the sole reproducibility certificate.
+and every theorem statement.
 \end{acks}
 
 \paragraph{Scope of guarantees.}

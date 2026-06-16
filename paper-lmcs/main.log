@@ -1,0 +1,1338 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.5.17)  16 JUN 2026 11:21
+entering extended mode
+ restricted \write18 enabled.
+ %&-line parsing enabled.
+**main.tex
+(./main.tex
+LaTeX2e <2025-11-01>
+L3 programming layer <2026-01-19>
+(./lmcs.cls
+Document Class: lmcs 2024/06/01 Logical Methods in Computer Science (approximat
+ion)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2025/01/22 v1.4n Standard LaTeX document class
+(/usr/local/texlive/2026/texmf-dist/tex/latex/base/size11.clo
+File: size11.clo 2025/01/22 v1.4n Standard LaTeX file (size option)
+)
+\c@part=\count275
+\c@section=\count276
+\c@subsection=\count277
+\c@subsubsection=\count278
+\c@paragraph=\count279
+\c@subparagraph=\count280
+\c@figure=\count281
+\c@table=\count282
+\abovecaptionskip=\skip49
+\belowcaptionskip=\skip50
+\bibindent=\dimen148
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/geometry/geometry.sty
+Package: geometry 2026/03/07 v6.0 Page Geometry
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/graphics/keyval.sty
+Package: keyval 2022/05/29 v1.15 key=value parser (DPC)
+\KV@toks@=\toks17
+)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/iftex/ifvtex.sty
+Package: ifvtex 2019/10/25 v1.7 ifvtex legacy package. Use iftex instead.
+
+(/usr/local/texlive/2026/texmf-dist/tex/generic/iftex/iftex.sty
+Package: iftex 2024/12/12 v1.0g TeX engine tests
+))
+\Gm@cnth=\count283
+\Gm@cntv=\count284
+\c@Gm@tempcnt=\count285
+\Gm@bindingoffset=\dimen149
+\Gm@wd@mp=\dimen150
+\Gm@odd@mp=\dimen151
+\Gm@even@mp=\dimen152
+\Gm@layoutwidth=\dimen153
+\Gm@layoutheight=\dimen154
+\Gm@layouthoffset=\dimen155
+\Gm@layoutvoffset=\dimen156
+\Gm@dimlist=\toks18
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/amsmath/amsmath.sty
+Package: amsmath 2025/07/09 v2.17z AMS math features
+\@mathmargin=\skip51
+
+For additional information on amsmath, use the `?' option.
+(/usr/local/texlive/2026/texmf-dist/tex/latex/amsmath/amstext.sty
+Package: amstext 2024/11/17 v2.01 AMS text
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/amsmath/amsgen.sty
+File: amsgen.sty 1999/11/30 v2.0 generic functions
+\@emptytoks=\toks19
+\ex@=\dimen157
+))
+(/usr/local/texlive/2026/texmf-dist/tex/latex/amsmath/amsbsy.sty
+Package: amsbsy 1999/11/29 v1.2d Bold Symbols
+\pmbraise@=\dimen158
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/amsmath/amsopn.sty
+Package: amsopn 2022/04/08 v2.04 operator names
+)
+\inf@bad=\count286
+LaTeX Info: Redefining \frac on input line 233.
+\uproot@=\count287
+\leftroot@=\count288
+LaTeX Info: Redefining \overline on input line 398.
+LaTeX Info: Redefining \colon on input line 409.
+\classnum@=\count289
+\DOTSCASE@=\count290
+LaTeX Info: Redefining \ldots on input line 495.
+LaTeX Info: Redefining \dots on input line 498.
+LaTeX Info: Redefining \cdots on input line 619.
+\Mathstrutbox@=\box53
+\strutbox@=\box54
+LaTeX Info: Redefining \big on input line 721.
+LaTeX Info: Redefining \Big on input line 722.
+LaTeX Info: Redefining \bigg on input line 723.
+LaTeX Info: Redefining \Bigg on input line 724.
+\big@size=\dimen159
+LaTeX Font Info:    Redeclaring font encoding OML on input line 742.
+LaTeX Font Info:    Redeclaring font encoding OMS on input line 743.
+\macc@depth=\count291
+LaTeX Info: Redefining \bmod on input line 904.
+LaTeX Info: Redefining \pmod on input line 909.
+LaTeX Info: Redefining \smash on input line 939.
+LaTeX Info: Redefining \relbar on input line 969.
+LaTeX Info: Redefining \Relbar on input line 970.
+\c@MaxMatrixCols=\count292
+\dotsspace@=\muskip17
+\c@parentequation=\count293
+\dspbrk@lvl=\count294
+\tag@help=\toks20
+\row@=\count295
+\column@=\count296
+\maxfields@=\count297
+\andhelp@=\toks21
+\eqnshift@=\dimen160
+\alignsep@=\dimen161
+\tagshift@=\dimen162
+\tagwidth@=\dimen163
+\totwidth@=\dimen164
+\lineht@=\dimen165
+\@envbody=\toks22
+\multlinegap=\skip52
+\multlinetaggap=\skip53
+\mathdisplay@stack=\toks23
+LaTeX Info: Redefining \[ on input line 2950.
+LaTeX Info: Redefining \] on input line 2951.
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/amsfonts/amssymb.sty
+Package: amssymb 2013/01/14 v3.01 AMS font symbols
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/amsfonts/amsfonts.sty
+Package: amsfonts 2013/01/14 v3.01 Basic AMSFonts support
+\symAMSa=\mathgroup4
+\symAMSb=\mathgroup5
+LaTeX Font Info:    Redeclaring math symbol \hbar on input line 98.
+LaTeX Font Info:    Overwriting math alphabet `\mathfrak' in version `bold'
+(Font)                  U/euf/m/n --> U/euf/b/n on input line 106.
+))
+(/usr/local/texlive/2026/texmf-dist/tex/latex/amscls/amsthm.sty
+Package: amsthm 2020/05/29 v2.20.6
+\thm@style=\toks24
+\thm@bodyfont=\toks25
+\thm@headfont=\toks26
+\thm@notefont=\toks27
+\thm@headpunct=\toks28
+\thm@preskip=\skip54
+\thm@postskip=\skip55
+\thm@headsep=\skip56
+\dth@everypar=\toks29
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/graphics/graphicx.sty
+Package: graphicx 2024/12/31 v1.2e Enhanced LaTeX Graphics (DPC,SPQR)
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/graphics/graphics.sty
+Package: graphics 2024/08/06 v1.4g Standard LaTeX Graphics (DPC,SPQR)
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/graphics/trig.sty
+Package: trig 2023/12/02 v1.11 sin cos tan (DPC)
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/graphics-cfg/graphics.cfg
+File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
+)
+Package graphics Info: Driver file: pdftex.def on input line 106.
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/graphics-def/pdftex.def
+File: pdftex.def 2025/09/29 v1.2d Graphics/color driver for pdftex
+))
+\Gin@req@height=\dimen166
+\Gin@req@width=\dimen167
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/url/url.sty
+\Urlmuskip=\muskip18
+Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/microtype/microtype.sty
+Package: microtype 2026/03/01 v3.2d Micro-typographical refinements (RS)
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/etoolbox/etoolbox.sty
+Package: etoolbox 2025/10/02 v2.5m e-TeX tools for LaTeX (JAW)
+\etb@tempcnta=\count298
+)
+\MT@toks=\toks30
+\MT@tempbox=\box55
+\MT@count=\count299
+LaTeX Info: Redefining \noprotrusionifhmode on input line 1084.
+LaTeX Info: Redefining \leftprotrusion on input line 1085.
+\MT@prot@toks=\toks31
+LaTeX Info: Redefining \rightprotrusion on input line 1104.
+LaTeX Info: Redefining \textls on input line 1449.
+\MT@outer@kern=\dimen168
+LaTeX Info: Redefining \microtypecontext on input line 2053.
+LaTeX Info: Redefining \textmicrotypecontext on input line 2070.
+\MT@listname@count=\count300
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/microtype/microtype-pdftex.def
+File: microtype-pdftex.def 2026/03/01 v3.2d Definitions specific to pdftex (RS)
+
+LaTeX Info: Redefining \lsstyle on input line 944.
+LaTeX Info: Redefining \lslig on input line 944.
+\MT@outer@space=\skip57
+)
+Package microtype Info: Loading configuration file microtype.cfg.
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/microtype/microtype.cfg
+File: microtype.cfg 2026/03/01 v3.2d microtype main configuration file (RS)
+)
+LaTeX Info: Redefining \microtypesetup on input line 3065.
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/xcolor/xcolor.sty
+Package: xcolor 2024/09/29 v3.02 LaTeX color extensions (UK)
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/graphics-cfg/color.cfg
+File: color.cfg 2016/01/02 v1.6 sample color configuration
+)
+Package xcolor Info: Driver file: pdftex.def on input line 274.
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/graphics/mathcolor.ltx)
+Package xcolor Info: Model `cmy' substituted by `cmy0' on input line 1349.
+Package xcolor Info: Model `hsb' substituted by `rgb' on input line 1353.
+Package xcolor Info: Model `RGB' extended on input line 1365.
+Package xcolor Info: Model `HTML' substituted by `rgb' on input line 1367.
+Package xcolor Info: Model `Hsb' substituted by `hsb' on input line 1368.
+Package xcolor Info: Model `tHsb' substituted by `hsb' on input line 1369.
+Package xcolor Info: Model `HSB' substituted by `hsb' on input line 1370.
+Package xcolor Info: Model `Gray' substituted by `gray' on input line 1371.
+Package xcolor Info: Model `wave' substituted by `hsb' on input line 1372.
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/fancyhdr/fancyhdr.sty
+Package: fancyhdr 2025/02/07 v5.2 Extensive control of page headers and footers
+
+\f@nch@headwidth=\skip58
+\f@nch@offset@elh=\skip59
+\f@nch@offset@erh=\skip60
+\f@nch@offset@olh=\skip61
+\f@nch@offset@orh=\skip62
+\f@nch@offset@elf=\skip63
+\f@nch@offset@erf=\skip64
+\f@nch@offset@olf=\skip65
+\f@nch@offset@orf=\skip66
+\f@nch@height=\skip67
+\f@nch@footalignment=\skip68
+\f@nch@widthL=\skip69
+\f@nch@widthC=\skip70
+\f@nch@widthR=\skip71
+\@temptokenb=\toks32
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/natbib/natbib.sty
+Package: natbib 2010/09/13 8.31b (PWD, AO)
+\bibhang=\skip72
+\bibsep=\skip73
+LaTeX Info: Redefining \cite on input line 694.
+\c@NAT@ctr=\count301
+)
+
+Package fancyhdr Warning: \fancyhead's `E' option without twoside option is use
+less.
+(fancyhdr)                Please consider using the `twoside' option on input l
+ine 52.
+
+\c@theorem=\count302
+(/usr/local/texlive/2026/texmf-dist/tex/latex/titlesec/titlesec.sty
+Package: titlesec 2025/01/04 v2.17 Sectioning titles
+\ttl@box=\box56
+\beforetitleunit=\skip74
+\aftertitleunit=\skip75
+\ttl@plus=\dimen169
+\ttl@minus=\dimen170
+\ttl@toksa=\toks33
+\titlewidth=\dimen171
+\titlewidthlast=\dimen172
+\titlewidthfirst=\dimen173
+))
+(/usr/local/texlive/2026/texmf-dist/tex/latex/listings/listings.sty
+\lst@mode=\count303
+\lst@gtempboxa=\box57
+\lst@token=\toks34
+\lst@length=\count304
+\lst@currlwidth=\dimen174
+\lst@column=\count305
+\lst@pos=\count306
+\lst@lostspace=\dimen175
+\lst@width=\dimen176
+\lst@newlines=\count307
+\lst@lineno=\count308
+\lst@maxwidth=\dimen177
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/listings/lstpatch.sty
+File: lstpatch.sty 2025/11/14 1.11b (Carsten Heinz)
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/listings/lstmisc.sty
+File: lstmisc.sty 2025/11/14 1.11b (Carsten Heinz)
+\c@lstnumber=\count309
+\lst@skipnumbers=\count310
+\lst@framebox=\box58
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/listings/listings.cfg
+File: listings.cfg 2025/11/14 1.11b listings configuration
+))
+Package: listings 2025/11/14 1.11b (Carsten Heinz)
+
+==> First Aid for listings.sty no longer applied!
+    Expected:
+        2024/09/23 1.10c (Carsten Heinz)
+    but found:
+        2025/11/14 1.11b (Carsten Heinz)
+    so I'm assuming it got fixed.
+(/usr/local/texlive/2026/texmf-dist/tex/latex/enumitem/enumitem.sty
+Package: enumitem 2025/02/06 v3.11 Customized lists
+\labelindent=\skip76
+\enit@outerparindent=\dimen178
+\enit@toks=\toks35
+\enit@inbox=\box59
+\enit@count@id=\count311
+\enitdp@description=\count312
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/multirow/multirow.sty
+Package: multirow 2024/11/12 v2.9 Span multiple rows of a table
+\multirow@colwidth=\skip77
+\multirow@cntb=\count313
+\multirow@dima=\skip78
+\bigstrutjot=\dimen179
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/booktabs/booktabs.sty
+Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
+\heavyrulewidth=\dimen180
+\lightrulewidth=\dimen181
+\cmidrulewidth=\dimen182
+\belowrulesep=\dimen183
+\belowbottomsep=\dimen184
+\aboverulesep=\dimen185
+\abovetopsep=\dimen186
+\cmidrulesep=\dimen187
+\cmidrulekern=\dimen188
+\defaultaddspace=\dimen189
+\@cmidla=\count314
+\@cmidlb=\count315
+\@aboverulesep=\dimen190
+\@belowrulesep=\dimen191
+\@thisruleclass=\count316
+\@lastruleclass=\count317
+\@thisrulewidth=\dimen192
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/pgf/frontendlayer/tikz.sty
+(/usr/local/texlive/2026/texmf-dist/tex/latex/pgf/basiclayer/pgf.sty
+(/usr/local/texlive/2026/texmf-dist/tex/latex/pgf/utilities/pgfrcs.sty
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/utilities/pgfutil-common.te
+x
+\pgfutil@everybye=\toks36
+\pgfutil@tempdima=\dimen193
+\pgfutil@tempdimb=\dimen194
+)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/utilities/pgfutil-latex.def
+\pgfutil@abb=\box60
+) (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/utilities/pgfrcs.code.tex
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/pgf.revision.tex)
+Package: pgfrcs 2025-08-29 v3.1.11a (3.1.11a)
+))
+Package: pgf 2025-08-29 v3.1.11a (3.1.11a)
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/pgf/basiclayer/pgfcore.sty
+(/usr/local/texlive/2026/texmf-dist/tex/latex/pgf/systemlayer/pgfsys.sty
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/systemlayer/pgfsys.code.tex
+Package: pgfsys 2025-08-29 v3.1.11a (3.1.11a)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/utilities/pgfkeys.code.tex
+\pgfkeys@pathtoks=\toks37
+\pgfkeys@temptoks=\toks38
+
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/utilities/pgfkeyslibraryfil
+tered.code.tex
+\pgfkeys@tmptoks=\toks39
+))
+\pgf@x=\dimen195
+\pgf@y=\dimen196
+\pgf@xa=\dimen197
+\pgf@ya=\dimen198
+\pgf@xb=\dimen199
+\pgf@yb=\dimen256
+\pgf@xc=\dimen257
+\pgf@yc=\dimen258
+\pgf@xd=\dimen259
+\pgf@yd=\dimen260
+\w@pgf@writea=\write3
+\r@pgf@reada=\read2
+\c@pgf@counta=\count318
+\c@pgf@countb=\count319
+\c@pgf@countc=\count320
+\c@pgf@countd=\count321
+\t@pgf@toka=\toks40
+\t@pgf@tokb=\toks41
+\t@pgf@tokc=\toks42
+\pgf@sys@id@count=\count322
+
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/systemlayer/pgf.cfg
+File: pgf.cfg 2025-08-29 v3.1.11a (3.1.11a)
+)
+Driver file for pgf: pgfsys-pdftex.def
+
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-pdftex.d
+ef
+File: pgfsys-pdftex.def 2025-08-29 v3.1.11a (3.1.11a)
+
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-common-p
+df.def
+File: pgfsys-common-pdf.def 2025-08-29 v3.1.11a (3.1.11a)
+)))
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/systemlayer/pgfsyssoftpath.
+code.tex
+File: pgfsyssoftpath.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfsyssoftpath@smallbuffer@items=\count323
+\pgfsyssoftpath@bigbuffer@items=\count324
+)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/systemlayer/pgfsysprotocol.
+code.tex
+File: pgfsysprotocol.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+))
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcore.code.tex
+Package: pgfcore 2025-08-29 v3.1.11a (3.1.11a)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathutil.code.tex)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathparser.code.tex
+\pgfmath@dimen=\dimen261
+\pgfmath@count=\count325
+\pgfmath@box=\box61
+\pgfmath@toks=\toks43
+\pgfmath@stack@operand=\toks44
+\pgfmath@stack@operation=\toks45
+)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.code.
+tex)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.basic
+.code.tex)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.trigo
+nometric.code.tex)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.rando
+m.code.tex)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.compa
+rison.code.tex)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.base.
+code.tex)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.round
+.code.tex)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.misc.
+code.tex)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.integ
+erarithmetics.code.tex)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathcalc.code.tex)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathfloat.code.tex
+\c@pgfmathroundto@lastzeros=\count326
+)) (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfint.code.tex)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepoints.co
+de.tex
+File: pgfcorepoints.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@picminx=\dimen262
+\pgf@picmaxx=\dimen263
+\pgf@picminy=\dimen264
+\pgf@picmaxy=\dimen265
+\pgf@pathminx=\dimen266
+\pgf@pathmaxx=\dimen267
+\pgf@pathminy=\dimen268
+\pgf@pathmaxy=\dimen269
+\pgf@xx=\dimen270
+\pgf@xy=\dimen271
+\pgf@yx=\dimen272
+\pgf@yy=\dimen273
+\pgf@zx=\dimen274
+\pgf@zy=\dimen275
+)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathconst
+ruct.code.tex
+File: pgfcorepathconstruct.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@path@lastx=\dimen276
+\pgf@path@lasty=\dimen277
+)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathusage
+.code.tex
+File: pgfcorepathusage.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@shorten@end@additional=\dimen278
+\pgf@shorten@start@additional=\dimen279
+)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorescopes.co
+de.tex
+File: pgfcorescopes.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfpic=\box62
+\pgf@hbox=\box63
+\pgf@layerbox@main=\box64
+\pgf@picture@serial@count=\count327
+)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoregraphicst
+ate.code.tex
+File: pgfcoregraphicstate.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgflinewidth=\dimen280
+)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransform
+ations.code.tex
+File: pgfcoretransformations.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@pt@x=\dimen281
+\pgf@pt@y=\dimen282
+\pgf@pt@temp=\dimen283
+)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorequick.cod
+e.tex
+File: pgfcorequick.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreobjects.c
+ode.tex
+File: pgfcoreobjects.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathproce
+ssing.code.tex
+File: pgfcorepathprocessing.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorearrows.co
+de.tex
+File: pgfcorearrows.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfarrowsep=\dimen284
+)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreshade.cod
+e.tex
+File: pgfcoreshade.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@max=\dimen285
+\pgf@sys@shading@range@num=\count328
+\pgf@shadingcount=\count329
+)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreimage.cod
+e.tex
+File: pgfcoreimage.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreexternal.
+code.tex
+File: pgfcoreexternal.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfexternal@startupbox=\box65
+)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorelayers.co
+de.tex
+File: pgfcorelayers.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretranspare
+ncy.code.tex
+File: pgfcoretransparency.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepatterns.
+code.tex
+File: pgfcorepatterns.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorerdf.code.
+tex
+File: pgfcorerdf.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)))
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/modules/pgfmoduleshapes.cod
+e.tex
+File: pgfmoduleshapes.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfnodeparttextbox=\box66
+)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/modules/pgfmoduleplot.code.
+tex
+File: pgfmoduleplot.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version
+-0-65.sty
+Package: pgfcomp-version-0-65 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@nodesepstart=\dimen286
+\pgf@nodesepend=\dimen287
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version
+-1-18.sty
+Package: pgfcomp-version-1-18 2025-08-29 v3.1.11a (3.1.11a)
+))
+(/usr/local/texlive/2026/texmf-dist/tex/latex/pgf/utilities/pgffor.sty
+(/usr/local/texlive/2026/texmf-dist/tex/latex/pgf/utilities/pgfkeys.sty
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/utilities/pgfkeys.code.tex)
+) (/usr/local/texlive/2026/texmf-dist/tex/latex/pgf/math/pgfmath.sty
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex))
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/utilities/pgffor.code.tex
+Package: pgffor 2025-08-29 v3.1.11a (3.1.11a)
+\pgffor@iter=\dimen288
+\pgffor@skip=\dimen289
+\pgffor@stack=\toks46
+\pgffor@toks=\toks47
+))
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/frontendlayer/tikz/tikz.cod
+e.tex
+Package: tikz 2025-08-29 v3.1.11a (3.1.11a)
+
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/libraries/pgflibraryplothan
+dlers.code.tex
+File: pgflibraryplothandlers.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@plot@mark@count=\count330
+\pgfplotmarksize=\dimen290
+)
+\tikz@lastx=\dimen291
+\tikz@lasty=\dimen292
+\tikz@lastxsaved=\dimen293
+\tikz@lastysaved=\dimen294
+\tikz@lastmovetox=\dimen295
+\tikz@lastmovetoy=\dimen296
+\tikzleveldistance=\dimen297
+\tikzsiblingdistance=\dimen298
+\tikz@figbox=\box67
+\tikz@figbox@bg=\box68
+\tikz@tempbox=\box69
+\tikz@tempbox@bg=\box70
+\tikztreelevel=\count331
+\tikznumberofchildren=\count332
+\tikznumberofcurrentchild=\count333
+\tikz@fig@count=\count334
+
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/modules/pgfmodulematrix.cod
+e.tex
+File: pgfmodulematrix.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfmatrixcurrentrow=\count335
+\pgfmatrixcurrentcolumn=\count336
+\pgf@matrix@numberofcolumns=\count337
+)
+\tikz@expandcount=\count338
+
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/frontendlayer/tikz/librarie
+s/tikzlibrarytopaths.code.tex
+File: tikzlibrarytopaths.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)))
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/libraries/pgflibraryarrows.
+meta.code.tex
+File: pgflibraryarrows.meta.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfarrowinset=\dimen299
+\pgfarrowlength=\dimen300
+\pgfarrowwidth=\dimen301
+\pgfarrowlinewidth=\dimen302
+)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/frontendlayer/tikz/librarie
+s/tikzlibrarypositioning.code.tex
+File: tikzlibrarypositioning.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/frontendlayer/tikz/librarie
+s/tikzlibraryfit.code.tex
+File: tikzlibraryfit.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/frontendlayer/tikz/librarie
+s/tikzlibrarybackgrounds.code.tex
+File: tikzlibrarybackgrounds.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@layerbox@background=\box71
+\pgf@layerboxsaved@background=\box72
+)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/frontendlayer/tikz/librarie
+s/tikzlibrarycalc.code.tex
+File: tikzlibrarycalc.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+! Undefined control sequence.
+l.164 \runninghead
+                  {A.~K.~Keshavan}{LeanMVerify}
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+
+! LaTeX Error: Missing \begin{document}.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.164 \runninghead{A
+                    .~K.~Keshavan}{LeanMVerify}
+You're in trouble here.  Try typing  <return>  to proceed.
+If that doesn't work, type  X <return>  to quit.
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
+File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
+\l__color_backend_stack_int=\count339
+)
+(./main.aux)
+\openout1 = `main.aux'.
+
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 172.
+LaTeX Font Info:    ... okay on input line 172.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 172.
+LaTeX Font Info:    ... okay on input line 172.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 172.
+LaTeX Font Info:    ... okay on input line 172.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 172.
+LaTeX Font Info:    ... okay on input line 172.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 172.
+LaTeX Font Info:    ... okay on input line 172.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 172.
+LaTeX Font Info:    ... okay on input line 172.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 172.
+LaTeX Font Info:    ... okay on input line 172.
+
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+*geometry* verbose mode - [ preamble ] result:
+* driver: pdftex
+* paper: a4paper
+* layout: <same size as paper>
+* layoutoffset:(h,v)=(0.0pt,0.0pt)
+* modes: 
+* h-part:(L,W,R)=(71.13188pt, 455.24411pt, 71.13188pt)
+* v-part:(T,H,B)=(71.13188pt, 688.5567pt, 85.35826pt)
+* \paperwidth=597.50787pt
+* \paperheight=845.04684pt
+* \textwidth=455.24411pt
+* \textheight=688.5567pt
+* \oddsidemargin=-1.1381pt
+* \evensidemargin=-1.1381pt
+* \topmargin=-38.1381pt
+* \headheight=12.0pt
+* \headsep=25.0pt
+* \topskip=11.0pt
+* \footskip=30.0pt
+* \marginparwidth=50.0pt
+* \marginparsep=10.0pt
+* \columnsep=10.0pt
+* \skip\footins=10.0pt plus 4.0pt minus 2.0pt
+* \hoffset=0.0pt
+* \voffset=0.0pt
+* \mag=1000
+* \@twocolumnfalse
+* \@twosidefalse
+* \@mparswitchfalse
+* \@reversemarginfalse
+* (1in=72.27pt=25.4mm, 1cm=28.453pt)
+
+(/usr/local/texlive/2026/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+\scratchcounter=\count340
+\scratchdimen=\dimen303
+\scratchbox=\box73
+\nofMPsegments=\count341
+\nofMParguments=\count342
+\everyMPshowfont=\toks48
+\MPscratchCnt=\count343
+\MPscratchDim=\dimen304
+\MPnumerator=\count344
+\makeMPintoPDFobject=\count345
+\everyMPtoPDFconversion=\toks49
+) (/usr/local/texlive/2026/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
+Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
+85.
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
+File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Liv
+e
+))
+LaTeX Info: Redefining \microtypecontext on input line 172.
+Package microtype Info: Applying patch `item' on input line 172.
+Package microtype Info: Applying patch `toc' on input line 172.
+Package microtype Info: Applying patch `eqnum' on input line 172.
+Package microtype Info: Applying patch `footnote' on input line 172.
+Package microtype Info: Applying patch `verbatim' on input line 172.
+LaTeX Info: Redefining \microtypesetup on input line 172.
+Package microtype Info: Generating PDF output.
+Package microtype Info: Character protrusion enabled (level 2).
+Package microtype Info: Using default protrusion set `alltext'.
+Package microtype Info: Automatic font expansion enabled (level 2),
+(microtype)             stretch: 20, shrink: 20, step: 1, non-selected.
+Package microtype Info: Using default expansion set `alltext-nott'.
+Package microtype Info: Patching command `\showhyphens'.
+Package microtype Info: No adjustment of tracking.
+Package microtype Info: No adjustment of interword spacing.
+Package microtype Info: No adjustment of character kerning.
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/microtype/mt-cmr.cfg
+File: mt-cmr.cfg 2013/05/19 v2.2 microtype config. file: Computer Modern Roman 
+(RS)
+)
+\c@lstlisting=\count346
+LaTeX Font Info:    Trying to load font information for U+msa on input line 213
+.
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/amsfonts/umsa.fd
+File: umsa.fd 2013/01/14 v3.01 AMS symbols A
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/microtype/mt-msa.cfg
+File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
+)
+LaTeX Font Info:    Trying to load font information for U+msb on input line 213
+.
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/amsfonts/umsb.fd
+File: umsb.fd 2013/01/14 v3.01 AMS symbols B
+)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/microtype/mt-msb.cfg
+File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
+)
+(./sections/01-intro.tex
+
+LaTeX Font Warning: Font shape `OT1/cmr/bx/sc' undefined
+(Font)              using `OT1/cmr/bx/n' instead on input line 5.
+
+
+Overfull \vbox (294.5084pt too high) has occurred while \output is active []
+
+
+[1
+
+{/usr/local/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/usr/loc
+al/texlive/2026/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc}]
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `cmtt' (encoding: TS1).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
+
+! Undefined control sequence.
+l.139 \Description
+                  {A vertical stack of seven labelled boxes showing
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+[2]
+LaTeX Font Info:    Font shape `OT1/cmtt/bx/n' in size <10.95> not available
+(Font)              Font shape `OT1/cmtt/m/n' tried instead on input line 186.
+
+Underfull \hbox (badness 3049) in paragraph at lines 186--202
+\OT1/cmr/m/n/10.95 (+20) its cer-ti-fi-ca-tion mech-a-nism to \OT1/cmtt/m/n/10.
+95 MemorySafe\OT1/cmr/m/n/10.95 (+20) : \OT1/cmtt/m/n/10.95 MemorySafe[]of[]stm
+tSafe \OT1/cmr/m/n/10.95 (+20) (Anal-yser),
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 186--202
+\OT1/cmtt/m/n/10.95 MemorySafe[]of[]PtrMem[]store/[]free \OT1/cmr/m/n/10.95 (+2
+0) (Ptr-Do-main), \OT1/cmtt/m/n/10.95 MemorySafe[]seq\OT1/cmr/m/n/10.95 (+20) /
+\OT1/cmtt/m/n/10.95 MemorySafe[]ite
+ []
+
+[3]
+Underfull \hbox (badness 1558) in paragraph at lines 294--297
+[]\OT1/cmtt/m/n/10.95 loadNat[]storeNat[]same\OT1/cmr/m/n/10.95 (+20) : typed-l
+oad round-trip for nat-u-ral num-bers | \OT1/cmtt/m/n/10.95 loadNat
+ []
+
+[4]
+Underfull \hbox (badness 5374) in paragraph at lines 332--342
+[]\OT1/cmr/m/n/10.95 (+20) Second, the typed-load round-trip is in place (\TS1/
+cmr/m/n/10.95 (+20) �\OT1/cmr/m/n/10.95 (+20) 1.3[]); two new case stud-ies
+ []
+
+
+Underfull \hbox (badness 1565) in paragraph at lines 332--342
+\OT1/cmr/m/n/10.95 (+20) (\OT1/cmtt/m/n/10.95 store[]load[]correct\OT1/cmr/m/n/
+10.95 (+20) , \OT1/cmtt/m/n/10.95 store[]load[]offset[]correct\OT1/cmr/m/n/10.9
+5 (+20) ) al-ready ex-er-cise it end-to-end, and
+ []
+
+) (./sections/02-background.tex [5]
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `cmss' (encoding: OT1).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
+) (./sections/03-memory.tex [6]
+LaTeX Font Info:    Font shape `OT1/cmtt/bx/n' in size <10> not available
+(Font)              Font shape `OT1/cmtt/m/n' tried instead on input line 23.
+ [7]
+Underfull \hbox (badness 4543) in paragraph at lines 78--84
+[] []\OT1/cmr/bx/n/10.95 (+20) Op-er-a-tional sta-tus of each UB con-struc-tor.
+[] \OT1/cmr/m/n/10.95 (+20) The con-struc-tors \OT1/cmtt/m/n/10.95 outOfBounds\
+OT1/cmr/m/n/10.95 (+20) ,
+ []
+
+[8] [9]) (./sections/04-seplogic.tex [10] [11] [12]) (./sections/05-ir.tex
+Underfull \hbox (badness 1590) in paragraph at lines 8--12
+\OT1/cmr/m/n/10.95 (+20) The in-ter-me-di-ate rep-re-sen-ta-tion (IR) is de-fin
+ed in \OT1/cmtt/m/n/10.95 LeanMVerify/IR/Syntax.lean \OT1/cmr/m/n/10.95 (+20) a
+nd
+ []
+
+[13] [14]) (./sections/06-analyser.tex [15] [16]
+
+! LaTeX Error: Invalid UTF-8 byte sequence (�\lst@FillFixed@\lst@EC�).
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.110   --  ptrAdd, intToPtr, ptrToInt — 
+                                           see source file)
+The document does not appear to be in UTF-8 encoding.
+Try adding \UseRawInputEncoding as the first line of the file
+or specify an encoding such as \usepackage [latin1]{inputenc}
+in the document preamble.
+Alternatively, save the file in UTF-8 using your editor or another tool
+
+
+! LaTeX Error: Invalid UTF-8 byte "94.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.110   --  ptrAdd, intToPtr, ptrToInt — 
+                                           see source file)
+The document does not appear to be in UTF-8 encoding.
+Try adding \UseRawInputEncoding as the first line of the file
+or specify an encoding such as \usepackage [latin1]{inputenc}
+in the document preamble.
+Alternatively, save the file in UTF-8 using your editor or another tool
+
+[17]) (./sections/07-hoare.tex [18]
+Underfull \hbox (badness 2512) in paragraph at lines 47--49
+[]\OT1/cmr/bx/n/10.95 (+20) Theorem 7.5 \OT1/cmr/m/n/10.95 (+20) (\OT1/cmtt/m/n
+/10.95 seq[]spec\OT1/cmr/m/n/10.95 (+20) )\OT1/cmr/bx/n/10.95 (+20) . []\OT1/cm
+r/m/it/10.95 (+20) If $[] \OML/cmm/m/it/10.95 P s[] R$ \OT1/cmr/m/it/10.95 (+20
+) and $[] \OML/cmm/m/it/10.95 R s[] Q$\OT1/cmr/m/it/10.95 (+20) , then
+ []
+
+
+Underfull \hbox (badness 2005) in paragraph at lines 52--55
+[]\OT1/cmr/bx/n/10.95 (+20) Theorem 7.6 \OT1/cmr/m/n/10.95 (+20) (\OT1/cmtt/m/n
+/10.95 assign[]spec\OT1/cmr/m/n/10.95 (+20) )\OT1/cmr/bx/n/10.95 (+20) . []$[] 
+\OT1/cmr/m/n/10.95 (+20) (\OML/cmm/m/it/10.95 ^^Us: \OMS/cmsy/m/n/10.95 9\OML/c
+mm/m/it/10.95 v;  [] s:[] e \OT1/cmr/m/n/10.95 (+20) = [] \OML/cmm/m/it/10.95 v
+ \OMS/cmsy/m/n/10.95 ^
+ []
+
+[19]) (./sections/08-mir.tex [20]
+
+! LaTeX Error: Invalid UTF-8 byte sequence (�\lst@FillFixed@\lst@EC�).
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.83 ...     => .not (.lt r l)    -- l ≤ r  ↔ 
+                                                   ¬(r < l)
+The document does not appear to be in UTF-8 encoding.
+Try adding \UseRawInputEncoding as the first line of the file
+or specify an encoding such as \usepackage [latin1]{inputenc}
+in the document preamble.
+Alternatively, save the file in UTF-8 using your editor or another tool
+
+
+! LaTeX Error: Invalid UTF-8 byte "94.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.83 ...     => .not (.lt r l)    -- l ≤ r  ↔ 
+                                                   ¬(r < l)
+The document does not appear to be in UTF-8 encoding.
+Try adding \UseRawInputEncoding as the first line of the file
+or specify an encoding such as \usepackage [latin1]{inputenc}
+in the document preamble.
+Alternatively, save the file in UTF-8 using your editor or another tool
+
+
+! LaTeX Error: Invalid UTF-8 byte sequence (�\lst@FillFixed@\lst@EC�).
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.85 ...     => .not (.lt l r)    -- l ≥ r  ↔ 
+                                                   ¬(l < r)
+The document does not appear to be in UTF-8 encoding.
+Try adding \UseRawInputEncoding as the first line of the file
+or specify an encoding such as \usepackage [latin1]{inputenc}
+in the document preamble.
+Alternatively, save the file in UTF-8 using your editor or another tool
+
+
+! LaTeX Error: Invalid UTF-8 byte "94.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.85 ...     => .not (.lt l r)    -- l ≥ r  ↔ 
+                                                   ¬(l < r)
+The document does not appear to be in UTF-8 encoding.
+Try adding \UseRawInputEncoding as the first line of the file
+or specify an encoding such as \usepackage [latin1]{inputenc}
+in the document preamble.
+Alternatively, save the file in UTF-8 using your editor or another tool
+
+[21]
+Underfull \hbox (badness 6220) in paragraph at lines 112--115
+[] []\OT1/cmr/bx/n/10.95 (+20) State-ments.[] \OT1/cmtt/m/n/10.95 translateStat
+ement \OT1/cmr/m/n/10.95 (+20) maps \OT1/cmtt/m/n/10.95 assigndrv \OT1/cmr/m/n/
+10.95 (+20) to \OT1/cmtt/m/n/10.95 Stmt.assign(localNamed)
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 181--187
+[]\OT1/cmr/bx/n/10.95 (+20) Theorem 8.6 \OT1/cmr/m/n/10.95 (+20) (\OT1/cmtt/m/n
+/10.95 translateFrom[]correct\OT1/cmr/m/n/10.95 (+20) , for-ward-CFG)\OT1/cmr/b
+x/n/10.95 (+20) . []\OT1/cmr/m/it/10.95 (+20) Let \OT1/cmtt/m/it/10.95 body \OT
+1/cmr/m/it/10.95 (+20) sat-isfy \OT1/cmtt/m/it/10.95 Body.
+ []
+
+
+Underfull \hbox (badness 1552) in paragraph at lines 181--187
+\OT1/cmtt/m/it/10.95 SimpleForwardCFG\OT1/cmr/m/it/10.95 (+20) . For ev-ery \OT
+1/cmtt/m/it/10.95 fuel\OT1/cmr/m/it/10.95 (+20) , basic-block in-dex \OT1/cmtt/
+m/it/10.95 bb\OT1/cmr/m/it/10.95 (+20) , \OT1/cmtt/m/it/10.95 visited \OT1/cmr/
+m/it/10.95 (+20) list whose en-tries
+ []
+
+[22] [23]) (./sections/09-examples.tex [24] [25]
+Underfull \hbox (badness 1852) in paragraph at lines 142--145
+\OT1/cmr/m/n/10.95 (+20) The most novel ex-am-ple is a proof at the \OT1/cmr/m/
+it/10.95 (+20) Se-p-Logic \OT1/cmr/m/n/10.95 (+20) layer (\OT1/cmtt/m/n/10.95 L
+eanMVerify/SepLogic/
+ []
+
+[26] [27] [28] [29] [30] [31] [32]
+LaTeX Font Info:    Trying to load font information for OMS+cmtt on input line 
+627.
+LaTeX Font Info:    No file OMScmtt.fd. on input line 627.
+
+
+LaTeX Font Warning: Font shape `OMS/cmtt/m/n' undefined
+(Font)              using `OMS/cmsy/m/n' instead
+(Font)              for symbol `textbraceleft' on input line 627.
+
+[33] [34] [35] [36] [37]) (./sections/10-evaluation.tex [38] [39]
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+[40]
+Underfull \hbox (badness 1888) in paragraph at lines 309--315
+[]\OT1/cmr/m/n/10.95 (+20) Sequencing rule\OT1/cmr/m/it/10.95 (+20) . If \OT1/c
+mtt/m/it/10.95 MemorySafe P s$[]$ Q \OT1/cmr/m/it/10.95 (+20) and \OT1/cmtt/m/i
+t/10.95 MemorySafe Q s$[]$ R \OT1/cmr/m/it/10.95 (+20) and \OT1/cmtt/m/it/10.95
+ IRTriple
+ []
+
+[41]
+Underfull \hbox (badness 1152) in paragraph at lines 359--386
+\OT1/cmr/m/n/10.95 (+20) for \OT1/cmtt/m/n/10.95 while[]\OT1/cmr/m/n/10.95 (+20
+) ), \OT1/cmtt/m/n/10.95 pure[]elim[]sep \OT1/cmr/m/n/10.95 (+20) (pure-and eli
+m-i-na-tion), \OT1/cmtt/m/n/10.95 pure[]pre \OT1/cmr/m/n/10.95 (+20) (pure pre-
+con-di-tion rule),
+ []
+
+[42]
+Underfull \hbox (badness 7667) in paragraph at lines 431--439
+[]\OT1/cmr/m/it/10.95 (+20) Semantic round-trip lem-mas. \OT1/cmr/m/n/10.95 (+2
+0) At the memory-model level, the the-o-rems
+ []
+
+
+Underfull \hbox (badness 1953) in paragraph at lines 431--439
+\OT1/cmtt/m/n/10.95 loadBytes[]storeBytes[]same\OT1/cmr/m/n/10.95 (+20) , \OT1/
+cmtt/m/n/10.95 loadNat[]storeNat[]same\OT1/cmr/m/n/10.95 (+20) , and \OT1/cmtt/
+m/n/10.95 loadPtr[]storePtr[]same
+ []
+
+
+Underfull \hbox (badness 1005) in paragraph at lines 460--477
+\OT1/cmr/m/n/10.95 (+20) the-o-rem \OT1/cmtt/m/n/10.95 stmtSafe[]no[]ub \OT1/cm
+r/m/n/10.95 (+20) is fully proved un-der the dis-closed scope (\OT1/cmtt/m/n/10
+.95 stmtSafe \OT1/cmr/m/n/10.95 (+20) cer-ti-fies
+ []
+
+[43]
+Underfull \hbox (badness 1325) in paragraph at lines 479--489
+\OT1/cmr/m/n/10.95 (+20) and \OT1/cmtt/m/n/10.95 loadPtr[]storePtr[]same \OT1/c
+mr/m/n/10.95 (+20) (\OT1/cmtt/m/n/10.95 Memory/Lemmas.lean\OT1/cmr/m/n/10.95 (+
+20) ) col-lec-tively give the pro-gram logic
+ []
+
+
+Underfull \hbox (badness 2913) in paragraph at lines 479--489
+\OT1/cmr/m/n/10.95 (+20) proofs com-bine the pre-vi-ously proved \OT1/cmtt/m/n/
+10.95 storeByte[]loadByte[]same \OT1/cmr/m/n/10.95 (+20) struc-tural prim-i-tiv
+e,
+ []
+
+[44]
+Underfull \hbox (badness 10000) in paragraph at lines 571--577
+[]\OT1/cmtt/m/n/10.95 seq[]spec \OT1/cmr/m/n/10.95 (+20) reuse for end-to-end c
+om-po-si-tion: \OT1/cmtt/m/n/10.95 bump[]first[]alloc[]correct \OT1/cmr/m/n/10.
+95 (+20) and
+ []
+
+
+Underfull \hbox (badness 1348) in paragraph at lines 571--577
+\OT1/cmtt/m/n/10.95 bump[]two[]alloc[]distinct \OT1/cmr/m/n/10.95 (+20) each in
+-voke \OT1/cmtt/m/n/10.95 seq[]spec \OT1/cmr/m/n/10.95 (+20) for the init-then-
+alloc and alloc-
+ []
+
+
+Underfull \hbox (badness 3271) in paragraph at lines 577--582
+[]\OT1/cmtt/m/n/10.95 MemorySafe[]of[]stmtSafe \OT1/cmr/m/n/10.95 (+20) reuse: 
+ev-ery analyser-only pro-gram in \OT1/cmtt/m/n/10.95 MemorySafety-
+ []
+
+LaTeX Font Info:    Trying to load font information for OMS+cmr on input line 6
+07.
+(/usr/local/texlive/2026/texmf-dist/tex/latex/base/omscmr.fd
+File: omscmr.fd 2024/11/19 v2.5n Standard LaTeX font definitions
+)
+LaTeX Font Info:    Font shape `OMS/cmr/m/it' in size <10.95> not available
+(Font)              Font shape `OMS/cmsy/m/n' tried instead on input line 607.
+
+Underfull \hbox (badness 1024) in paragraph at lines 605--609
+[] []\OT1/cmr/bx/n/10.95 (+20) Nested struct lit-er-als in \OT1/cmtt/m/n/10.95 
+have \OT1/cmr/bx/n/10.95 (+20) an-no-ta-tions.[] \OT1/cmr/m/n/10.95 (+20) The e
+x-pres-sion \OMS/cmsy/m/n/10.95 f \OT1/cmtt/m/n/10.95 m with blocks :=
+ []
+
+[45] [46] [47] [48]
+Underfull \hbox (badness 10000) in paragraph at lines 929--929
+[]\OT1/cmr/m/n/9 (+20) Real-machine be-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 929--929
+[]\OT1/cmr/m/n/9 (+20) Mathematical
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 929--929
+[]\OT1/cmr/m/n/9 (+20) Fixed-width wrap-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 929--929
+[]\OT1/cmr/m/n/9 (+20) Undetected pointer-
+ []
+
+
+Underfull \hbox (badness 3568) in paragraph at lines 929--929
+\OT1/cmr/m/n/9 (+20) arithmetic wrap; buffer
+ []
+
+
+Underfull \hbox (badness 3503) in paragraph at lines 929--929
+\OT1/cmr/m/n/9 (+20) over-flows from wrapped
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 929--929
+[]\OT1/cmr/m/n/9 (+20) Replace \OT1/cmtt/m/n/9 .int : Int
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 929--929
+\OT1/cmr/m/n/9 (+20) with a pa-ram-e-terised
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 929--929
+\OT1/cmtt/m/n/9 IntAbs \OT1/cmr/m/n/9 (+20) with over-flow
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 929--929
+[]\OT1/cmr/m/n/9 (+20) Total
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 929--929
+[]\OT1/cmr/m/n/9 (+20) Re-type \OT1/cmtt/m/n/9 Memory.alloc
+ []
+
+
+Underfull \hbox (badness 2726) in paragraph at lines 929--929
+\OT1/cmr/m/n/9 (+20) as $[] \OMS/cmsy/m/n/9 ! [] !
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 929--929
+[]$\OT1/cmr/m/n/9 (+20) ;
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 929--929
+\OT1/cmr/m/n/9 (+20) thread fail-ure through
+ []
+
+
+Underfull \hbox (badness 3919) in paragraph at lines 929--929
+[]\OT1/cmr/m/n/9 (+20) Back edges $\OMS/cmsy/m/n/9 7!$
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 929--929
+[]\OT1/cmr/m/n/9 (+20) Preconditions-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 929--929
+\OT1/cmr/m/n/9 (+20) only SepLogic--
+ []
+
+
+Underfull \hbox (badness 1681) in paragraph at lines 929--929
+[]\OT1/cmr/m/n/9 (+20) Real pro-grams mu-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 929--929
+\OT1/cmr/m/n/9 (+20) post-state needs
+ []
+
+
+Underfull \hbox (badness 8132) in paragraph at lines 929--929
+\OT1/cmr/m/n/9 (+20) separation-logic vo-
+ []
+
+
+Underfull \hbox (badness 5245) in paragraph at lines 929--929
+[]\OT1/cmr/m/n/9 (+20) Verification can-not con-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 929--929
+\OT1/cmr/m/n/9 (+20) / \OT1/cmtt/m/n/9 load[]spec \OT1/cmr/m/n/9 (+20) us-ing a
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 929--929
+\OT1/cmtt/m/n/9 MemResult $\OMS/cmsy/m/n/9 !$ \OT1/cmtt/m/n/9 Option
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 929--929
+\OT1/cmr/m/n/9 (+20) ho-mo-mor-phism plus a
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 929--929
+[]\OT1/cmr/m/n/9 (+20) No align-ment
+ []
+
+
+Underfull \hbox (badness 1796) in paragraph at lines 929--929
+[]\OT1/cmr/m/n/9 (+20) Misalignment UB is de-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 929--929
+[]\OT1/cmr/m/n/9 (+20) Add align-ment tags
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 929--929
+\OT1/cmr/m/n/9 (+20) to \OT1/cmtt/m/n/9 Block\OT1/cmr/m/n/9 (+20) ; gate
+ []
+
+
+Underfull \hbox (badness 6380) in paragraph at lines 929--929
+[]\OT1/cmr/m/n/9 (+20) C and (parts of)
+ []
+
+
+Underfull \hbox (badness 3907) in paragraph at lines 929--929
+\OT1/cmr/m/n/9 (+20) Rust as-sume type-
+ []
+
+
+Underfull \hbox (badness 4429) in paragraph at lines 929--929
+\OT1/cmr/m/n/9 (+20) ing an \OT1/cmtt/m/n/9 int \OT1/cmr/m/n/9 (+20) through a
+ []
+
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+) (./sections/11-related.tex [49] [50] [51] [52]) (./sections/12-conclusion.tex
+[53]
+Underfull \hbox (badness 1270) in paragraph at lines 51--64
+[]\OT1/cmr/bx/n/10.95 (+20) Capstone case stud-ies ex-er-cis-ing read-back. \OT
+1/cmr/m/n/10.95 (+20) With the typed-load round-
+ []
+
+
+Underfull \hbox (badness 5175) in paragraph at lines 51--64
+\OT1/cmr/m/n/10.95 (+20) trip lem-mas now proved (\OT1/cmtt/m/n/10.95 loadBytes
+[]storeBytes[]same\OT1/cmr/m/n/10.95 (+20) , \OT1/cmtt/m/n/10.95 loadNat[]store
+Nat[]same\OT1/cmr/m/n/10.95 (+20) ,
+ []
+
+
+Underfull \hbox (badness 6927) in paragraph at lines 64--74
+\OT1/cmtt/m/n/10.95 goto $\OML/cmm/m/it/10.95 t$\OT1/cmr/m/n/10.95 (+20) /\OT1/
+cmtt/m/n/10.95 assert[]\OT1/cmr/m/n/10.95 (+20) /\OT1/cmtt/m/n/10.95 call\OT1/c
+mr/m/n/10.95 (+20) /single-arm \OT1/cmtt/m/n/10.95 switchInt \OT1/cmr/m/n/10.95
+ (+20) (all with $\OML/cmm/m/it/10.95 t > bb$\OT1/cmr/m/n/10.95 (+20) ) un-der 
+\OT1/cmtt/m/n/10.95 Body.
+ []
+
+[54]) (./main.bbl [55] [56] [57]) [58] [59] [60] [61] [62] (./main.aux)
+ ***********
+LaTeX2e <2025-11-01>
+L3 programming layer <2026-01-19>
+ ***********
+
+
+LaTeX Font Warning: Some font shapes were not available, defaults substituted.
+
+ ) 
+Here is how much of TeX's memory you used:
+ 21118 strings out of 467525
+ 391298 string characters out of 5418982
+ 1294929 words of memory out of 5000000
+ 49249 multiletter control sequences out of 15000+600000
+ 660989 words of font info for 317 fonts, out of 8000000 for 9000
+ 1141 hyphenation exceptions out of 8191
+ 84i,15n,94p,1034b,2031s stack positions out of 10000i,1000n,20000p,200000b,200000s
+</usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb
+></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb>
+</usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmcsc10.pfb>
+</usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb><
+/usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmitt10.pfb><
+/usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></
+usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></us
+r/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/
+local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/lo
+cal/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/loca
+l/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></usr/local/t
+exlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/local/texl
+ive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/local/texlive
+/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/local/texlive/20
+26/texmf-dist/fonts/type1/public/amsfonts/cm/cmss10.pfb></usr/local/texlive/202
+6/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2026
+/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/local/texlive/2026/t
+exmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/local/texlive/2026/tex
+mf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></usr/local/texlive/2026/texmf
+-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb></usr/local/texlive/2026/texmf-
+dist/fonts/type1/public/amsfonts/cm/cmti9.pfb></usr/local/texlive/2026/texmf-di
+st/fonts/type1/public/amsfonts/cm/cmtt10.pfb></usr/local/texlive/2026/texmf-dis
+t/fonts/type1/public/amsfonts/cm/cmtt9.pfb></usr/local/texlive/2026/texmf-dist/
+fonts/type1/public/amsfonts/symbols/msam10.pfb></usr/local/texlive/2026/texmf-d
+ist/fonts/type1/public/amsfonts/symbols/msbm10.pfb></usr/local/texlive/2026/tex
+mf-dist/fonts/type1/public/cm-super/sfrm0900.pfb></usr/local/texlive/2026/texmf
+-dist/fonts/type1/public/cm-super/sfrm1095.pfb></usr/local/texlive/2026/texmf-d
+ist/fonts/type1/public/cm-super/sfti1000.pfb></usr/local/texlive/2026/texmf-dis
+t/fonts/type1/public/cm-super/sftt1000.pfb>
+Output written on main.pdf (62 pages, 602340 bytes).
+PDF statistics:
+ 355 PDF objects out of 1000 (max. 8388607)
+ 230 compressed objects within 3 object streams
+ 0 named destinations out of 1000 (max. 500000)
+ 82445 words of extra memory for PDF output out of 89155 (max. 10000000)
+

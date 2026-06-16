@@ -1,0 +1,52 @@
+This is BibTeX, Version 0.99e (TeX Live 2026)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: main.aux
+The style file: plainnat.bst
+Database file #1: references.bib
+Warning--empty booktitle in dijkstra1975wp
+Warning--can't use both volume and number fields in dijkstra1975wp
+Warning--empty booktitle in jung2018iris
+Warning--can't use both volume and number fields in leroy2009compcert
+Warning--empty year in llvm-mm
+You've used 39 entries,
+            2773 wiz_defined-function locations,
+            849 strings with 14304 characters,
+and the built_in function-call counts, 21800 in all, are:
+= -- 2002
+> -- 1188
+< -- 49
++ -- 406
+- -- 366
+* -- 1688
+:= -- 3148
+add.period$ -- 159
+call.type$ -- 39
+change.case$ -- 237
+chr.to.int$ -- 38
+cite$ -- 83
+duplicate$ -- 1020
+empty$ -- 1780
+format.name$ -- 415
+if$ -- 4750
+int.to.chr$ -- 2
+int.to.str$ -- 1
+missing$ -- 32
+newline$ -- 245
+num.names$ -- 156
+pop$ -- 539
+preamble$ -- 1
+purify$ -- 199
+quote$ -- 0
+skip$ -- 859
+stack$ -- 0
+substring$ -- 893
+swap$ -- 265
+text.length$ -- 31
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 424
+warning$ -- 5
+while$ -- 187
+width$ -- 0
+write$ -- 593
+(There were 5 warnings)

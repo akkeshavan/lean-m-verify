@@ -1,0 +1,399 @@
+%% ============================================================
+%%  §1  Introduction
+%% ============================================================
+
+\section{Introduction}
+\label{sec:intro}
+
+Unsafe systems programming — the kind found in operating system kernels,
+memory allocators, device drivers, and the unsafe fragments of Rust crates
+that underlie much of today's critical infrastructure — sits at the edge
+of what formal verification tools can handle.
+The difficulty is not algorithmic; it is foundational.
+Verifying a claim like ``this function correctly swaps two heap-allocated
+integers'' requires a precise model of what a pointer \emph{is}, what
+``load from address $p$'' means when $p$ was allocated by a prior call, and
+what the program does when an out-of-bounds access or use-after-free occurs.
+None of these questions can be deferred to a higher level of abstraction
+without losing the very property one is trying to prove.
+
+Existing tools address the problem in isolation.
+CompCert~\citep{leroy2009compcert} provides a formally verified C compiler,
+but verification is at the compiler level, not the program level.
+VeriFast~\citep{jacobs2011verifast} and \textsc{Iris}~\citep{jung2018iris}
+support separation-logic reasoning about heap programs, but require
+dedicated logics and proof languages.
+Prusti~\citep{astrauskas2019prusti} and Creusot~\citep{creusot2022}
+verify safe Rust through automated SMT discharging; neither handles
+raw pointers or manual memory management.
+
+This paper takes a different approach: rather than building a specialised tool,
+we embed the \emph{entire} verification stack — memory model, separation logic,
+abstract interpreter, and Hoare logic — inside Lean~4 as a library.
+Every definition and every proof is a first-class Lean term, kernel-checked
+by the same trusted code base used for all of Lean's mathematics.
+The result is \emph{LeanMVerify}: a layered, mechanized \emph{foundation} for
+reasoning about a restricted sequential unsafe pointer-manipulating IR
+inspired by C and Rust, whose layers have formally verified interfaces
+where currently implemented, and whose proof obligations cannot be
+silently discharged by an oracle.
+
+\paragraph{Scope of this work.}
+\label{sec:scope}
+We state our scope precisely up front so the contribution is not
+mistaken for more than it is.  LeanMVerify is foundational
+infrastructure, not an end-to-end source-language verifier.  In
+particular:
+\begin{itemize}\setlength{\itemsep}{0pt}
+  \item The formalised language is a \emph{custom sequential IR}
+        (\S\ref{sec:ir}).  C and Rust appear only as illustrative
+        source renderings of IR programs; we do not verify a compiler
+        from either source language.
+  \item The MIR connector (\S\ref{sec:mir}) is proved correct only on
+        a forward-CFG fragment: terminators \texttt{return\_},
+        \texttt{unreachable}, forward \texttt{goto}, \texttt{assert\_},
+        \texttt{call} (modelled as no-op writing 0 to its destination),
+        and single-arm \texttt{switchInt}.  General multi-arm switches
+        and back edges are out of scope.
+        Back edges in the translator short-circuit to
+        \texttt{.skip}, conservatively modelling loops as zero-trip.
+  \item Allocation is total: \texttt{Memory.alloc} never fails,
+        so we do not model allocation-failure behaviour of real
+        \texttt{malloc}/Rust allocators.
+  \item Arithmetic uses mathematical $\mathbb{Z}$, not fixed-width
+        integers.  The \texttt{integerOverflow} UB constructor is
+        therefore defined but inactive (\S\ref{sec:ub-taxonomy}).
+  \item The abstract interpreter's base \texttt{stmtSafe} certificate
+        currently covers expression-level UB only --- specifically
+        \texttt{ub~.divisionByZero}; the modular \texttt{PtrDomain}
+        extension additionally certifies tracked stores and frees.
+  \item The SepLogic--Hoare bridge is preconditions-only
+        (\S\ref{sec:sep-ir-bridge}): it lifts a SepLogic precondition
+        into the IR Hoare logic, but does not yet automate
+        SepLogic-style post-condition reasoning.
+  \item No external SMT solver is trusted.  Every proof obligation is
+        either kernel-checked or, in a small number of bounded cases,
+        discharged by \texttt{native\_decide} (\S\ref{sec:evaluation}).
+\end{itemize}
+The contribution is therefore best read as \emph{a Lean-native
+theorem infrastructure for low-level safety reasoning}, with named
+end-property bridges and an admit-free kernel-checked codebase.
+We make no claim of scaling to production codebases.
+
+\subsection{Design Philosophy}
+
+LeanMVerify is built on two principles.
+
+\textbf{Layering with formal connections.}
+The framework is organized into five layers (Figure~\ref{fig:architecture}),
+each building on the layer below.
+No layer makes assumptions about layers above it; every claim about
+memory semantics, separation logic, or analysis correctness is stated
+and proved at the appropriate level of abstraction.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=3pt, fill=blue!8,
+              minimum width=8.5cm, minimum height=0.72cm,
+              font=\small\ttfamily, align=center},
+  ext/.style={draw, rounded corners=3pt, fill=green!10,
+              minimum width=8.5cm, minimum height=0.6cm,
+              font=\small\ttfamily, align=center, dashed},
+  arrow/.style={-Stealth, thick},
+  bridge/.style={-Stealth, thick, dashed, draw=red!70!black},
+  label/.style={font=\small\rmfamily, anchor=west}
+]
+\node[ext] (TOP) at (0,1.0) {End-to-end · \texttt{MemorySafe} \emph{(MemorySafety.lean)}};
+\node[box] (L5) at (0,0)    {Layer 5 · TheoremProver/ — IRTriple, WP, stmtSafe};
+\node[box] (L4) at (0,-1.0) {Layer 4 · Analyser/ — IntAbs, evalAbsExpr, soundness};
+\node[box] (L3) at (0,-2.0) {Layer 3 · IR/ — Stmt, exec, Outcome};
+\node[box] (L2) at (0,-3.0) {Layer 2 · SepLogic/ — Heap, HProp, HoareTriple};
+\node[box] (L1) at (0,-4.0) {Layer 1 · Memory/ — Ptr, Byte, Block, MemResult};
+\node[ext] (BR) at (0,-5.0) {Bridge · \texttt{Heap.ofMemory}, \texttt{HProp.lift} \emph{(SepLogic/Bridge.lean)}};
+\draw[arrow] (TOP) -- (L5);
+\draw[arrow] (L5) -- (L4);
+\draw[arrow] (L4) -- (L3);
+\draw[arrow] (L3) -- (L2);
+\draw[arrow] (L2) -- (L1);
+\draw[bridge, bend right=60] (BR.east) to[out=20, in=-20] (L5.east);
+\draw[bridge, bend right=40] (BR.east) to[out=10, in=-10] (L3.east);
+\end{tikzpicture}
+\caption{LeanMVerify layer architecture and integration overview.
+         Solid arrows show import / builds-on dependencies between
+         the five core layers (bottom to top: Memory, SepLogic, IR,
+         Analyser, TheoremProver).  \emph{Dashed} arrows show
+         cross-layer \emph{bridges}:
+         \texttt{HProp.lift} embeds SepLogic predicates into IR
+         \texttt{State} preconditions, allowing
+         \texttt{IRTriple}-flavoured proofs to consume SepLogic
+         points-to assertions.  The two \emph{dashed-outline} boxes
+         (top and bottom) are the integration components added on top
+         of the five core layers: the \texttt{MemorySafe} predicate
+         (end-to-end safety target) and the SepLogic--IR bridge.
+         The MIR connector (\S\ref{sec:mir}) bridges Layer~3 and an
+         external Rust front-end (omitted for clarity).
+         Visual meaning here does not depend on colour alone: every
+         distinction is also encoded by line style (solid vs.\
+         dashed) and box position.}
+\Description{A vertical stack of seven labelled boxes showing
+  LeanMVerify's layered architecture.  From bottom to top the boxes
+  are: the SepLogic--IR Bridge component (dashed outline); Layer 1
+  the Memory model with pointers, bytes, blocks, and the MemResult
+  monad; Layer 2 the Separation Logic with heap, HProp, and Hoare
+  triples; Layer 3 the IR with statements, exec, and outcomes; Layer
+  4 the Analyser with abstract integers, evalAbsExpr, and soundness;
+  Layer 5 the TheoremProver with IRTriple, WP, and stmtSafe; and
+  finally the End-to-end MemorySafe predicate at the top (dashed
+  outline).  Solid arrows connect each layer to the one above it,
+  indicating import dependencies.  Two dashed arrows from the bridge
+  box at the bottom curve up to connect to Layer 3 (the IR) and
+  Layer 5 (the TheoremProver), indicating that the bridge embeds
+  separation-logic predicates into IR-level proofs.}
+\label{fig:architecture}
+\end{figure}
+
+\textbf{Explicit undefined behaviour.}
+Rather than treating UB as ``whatever the compiler does,''
+LeanMVerify makes UB a first-class semantic outcome.
+The \texttt{MemResult} monad carries three outcomes: \texttt{ok} (success),
+\texttt{ub} (undefined behaviour with a precise cause), and \texttt{err}
+(recoverable error). This design, inspired by CompCert's memory
+model~\citep{leroy2008memory}, means that safety properties
+(``this program never triggers UB'') are expressible and verifiable
+as ordinary Lean propositions.
+
+\subsection{Contributions}
+\label{sec:contributions}
+
+The contributions of this paper are organised around two themes:
+\emph{integration} (formal interfaces between layers, with proofs) and
+\emph{end-to-end safety} (a single named target that the layers
+collectively inhabit).  We make the following contributions.
+
+\begin{enumerate}[label=\textbf{C\arabic*.},leftmargin=2em]
+  \item \textbf{An admit-free Lean~4 verification stack for unsafe
+        pointer-manipulating programs} (\S\ref{sec:memory}--\ref{sec:hoare}).
+        The artefact comprises five layers — a CompCert-style memory
+        model, a shallow-embedding separation logic, an IMP-with-pointers
+        IR and fuelled interpreter, a product abstract interpreter, and a
+        partial-correctness Hoare logic — all formalised in Lean~4 with
+        \textbf{zero admitted lemmas} (207 named theorems, 9{,}489 LOC,
+        every result kernel-checked; see
+        \texttt{scripts/regenerate-counts.sh}).  To our knowledge this is the first
+        such stack mechanised in Lean~4.
+
+  \item \textbf{A named end-to-end safety target: \texttt{MemorySafe}}
+        (\S\ref{sec:memory-safety}).  We formalise memory safety as a
+        first-class predicate \texttt{MemorySafe~$P$~stmt} —
+        ``execution from any state satisfying $P$ never triggers a
+        memory-class undefined behaviour'' — following de
+        Amorim~\emph{et~al.}~\citep{deamorim2018memory}.
+        Each of our five layers contributes a machine-checked bridge
+        from its certification mechanism to \texttt{MemorySafe}:
+        \texttt{MemorySafe\_of\_stmtSafe} (Analyser),
+        \texttt{MemorySafe\_of\_PtrMem\_store/\_free} (PtrDomain),
+        \texttt{MemorySafe\_seq}/\texttt{MemorySafe\_ite}
+        (sequencing/conditional with intermediate IR Hoare triples).
+        \textbf{The combination is the framework's central correctness
+        claim: a program with certified analyser output, certified
+        PtrDomain output, and a closed Hoare proof is provably free of
+        memory undefined behaviour.}
+
+  \item \textbf{A proof-producing abstract interpreter with a
+        Hoare-level certificate} (\S\ref{sec:analyser}).
+        Following Chaieb~\citep{chaieb2006proof}, the analyser's
+        \texttt{stmtSafe} certificate is a Boolean computation whose
+        truth value is connected, via the machine-checked
+        \texttt{stmtSafe\_no\_ub} theorem, to a Hoare-level UB-freedom
+        statement.  Crucially, no SMT oracle or external solver is
+        trusted: the certificate is a closed Lean term and the
+        soundness theorem is a Lean proposition.  An optional
+        \texttt{PtrDomain} extension tracks per-variable allocation
+        provenance and certifies stores and frees through tracked
+        pointer variables.
+
+  \item \textbf{A precondition-only SepLogic--IR Hoare bridge}
+        (\S\ref{sec:sep-ir-bridge}).
+        The five bridge lemmas in \texttt{SepLogic/Bridge.lean}
+        together establish
+        that a SepLogic \texttt{p\,$\mapsto$\,b} precondition (lifted
+        through \texttt{HProp.lift}) directly discharges the IR-level
+        access-validity proof obligation required for
+        \texttt{loadByte}/\texttt{storeByte}.  The
+        \texttt{while\_lift\_spec} rule lets SepLogic-style invariants
+        drive IR-level loop verification.  The bridge is one-directional
+        and preconditions-only: it does not yet automate
+        SepLogic-style post-condition reasoning, and converting
+        IR-level postconditions back into SepLogic separating
+        conjunctions is out of scope here.
+
+  \item \textbf{An MIR connector with proved forward-CFG simulation}
+        (\S\ref{sec:mir}).  We define an MIR-level CFG operational
+        semantics (\texttt{execBody}) and prove
+        \texttt{translateFrom\_correct}: for bodies satisfying
+        \texttt{Body.SimpleForwardCFG}, MIR execution and IR execution
+        of the translation simulate each other.  The proved fragment
+        covers \texttt{return\_}, \texttt{unreachable}, forward
+        \texttt{goto}, \texttt{assert\_}, \texttt{call} (modelled as
+        no-op writing 0 to its destination), and single-arm
+        \texttt{switchInt}.  Operands, r-values, statements,
+        statement-lists, and the $\texttt{"\_n"}\mapsto\,$LocalIdx
+        encoding are also proved sorry-free.  General multi-arm
+        \texttt{switchInt} is out of scope.
+
+  \item \textbf{A verified bump allocator, fifteen smaller case
+        studies, and a Tier-1 source-language POC.}
+        Every case study in \S\ref{sec:examples} compiles under
+        \texttt{lake build} with zero \texttt{sorry}, including the
+        capstone seven-node BST and three-node doubly-linked-list
+        constructors with end-to-end non-aliasing proofs.  Two case
+        studies (BST, DLL) are accompanied by their equivalent unsafe-C
+        and unsafe-Rust source --- the IR encoding is shown to map
+        line-by-line.  Two read-back case studies
+        (\texttt{store\_load\_correct},
+        \texttt{store\_load\_\allowbreak{}offset\_correct})
+        exercise the typed-load round-trip end-to-end.  The capstone
+        \emph{bump allocator} (\S\ref{sec:bump-allocator}, five
+        sorry-free theorems including a two-allocation compositional
+        proof) is the first case study to maintain allocator state in
+        memory and read it back across allocation requests through the
+        round-trip lemma.  A \emph{Tier-1 source-language POC}
+        (\S\ref{sec:tier1-pipeline}, \texttt{examples/}) ships ten
+        real \texttt{.rs}/\texttt{.c} files that map line-by-line to
+        the verified IR theorems and demonstrates the input format
+        for a future automated pipeline; the full pipeline architecture
+        is documented in \texttt{TIER2\_PLAN.md} at the repository
+        root.
+
+  \item \textbf{A reproducibility-grade artefact.}
+        The complete source builds under a single \texttt{lake build}
+        invocation (Lean 4.30.0, Lake 5.0.0, Mathlib via Reservoir).
+        Build is 2{,}988 jobs; ${\approx}$190 are LeanMVerify-specific
+        (Mathlib supplies the rest).  Cached incremental rebuild is
+        under ten seconds.  All proofs are kernel-checked; the only
+        non-kernel proof-checking tactic is \texttt{native\_decide}
+        (6 invocations, each on a closed Boolean computation).
+\end{enumerate}
+
+\subsection{Read-Back Reasoning: The Round-Trip Lemmas}
+\label{sec:read-back}
+
+A program logic for unsafe systems code must reason about
+\emph{read-back}: the property that loading from an address returns
+the value most recently stored there.  Without it, the logic
+verifies allocation and write sequences but not stateful
+computations.
+
+LeanMVerify discharges this with three machine-checked theorems
+(\texttt{Memory/Lemmas.lean}):
+\begin{itemize}\setlength{\itemsep}{0pt}
+  \item \texttt{loadBytes\_storeBytes\_same}: a multi-byte read after
+        a multi-byte write returns the stored bytes (the structural
+        primitive, ${\approx}$60 lines of proof).
+  \item \texttt{loadNat\_storeNat\_same}: typed-load round-trip for
+        natural numbers — \texttt{loadNat (storeNat $m$ $p$ $v$ $n$) $p$ $n$ $=$ ok $(v\bmod 2^{8n})$}
+        — built from the byte primitive and \texttt{decodeNat\_encodeNat}.
+  \item \texttt{loadPtr\_storePtr\_same}: typed-load round-trip for
+        pointers, using the full \texttt{ptrByte} byte
+        representation.  This lets pointer fields in heap data
+        structures be stored and retrieved as actual pointers, not
+        as integer block-id stand-ins.
+\end{itemize}
+Together these close the read-after-write gap in the program logic.
+Two case studies in the present artefact already exercise the
+round-trip end-to-end (\S\ref{sec:examples}):
+\texttt{store\_load\_correct} (allocate a 4-byte cell, store~42, load
+it back as an integer; postcondition: the loaded value is~42) and
+\texttt{store\_load\_offset\_correct} (the same pattern through
+\texttt{ptrAdd} arithmetic).  Scaling to multi-cell traversal
+(linked-list \texttt{search}/\texttt{insert}/\texttt{delete}) requires
+an additional ``different-block, load unchanged'' lemma plus a
+heap-loop invariant; both are tractable extensions of the present
+proof pattern and are tracked as the principal capstone case studies
+in \S\ref{sec:conclusion}.
+
+\subsection{What This Work Is Not}
+
+Beyond the up-front scope statement (\S\ref{sec:scope}), three
+remarks help calibrate expectations.
+
+First, \texttt{stmtSafe} returns \texttt{false} on
+\texttt{load}/\texttt{store}/\texttt{free}/\texttt{while\_} by design;
+memory-safety certification for \texttt{store} and \texttt{free} is
+provided by the \texttt{PtrDomain} extension.  \texttt{load}
+(which requires byte-initialisation tracking) and automatic
+\texttt{while\_} invariant inference remain outside the certified
+fragment.  The \texttt{while\_spec} rule and the \texttt{wp\_sound}
+WP-for-while theorem are fully proved at the IR level; what is
+missing is automatic invariant inference, not invariant-based
+reasoning itself.
+
+Second, the typed-load round-trip is in place
+(\S\ref{sec:read-back}); two new case studies
+(\texttt{store\_load\_correct},
+        \texttt{store\_load\_\allowbreak{}offset\_correct})
+already exercise it end-to-end, and the bump-allocator capstone
+(\S\ref{sec:bump-allocator}) is a more substantial stateful
+demonstration.  Earlier case studies (BST, DLL) were authored before
+the round-trip lemmas were available and remain construction-oriented;
+porting them to use real \texttt{ptrByte}-based child pointers is
+out of scope here.
+
+Third, the SepLogic--IR bridge is preconditions-only: it lifts a
+\texttt{p\,$\mapsto$\,b} assertion into an IR Hoare precondition.
+Moving IR-level postconditions back into SepLogic separating
+conjunctions is out of scope.
+
+\subsection{The Master Theorem, Up Front}
+\label{sec:master-theorem-preview}
+
+The paper's central technical statement, stated informally here and
+in full in \S\ref{sec:memory-safety} (Theorem~\ref{thm:e2e-master}),
+is the end-to-end \emph{memory-class UB freedom} guarantee.  In
+plain English: \emph{a program assembled by composing
+analyser-certified pieces, PtrDomain-certified memory operations, and
+Hoare-proved fragments through the IR sequencing and conditional
+rules satisfies the named end property \texttt{MemorySafe}}.  More
+precisely:
+
+\begin{quote}\itshape
+For every IR statement \texttt{stmt} built using the three
+composition rules (analyser certificate, PtrDomain certificate, Hoare
+composition with an intermediate \texttt{IRTriple}), and every
+concrete state $s$ satisfying \texttt{stmt}'s precondition:
+$$\forall n,\; \forall k \in \texttt{UBKind.isMemory},\;
+   \texttt{exec}\;n\;s\;\texttt{stmt} \neq \texttt{.ub}\;k.$$
+\end{quote}
+
+The conclusion is \emph{memory-class} UB freedom (out-of-bounds,
+use-after-free, double-free, invalid-free, null-deref --- classified
+by \texttt{UBKind.isMemory}), not general UB freedom; division by
+zero and arithmetic type errors are separately handled by the
+analyser and by the IR's \texttt{err} channel respectively.  Every
+step in the composition has a kernel-checked Lean proof; no SMT
+solver is trusted.
+
+\subsection{Artifact Availability}
+
+The complete source is publicly available on GitHub at
+\url{https://github.com/akkeshavan/lean-m-verify} (tag \texttt{v1.0-toplas})
+and permanently archived on Zenodo at
+\url{https://doi.org/10.5281/zenodo.20555419}.
+The single command \texttt{lake build LeanMVerify} kernel-checks all results.
+
+\subsection{Paper Organisation}
+
+Section~\ref{sec:background} reviews related memory models and verification frameworks.
+Section~\ref{sec:memory} presents the memory model.
+Section~\ref{sec:seplogic} presents the separation logic.
+Section~\ref{sec:ir} defines the IR and interpreter.
+Section~\ref{sec:analyser} develops the abstract interpreter.
+Section~\ref{sec:hoare} establishes the Hoare logic.
+Section~\ref{sec:mir} describes the MIR connector.
+Section~\ref{sec:examples} walks through the case studies.
+Section~\ref{sec:evaluation} evaluates the artefact.
+Section~\ref{sec:related} discusses related work.
+Section~\ref{sec:conclusion} concludes.
+Appendix~\ref{appendix:repro} documents reproducibility (build
+environment, file inventory, expected output, threats to validity).

@@ -220,7 +220,7 @@ external proof assistant.
 A central goal in this line of work is \emph{manifest security}:
 the safety/security properties claimed by a program should be
 explicit and mechanically verifiable down to the executable,
-in the spirit of proof-carrying code~\citep{hoare1969axiomatic}
+in the spirit of proof-carrying code~\citep{necula1997pcc}
 and CompCert~\citep{leroy2009compcert}.
 LeanMVerify's contribution to this agenda is limited: it proves
 properties of an IR, not of compiled machine code, and the MIR
@@ -245,7 +245,7 @@ Gillian-Rust is more automated and handles larger real-world
 examples today; LeanMVerify offers a strictly smaller trust core
 and explicit theorem-level integration with neighbouring layers.
 
-\paragraph{Crux-MIR.}
+\paragraph{Crux-MIR}
 Crux-MIR~\citep{cruxmir2024} is Galois's symbolic-execution-based
 verifier for safe and unsafe Rust that operates on MIR with a
 bit-precise model.  It has been used to verify production-grade

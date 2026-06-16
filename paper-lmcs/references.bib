@@ -69,6 +69,16 @@
   doi       = {10.1145/363235.363259}
 }
 
+@inproceedings{necula1997pcc,
+  author    = {George C. Necula},
+  title     = {Proof-Carrying Code},
+  booktitle = {Proceedings of the 24th {ACM} {SIGPLAN-SIGACT} Symposium on
+               Principles of Programming Languages ({POPL})},
+  pages     = {106--119},
+  year      = {1997},
+  doi       = {10.1145/263699.263712}
+}
+
 @article{dijkstra1975wp,
   author    = {Edsger W. Dijkstra},
   title     = {Guarded Commands, Nondeterminacy and Formal Derivation of Programs},
@@ -212,14 +222,16 @@
 }
 
 @misc{rust2023mir,
-  author    = {{The Rust Reference}},
-  title     = {The {MIR} ({Mid-level Intermediate Representation})},
+  author    = {{Rust Compiler Team}},
+  title     = {{Rust} Compiler Development Guide: {MIR}
+               ({Mid-level Intermediate Representation})},
   year      = {2023},
+  howpublished = {Online documentation},
   url       = {https://rustc-dev-guide.rust-lang.org/mir/}
 }
 
 @misc{lnsym2024,
-  author    = {{AWS}},
+  author    = {{leanprover/LNSym contributors}},
   title     = {{LNSym}: A Lean~4 Framework for Symbolic Simulation of {ARM} Programs},
   year      = {2024},
   howpublished = {Open-source project},
@@ -332,15 +344,15 @@
 }
 
 @misc{cruxmir2024,
-  author    = {{Galois, Inc.\ Crux Team}},
-  title     = {{Crux-MIR}: Symbolic Execution and Verification for
-               Safe and Unsafe {Rust}},
+  author    = {Stuart Pernsteiner and Iavor S. Diatchki and Robert Dockins and
+               Mike Dodds and Joe Hendrix and Tristan Ravich and Patrick Redmond and
+               Ryan Scott and Aaron Tomb},
+  title     = {Crux, a Precise Verifier for {Rust} and Other Languages},
   year      = {2024},
-  howpublished = {Project page and technical reports;
-                  archival publications cited at
-                  \url{https://github.com/GaloisInc/crucible}},
-  note      = {Used to verify components of the Ring cryptographic
-               library, including SHA-1 and SHA-2 implementations.}
+  howpublished = {arXiv preprint},
+  eprint    = {2410.18280},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2410.18280}
 }
 
 @misc{lean4lean2024,
@@ -360,14 +372,14 @@
 @inproceedings{compcerts2015,
   author    = {Frédéric Besson and Sandrine Blazy and Pierre Wilke},
   title     = {{CompCertS}: A Memory-Aware Verified {C} Compiler Using
-               a Pointer as Integer Semantics},
-  booktitle = {Proceedings of the 6th International Conference on
-               Interactive Theorem Proving (ITP)},
+               Pointer as Integer Semantics},
+  booktitle = {Proceedings of the 8th International Conference on
+               Interactive Theorem Proving ({ITP})},
   series    = {Lecture Notes in Computer Science},
-  volume    = {9236},
+  volume    = {10499},
   pages     = {85--101},
-  year      = {2015},
-  doi       = {10.1007/978-3-319-22102-1_6}
+  year      = {2017},
+  doi       = {10.1007/978-3-319-66107-0_6}
 }
 
 @article{vip2022,

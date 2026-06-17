@@ -7,3 +7,9 @@
 .claude/
 toplas-submission-source.zip
 cover-letter/
+.ralph/
+.ralph/checkpoint-worktree
+
+# Paper directories (managed separately)
+paper-jar/
+paper-fac/

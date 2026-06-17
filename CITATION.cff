@@ -1,21 +1,11 @@
 cff-version: 1.2.0
-message: "If you use LeanMVerify in academic work, please cite the
-  paper and the artefact."
-title: "LeanMVerify: A Lean 4 Foundation for Memory-Safe Reasoning
-  over Unsafe Pointer IR"
+message: "If you use LeanMVerify in academic work, please cite the paper and the artefact."
+title: "LeanMVerify: A Lean 4 Foundation for Memory-Safe Reasoning over Unsafe Pointer IR"
 type: software
 authors:
   - family-names: Keshavan
     given-names: Anand Kumar
-abstract: >-
-  LeanMVerify is an admit-free Lean 4 framework for proving
-  memory-safety properties of a restricted sequential
-  pointer-manipulating IR with explicit byte-level provenance.  The
-  framework integrates a CompCert-style memory model, a shallow
-  separation logic, a fuelled operational semantics, a
-  partial-correctness Hoare logic, and a proof-producing abstract
-  interpreter, with kernel-checked bridges to a named end property
-  MemorySafe.
+abstract: "LeanMVerify is an admit-free Lean 4 framework for proving memory-safety properties of a restricted sequential pointer-manipulating IR with explicit byte-level provenance. The framework integrates a CompCert-style memory model, a shallow separation logic, a fuelled operational semantics, a partial-correctness Hoare logic, and a proof-producing abstract interpreter, with kernel-checked bridges to a named end property MemorySafe."
 repository-code: "https://github.com/akkeshavan/lean-m-verify"
 version: "1.0-jar"
 date-released: "2026-06-17"
@@ -27,16 +17,4 @@ keywords:
   - separation-logic
   - abstract-interpretation
   - hoare-logic
-  - provenance-based-memory-model
   - unsafe-rust
-  - mir-translation
-preferred-citation:
-  type: article
-  title: "LeanMVerify: A Lean 4 Foundation for Memory-Safe Reasoning
-    over Unsafe Pointer IR"
-  authors:
-    - family-names: Keshavan
-      given-names: Anand Kumar
-  journal: "Journal of Automated Reasoning"
-  year: 2026
-  notes: "Under review."

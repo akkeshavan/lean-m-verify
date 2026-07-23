@@ -5,13 +5,12 @@
 LeanMVerify is a Lean 4 foundational verification stack for a
 restricted sequential unsafe pointer IR.
 
-* **Target venue**: ACM TOPLAS (paper at `paper-fac/main.pdf`).
+* **Target venue**: Indian Journal of Computer Science (IJCS).
+  Previously attempted: JAR (desk-rejected), FAC, TOPLAS.
 * **Current title**: *"LeanMVerify: A Lean 4 Foundation for
-  Memory-Safe Reasoning about a Restricted Sequential Unsafe Pointer
-  IR"* (retitled from the earlier "...Verifying Unsafe Programs in
-  Lean 4" framing during reviewer feedback rounds).
-* **Submission status**: TOPLAS submission-ready. Not yet submitted.
-  No git tag, no Zenodo DOI yet. See *Open Items* below.
+  Memory-Safe Reasoning over Unsafe Pointer IR"*.
+* **Submission status**: IJCS submission in preparation.
+  Git tag: `v1.0-ijcs`. Zenodo DOI: pending (see *Open Items*).
 
 ## Current artefact state (canonical)
 
@@ -215,15 +214,18 @@ Documented openly in §10 *Threats to Validity*:
 
 Track-worthy items the next session may want to pick up:
 
-1. **Versioned citation / Zenodo DOI**: not yet done. Repo has no git
-   tag, no public release, no Zenodo deposit. `CITATION.cff` has
-   DOI placeholders. Standard workflow: `git tag -a v1.0-toplas ...`
-   → push to GitHub → enable Zenodo integration → publish release
-   → mint DOI → fill in `CITATION.cff` + paper reproducibility
-   appendix. See conversation history for full plan.
+1. **Zenodo DOI**: tag `v1.0-ijcs` exists on GitHub. Next steps:
+   (a) go to zenodo.org/account/settings/github and enable the repo,
+   (b) create a GitHub Release from `v1.0-ijcs`,
+   (c) Zenodo auto-archives and mints a DOI,
+   (d) replace `zenodo.XXXXXXX` in `CITATION.cff` and in the Word
+       submission (`paper-ijcs/LeanMVerify_IJCS.docx`).
 
-2. **Submission**: the paper PDF is at `paper-fac/main.pdf`. Has not
-   been submitted to TOPLAS. Anonymization is in place.
+2. **IJCS submission**: Word document is at `paper-ijcs/LeanMVerify_IJCS.docx`
+   (gitignored, local only). Submit via the IJCS online system at
+   https://www.indianjournalofcomputerscience.com/. Required: valid
+   email, phone number, signed Author Disclosure Form on acceptance.
+   No submission fee.
 
 3. **Linked-list traversal full proof** (out of scope for this paper
    submission, but worth noting): the `LinkedList.lean` file

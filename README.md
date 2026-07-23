@@ -6,10 +6,13 @@ sequential unsafe pointer IR.
 LeanMVerify is an admit-free Lean 4 framework that combines, in one
 kernel-checked development, a CompCert-style provenance-tagged byte
 memory model, a shallow separation logic, an IMP-with-pointers IR,
-a partial-correctness Hoare logic, and a proof-producing abstract
-interpreter — all bridged through a named end property `MemorySafe`.
+a partial-correctness Hoare logic, and a Boolean expression-level UB
+certifier with a pointer-safety extension — all bridged through a named
+end property `MemorySafe`.
 
-The accompanying paper is in [`paper-fac/main.pdf`](paper-fac/main.pdf).
+The accompanying paper is published in the
+*Indian Journal of Computer Science* (IJCS).
+See `CITATION.cff` for full citation metadata.
 This README is a third-party setup and verification guide.
 
 ---
@@ -249,7 +252,6 @@ lean-m-verify/
 │   └── build-demos.sh             #   smoke test
 ├── scripts/
 │   └── regenerate-counts.sh       # Single source of truth for paper counts
-├── paper-fac/                     # Paper sources (LaTeX) — submission PDF here
 ├── TIER2_PLAN.md                  # 14-week plan for automated pipeline
 ├── REPRODUCE.md                   # Detailed reproducibility appendix
 ├── CITATION.cff                   # Citation metadata
@@ -343,45 +345,21 @@ edits incrementally re-elaborate only the affected expressions.
 
 ## Reading the paper alongside the code
 
-The paper at [`paper-fac/main.pdf`](paper-fac/main.pdf) cites theorem
-names directly. To follow along:
+The paper (published in IJCS; see `CITATION.cff`) cites theorem names
+directly. Section-to-source mapping:
 
-* §3 (Memory model) ↔ `LeanMVerify/Memory/Basic.lean`,
+* §II (Memory model) ↔ `LeanMVerify/Memory/Basic.lean`,
   `Operations.lean`, `Lemmas.lean`.
-* §4 (Separation logic) ↔ `LeanMVerify/SepLogic/`.
-* §5 (IR + interpreter) ↔ `LeanMVerify/IR/`.
-* §6 (Abstract interpreter) ↔ `LeanMVerify/Analyser/`.
-* §7 (Hoare logic) ↔ `LeanMVerify/TheoremProver/`.
-* §8 (MIR connector) ↔ `LeanMVerify/MIR/`.
-* §9 (Case studies) ↔ `LeanMVerify/TheoremProver/Examples.lean`,
+* §III (IR + interpreter) ↔ `LeanMVerify/IR/`.
+* §IV (Hoare logic) ↔ `LeanMVerify/TheoremProver/IRHoare.lean`,
+  `WP.lean`.
+* §V (UB certifier, PtrDomain, MemorySafe) ↔
+  `LeanMVerify/Analyser/`, `LeanMVerify/MemorySafety.lean`.
+* §VI (Separation logic) ↔ `LeanMVerify/SepLogic/`.
+* §VII (MIR connector) ↔ `LeanMVerify/MIR/`.
+* §VIII (Case studies) ↔ `LeanMVerify/TheoremProver/Examples.lean`,
   `BumpAllocator.lean`, `Memcpy.lean`, `LinkedList.lean`,
   `examples/`.
-* §10 (Evaluation) — master theorem in
-  `LeanMVerify/MemorySafety.lean`.
-
----
-
-## Building the paper PDF (optional)
-
-The submission PDF is checked in at
-[`paper-fac/main.pdf`](paper-fac/main.pdf).  To rebuild it from
-LaTeX source:
-
-```bash
-# One-time: install Tectonic (a self-contained LaTeX engine that
-# fetches packages on demand).
-#   macOS:    brew install tectonic
-#   Linux:    cargo install tectonic            # or distro package
-#   See https://tectonic-typesetting.github.io/ for other platforms.
-
-cd paper-fac
-tectonic main.tex
-# → main.pdf
-```
-
-Tectonic is preferred over a system TeX installation because it
-auto-fetches the exact ACM `acmart` class and required packages on
-the first run, with no manual package management.
 
 ---
 

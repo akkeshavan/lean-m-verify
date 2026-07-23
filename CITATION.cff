@@ -8,7 +8,7 @@ authors:
     email: akkeshavan@gmail.com
 abstract: "LeanMVerify is an admit-free Lean 4 library for proving memory-safety properties of a restricted sequential pointer-manipulating IR with explicit byte-level provenance. The framework layers a CompCert-style provenance-tagged byte memory model, a fuelled IMP-with-pointers interpreter, a partial-correctness Hoare logic with a proved while rule, a Boolean expression-level UB certifier with a modular pointer-safety extension (PtrDomain), a standalone shallow-embedding separation logic, and a forward-CFG MIR connector. A named predicate MemorySafe P stmt serves as the end-to-end target; machine-checked bridge theorems connect each layer to this target. The artefact is admit-free: 37 Lean source files, 9,489 lines, and 207 named theorems, all kernel-checked."
 repository-code: "https://github.com/akkeshavan/lean-m-verify"
-doi: "10.5281/zenodo.XXXXXXX"
+doi: "10.5281/zenodo.21503504"
 version: "1.0-ijcs"
 date-released: "2026-07-23"
 license: Apache-2.0

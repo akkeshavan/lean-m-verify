@@ -13,3 +13,10 @@ cover-letter/
 # Paper directories (managed separately)
 paper-jar/
 paper-fac/
+paper-arxiv/
+paper-lmcs
+paper-ijcs/
+
+.env
+texput.log
+temp.md
